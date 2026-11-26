@@ -1,7 +1,7 @@
 // File: server/services/profiles/createProfile.js
 // Purpose: Creates the profile for a newly signed-up (or guest) user, the first time they log in.
-//          Decides the role: anonymous users are guests; others keep the role they picked at
-//          sign-up, but only "instructor" or "participant" are accepted.
+//          Decides the role: anonymous users are always guests (whatever their metadata says);
+//          others keep the role they picked at sign-up, which must be "instructor" or "participant".
 // Diagram: sequence 5.5.1 (Register and Sign Up: register -> updateProfile -> Registration Successful)
 
 const findProfileById = require("../../queries/profiles/findProfileById");
@@ -10,7 +10,9 @@ const formatProfile = require("./formatProfile");
 
 const allowedSignUpRoles = ["instructor", "participant"];
 
-// Works out the role for a new profile from the verified Supabase user
+// Works out the role for a new profile from the verified Supabase user.
+// isAnonymous comes from Supabase itself, so it is checked first and cannot be faked.
+// Throws a 400 error if a registered user's sign-up role is missing or not allowed.
 function chooseRole(user) {
   if (user.isAnonymous) {
     return "guest";
@@ -18,7 +20,9 @@ function chooseRole(user) {
   if (allowedSignUpRoles.includes(user.signUpData.role)) {
     return user.signUpData.role;
   }
-  return "participant";
+  const error = new Error("Role must be instructor or participant");
+  error.status = 400;
+  throw error;
 }
 
 // Returns the user's profile, creating it first if it does not exist yet.
