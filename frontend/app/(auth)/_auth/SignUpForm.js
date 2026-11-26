@@ -15,6 +15,7 @@ import Button from "@/components/Button/Button";
 import Alert from "@/components/Alert/Alert";
 import { signUp } from "@/services/authService";
 import { checkPassword } from "@/services/passwordRules";
+import { addNextParam } from "@/services/safeNextPath";
 import styles from "./AuthForm.module.css";
 
 // Checks the form before anything is sent. Returns an error message or "".
@@ -35,8 +36,9 @@ function validate(name, email, password, agreed) {
   return "";
 }
 
-// forStudents: role "participant" and the IAM-04 labels; otherwise an instructor (IAM-02)
-export default function SignUpForm({ forStudents = false }) {
+// forStudents: role "participant" and the IAM-04 labels; otherwise an instructor (IAM-02).
+// nextPath (already checked by the page) is passed on so the user returns there after the code.
+export default function SignUpForm({ forStudents = false, nextPath = "" }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -65,11 +67,11 @@ export default function SignUpForm({ forStudents = false }) {
       setBusy(false);
       return;
     }
-    let nextPath = "/verify-email?email=" + encodeURIComponent(email.trim());
+    let verifyPath = "/verify-email?email=" + encodeURIComponent(email.trim());
     if (forStudents) {
-      nextPath = nextPath + "&student=1";
+      verifyPath = verifyPath + "&student=1";
     }
-    router.push(nextPath);
+    router.push(addNextParam(verifyPath, nextPath));
   }
 
   let loginHref = "/login";
