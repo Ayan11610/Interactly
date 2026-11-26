@@ -11,6 +11,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/Button/Button";
 import Alert from "@/components/Alert/Alert";
 import { resendEmailCode } from "@/services/authService";
+import { safeNextPath, addNextParam } from "@/services/safeNextPath";
 import AuthHeading from "./AuthHeading";
 import { FailedIcon } from "./StatusIcons";
 import styles from "./AuthForm.module.css";
@@ -21,6 +22,7 @@ export default function VerifyFailedCard() {
   const params = useSearchParams();
   const email = params.get("email") || "";
   const forStudents = params.get("student") === "1";
+  const nextPath = safeNextPath(params.get("next"));
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -33,7 +35,8 @@ export default function VerifyFailedCard() {
       setBusy(false);
       return;
     }
-    router.push("/verify-email?email=" + encodeURIComponent(email) + (forStudents ? "&student=1" : ""));
+    const verifyPath = "/verify-email?email=" + encodeURIComponent(email) + (forStudents ? "&student=1" : "");
+    router.push(addNextParam(verifyPath, nextPath));
   }
 
   let loginHref = "/login";

@@ -11,6 +11,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/Button/Button";
 import Alert from "@/components/Alert/Alert";
 import { verifyEmailCode, resendEmailCode } from "@/services/authService";
+import { safeNextPath, addNextParam } from "@/services/safeNextPath";
 import AuthHeading from "./AuthHeading";
 import CodeBoxes from "./CodeBoxes";
 import { EnvelopeIcon } from "./StatusIcons";
@@ -34,6 +35,7 @@ export default function VerifyEmailForm() {
   const params = useSearchParams();
   const email = params.get("email") || "";
   const forStudents = params.get("student") === "1";
+  const nextPath = safeNextPath(params.get("next"));
 
   const [code, setCode] = useState("");
   const [secondsLeft, setSecondsLeft] = useState(resendWaitSeconds);
@@ -59,7 +61,12 @@ export default function VerifyEmailForm() {
     setBusy(true);
     const result = await verifyEmailCode(email, code);
     if (result.error) {
-      router.push("/verify-email/failed?email=" + encodeURIComponent(email) + (forStudents ? "&student=1" : ""));
+      const failedPath = "/verify-email/failed?email=" + encodeURIComponent(email) + (forStudents ? "&student=1" : "");
+      router.push(addNextParam(failedPath, nextPath));
+      return;
+    }
+    if (nextPath !== "") {
+      router.push("/verify-email/success?next=" + encodeURIComponent(nextPath));
       return;
     }
     router.push("/verify-email/success");
@@ -75,6 +82,9 @@ export default function VerifyEmailForm() {
   let differentEmailHref = "/signup";
   if (forStudents) {
     differentEmailHref = "/student/signup";
+  }
+  if (nextPath !== "") {
+    differentEmailHref = differentEmailHref + "?next=" + encodeURIComponent(nextPath);
   }
 
   return (
