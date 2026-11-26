@@ -1,7 +1,8 @@
 // File: frontend/components/Doodles/Doodles.js
-// Purpose: Hand-drawn decorations used on the public pages (spiral, star, lightning bolt)
-//          and the SVG filter that gives them their rough pencil edge.
-// Screens: PUB-01, PUB-02, PUB-03
+// Purpose: Hand-drawn decorations used on the public pages (spiral, star, lightning bolt),
+//          the monitor drawing of the empty and error states, and the SVG filter that
+//          gives them their rough pencil edge.
+// Screens: PUB-01, PUB-02, PUB-03; ST-11, ST-12, ERR-08 (monitor)
 
 import styles from "./Doodles.module.css";
 
@@ -55,6 +56,19 @@ export function BoltDoodle({ width = 44, className }) {
     <svg width={width} height={width * 1.5} viewBox="0 0 30 46" className={joinClasses(styles.bolt, className)} aria-hidden="true">
       <path className={styles.boltFill} d={boltPath} transform="translate(2 2)" />
       <path className={styles.boltStroke} d={boltPath} />
+    </svg>
+  );
+}
+
+// Wiggling lemon monitor with two text lines, shown above empty and error messages.
+// Unlike the other doodles it sits in the normal page flow.
+export function MonitorDoodle({ size = 150 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 170 170" className={styles.monitor} aria-hidden="true">
+      <rect className={styles.monitorFill} x="30" y="40" width="110" height="74" rx="3" transform="translate(5 4)" />
+      <rect className={styles.stroke} x="30" y="40" width="110" height="74" rx="3" />
+      <path className={styles.stroke} d="M85 114 V136 M60 136 H110" />
+      <path className={styles.monitorLines} d="M50 62 H98 M50 80 H86" />
     </svg>
   );
 }

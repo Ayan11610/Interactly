@@ -1,8 +1,8 @@
 // File: frontend/components/TemporaryHome/TemporaryHome.js
-// Purpose: TEMPORARY page body shown after login until the real pages exist:
-//          the instructor dashboard (GEN-01, step 4) and the Join page (SM-13, step 6).
-//          It shows who is logged in and a Log out button. Delete it when those are built.
-// Screens: none yet (stands in for GEN-01 and SM-13)
+// Purpose: TEMPORARY page body shown after a participant logs in, until the Join page
+//          (SM-13, step 6) exists. It shows who is logged in and a Log out button.
+//          Delete it when step 6 is built.
+// Screens: none yet (stands in for SM-13)
 
 "use client";
 

@@ -53,6 +53,24 @@
   stroke-width: 2;
 }
 
+/* Monitor of the empty and error states (ST-11, ERR-08) */
+.monitor {
+  overflow: visible;
+  filter: url(#rough);
+  animation: wiggle 3.2s ease-in-out infinite;
+}
+
+.monitorFill {
+  fill: var(--bg-tint);
+}
+
+.monitorLines {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
 @keyframes wiggle {
   0%,
   100% {

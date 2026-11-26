@@ -1,0 +1,25 @@
+/*
+  File: frontend/components/Avatar/Avatar.module.css
+  Purpose: Styles for the Avatar component.
+  Source: docs/design/system/components.css (.ix-avatar)
+*/
+
+.avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--tint-peach);
+  color: var(--text-on-light);
+  font-weight: 600;
+}
+
+.large {
+  font-size: 13px;
+}
+
+.small {
+  font-size: 11px;
+}

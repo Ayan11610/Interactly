@@ -1,16 +1,84 @@
 // File: frontend/app/instructor/page.js
-// Purpose: TEMPORARY instructor home (route "/instructor") so login can be tested.
-//          Instructors only; others see Access Denied. Replaced by the dashboard in step 4.
-// Screens: stands in for GEN-01; IAM-18 for other roles
+// Purpose: Instructor home (route "/instructor"): greeting, quick actions, this month's
+//          numbers, recent presentations and the next sessions. The numbers come from
+//          GET /api/dashboard/summary; the AI insight card comes in the AI phase.
+// Screens: GEN-01 (Instructor Main Dashboard), ST-02 (loading), ERR-08 (failed to load)
 
-import RoleGate from "@/components/RoleGate/RoleGate";
-import TemporaryHome from "@/components/TemporaryHome/TemporaryHome";
+"use client";
 
-// Shows the temporary home inside the instructor-only gate
-export default function InstructorHomePage() {
+import { useEffect, useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { fetchDashboardSummary } from "@/services/dashboardService";
+import ErrorState from "@/components/ErrorState/ErrorState";
+import DashboardHeader from "./_dashboard/DashboardHeader";
+import DashboardSkeleton from "./_dashboard/DashboardSkeleton";
+import StatRow from "./_dashboard/StatRow";
+import RecentPresentations from "./_dashboard/RecentPresentations";
+import NextUp from "./_dashboard/NextUp";
+import styles from "./_dashboard/Dashboard.module.css";
+
+// Loads the summary and shows the loading, error or finished dashboard
+export default function InstructorDashboardPage() {
+  const { session, profile } = useAuth();
+  const [summary, setSummary] = useState(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const accessToken = session ? session.access_token : "";
+
+  useEffect(() => {
+    let active = true;
+
+    // Asks the backend for the dashboard numbers
+    async function loadSummary() {
+      try {
+        const loaded = await fetchDashboardSummary(accessToken);
+        if (active) {
+          setSummary(loaded);
+          setError("");
+        }
+      } catch (err) {
+        if (active) {
+          setError(err.message);
+        }
+      }
+    }
+
+    if (accessToken) {
+      loadSummary();
+    }
+    return () => {
+      active = false;
+    };
+  }, [accessToken, attempt]);
+
+  // Clears the error and loads again (the Reload button)
+  function retry() {
+    setError("");
+    setSummary(null);
+    setAttempt(attempt + 1);
+  }
+
+  const name = profile ? profile.name : "";
+
+  if (error) {
+    return <ErrorState text={error} onRetry={retry} />;
+  }
+  if (!summary) {
+    return <DashboardSkeleton name={name} />;
+  }
+
   return (
-    <RoleGate allowedRoles={["instructor"]} loginPath="/login">
-      <TemporaryHome title="Instructor dashboard" comingIn="step 4 (App shell, GEN-01)" />
-    </RoleGate>
+    <>
+      <DashboardHeader name={name} showActions />
+      <StatRow stats={summary.stats} />
+      <div className={styles.columns}>
+        <div className={styles.wide}>
+          <RecentPresentations presentations={summary.recentPresentations} />
+        </div>
+        <div className={styles.narrow}>
+          <NextUp sessions={summary.upcomingSessions} />
+        </div>
+      </div>
+    </>
   );
 }

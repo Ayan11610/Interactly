@@ -1,0 +1,38 @@
+/*
+  File: frontend/components/AppShell/AppShell.module.css
+  Purpose: Styles for the AppShell component (side menu + content column).
+  Source: docs/design/system/layouts.md (Shell, Content column)
+*/
+
+.shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+.column {
+  position: relative;
+  display: flex;
+  flex: 999 1 560px;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: 1360px;
+  padding: var(--space-32) var(--space-40) var(--space-48);
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: var(--space-24) var(--space-16) var(--space-40);
+  }
+}
