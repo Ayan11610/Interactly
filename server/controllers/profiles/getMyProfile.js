@@ -7,7 +7,7 @@ const getProfile = require("../../services/profiles/getProfile");
 // GET /api/profiles/me -> 200 { profile } or 404 if the profile has not been created yet
 async function getMyProfile(req, res, next) {
   try {
-    const profile = await getProfile(req.user.id);
+    const profile = await getProfile(req.user);
     if (!profile) {
       return res.status(404).json({ error: "Profile not found" });
     }
