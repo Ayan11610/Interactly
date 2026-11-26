@@ -1,0 +1,90 @@
+/*
+  File: frontend/components/LegalPage/LegalPage.module.css
+  Purpose: Styles for the LegalPage component.
+  Source: docs/design/screens/GEN-09.html
+*/
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.wide {
+  flex: 999 1 560px;
+  min-width: 0;
+}
+
+.narrow {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.body {
+  padding: var(--space-32);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-20) 0;
+  border-top: var(--bw-hairline) solid var(--border-hairline);
+  scroll-margin-top: var(--space-24);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+}
+
+.text {
+  max-width: 70ch;
+  margin: 0;
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+}
+
+.aside {
+  padding: var(--space-18);
+}
+
+.asideTitle {
+  margin: 0;
+  font-size: var(--fs-subheading);
+  line-height: var(--lh-subheading);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-10);
+}
+
+.link {
+  display: block;
+  padding: var(--space-10) var(--space-12);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-tint);
+  color: var(--text-primary);
+  font-size: var(--fs-nav);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    transform: translate(-1px, -1px);
+  }
+}
+
+@media (max-width: 600px) {
+  .body {
+    padding: var(--space-20);
+  }
+}
