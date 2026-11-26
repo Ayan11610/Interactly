@@ -23,3 +23,13 @@
 .small {
   font-size: 11px;
 }
+
+/* IAM-10 profile card (88px) */
+.profile {
+  font-size: 29px;
+}
+
+/* IAM-11 edit form (72px) */
+.edit {
+  font-size: 24px;
+}

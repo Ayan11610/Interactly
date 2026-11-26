@@ -15,13 +15,27 @@ import Avatar from "@/components/Avatar/Avatar";
 import { mainNavItems, footerNavItems } from "./navItems";
 import styles from "./SideNav.module.css";
 
+// True when the page that is open is href or one of its sub-pages
+function isUnder(href, pathname) {
+  return pathname === href || pathname.startsWith(href + "/");
+}
+
 // True when the link belongs to the page that is open. The dashboard only matches exactly,
 // because every instructor URL starts with "/instructor".
-function isCurrent(href, pathname) {
-  if (href === "/instructor") {
+function isCurrent(item, pathname) {
+  if (item.href === "/instructor") {
     return pathname === "/instructor";
   }
-  return pathname === href || pathname.startsWith(href + "/");
+  if (isUnder(item.href, pathname)) {
+    return true;
+  }
+  const others = item.alsoCurrentFor || [];
+  for (const other of others) {
+    if (isUnder(other, pathname)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 // user = { initials, name, meta } e.g. meta "Instructor · Free"
@@ -31,7 +45,7 @@ export default function SideNav({ user }) {
   // Draws one menu link
   function renderItem(item) {
     let current;
-    if (isCurrent(item.href, pathname)) {
+    if (isCurrent(item, pathname)) {
       current = "page";
     }
     return (

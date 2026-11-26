@@ -1,0 +1,68 @@
+/*
+  File: frontend/app/instructor/_settings/Profile.module.css
+  Purpose: Styles for the profile cards (IAM-10) and the edit form's avatar row (IAM-11).
+  Source: docs/design/screens/IAM-10.html, IAM-11.html
+*/
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-20);
+}
+
+.names {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-section-title);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  color: var(--text-secondary);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  gap: var(--space-12) var(--space-20);
+  margin: 0;
+}
+
+.term {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: var(--fs-label);
+}
+
+.value {
+  margin: 0;
+  font-size: var(--fs-body);
+  overflow-wrap: anywhere;
+}
+
+/* IAM-11: avatar at the top of the form */
+.avatarRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+@media (max-width: 500px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .value {
+    margin-bottom: var(--space-10);
+  }
+}

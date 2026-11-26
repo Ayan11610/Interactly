@@ -10,7 +10,6 @@ import { notFound } from "next/navigation";
 import PageHeader from "@/components/PageHeader/PageHeader";
 import EmptyState from "@/components/EmptyState/EmptyState";
 import { comingSoonSections } from "./comingSoonSections";
-import TemporaryLogOut from "./TemporaryLogOut";
 
 // Shows the page name and the "coming later" message for the section in the URL
 export default async function ComingSoonPage({ params }) {
@@ -28,9 +27,7 @@ export default async function ComingSoonPage({ params }) {
         text={label + " isn't built yet. It will appear here when that part of Interactly is ready."}
         actionLabel="Go to dashboard"
         actionHref="/instructor"
-      >
-        {section === "settings" && <TemporaryLogOut />}
-      </EmptyState>
+      />
     </>
   );
 }

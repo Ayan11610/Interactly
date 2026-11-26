@@ -18,8 +18,10 @@ export const mainNavItems = [
   { label: "Subscription", icon: "subscription", href: "/instructor/subscription" }, // SUB-01, later phase
 ];
 
-// Links at the bottom of the menu, above the user card
+// Links at the bottom of the menu, above the user card.
+// alsoCurrentFor lists other pages that highlight the same link (the design highlights
+// Settings on the profile pages IAM-10 and IAM-11 too).
 export const footerNavItems = [
   { label: "Help", icon: "help", href: "/instructor/help" }, // GEN-05, later phase
-  { label: "Settings", icon: "settings", href: "/instructor/settings" }, // IAM-12, step 5
+  { label: "Settings", icon: "settings", href: "/instructor/settings", alsoCurrentFor: ["/instructor/profile"] }, // IAM-12
 ];

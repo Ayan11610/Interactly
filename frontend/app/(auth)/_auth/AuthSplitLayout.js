@@ -1,7 +1,7 @@
 // File: frontend/app/(auth)/_auth/AuthSplitLayout.js
 // Purpose: The desktop auth layout: lemon side panel on the left, a white card on the right.
 //          On narrow screens the panel sits on top and the card below it.
-// Screens: IAM-01, IAM-02, IAM-05, IAM-06, IAM-07, IAM-08, IAM-09
+// Screens: IAM-01, IAM-02, IAM-05, IAM-06, IAM-07, IAM-08, IAM-09, IAM-13
 
 import Logo from "@/components/Logo/Logo";
 import Card from "@/components/Card/Card";

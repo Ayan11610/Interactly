@@ -1,0 +1,56 @@
+/*
+  File: frontend/components/Select/Select.module.css
+  Purpose: Styles for the Select component.
+  Source: docs/design/system/components.css (.ix-select, .ix-select-chev)
+*/
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  min-width: 0;
+}
+
+.label {
+  font-weight: 600;
+  font-size: var(--fs-label);
+}
+
+.control {
+  position: relative;
+  display: block;
+}
+
+.select {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 var(--space-14);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  appearance: none;
+}
+
+.select:disabled {
+  border-style: dashed;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.chevron {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  pointer-events: none;
+}
+
+.hint {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}

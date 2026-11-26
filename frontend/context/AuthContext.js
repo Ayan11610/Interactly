@@ -12,6 +12,7 @@ import { loadOrCreateProfile } from "@/services/profileService";
 export const AuthContext = createContext(null);
 
 // Wraps the app. Pages read { session, profile, loading, profileError } through useAuth().
+// setProfile lets a page show a saved profile at once (e.g. after Edit Profile, IAM-11).
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
@@ -66,6 +67,12 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  const value = { session: session, profile: profile, loading: loading, profileError: profileError };
+  const value = {
+    session: session,
+    profile: profile,
+    loading: loading,
+    profileError: profileError,
+    setProfile: setProfile,
+  };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
