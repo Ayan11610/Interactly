@@ -1,0 +1,102 @@
+/*
+  File: frontend/app/instructor/sessions/_details/Details.module.css
+  Purpose: Styles for the session detail pages (SM-04 / SM-08, SM-09, SM-10).
+  Source: docs/design/screens/SM-08.html, SM-09.html, SM-10.html
+*/
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-12) var(--space-24);
+  margin: var(--space-16) 0 0;
+}
+
+.facts dt {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.code {
+  justify-self: start;
+  padding: 3px var(--space-8);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-tint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  white-space: nowrap;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+.bigCode {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-lg);
+  letter-spacing: 0.04em;
+}
+
+.link {
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10);
+  font-weight: 600;
+}
+
+.rowActions {
+  display: inline-flex;
+  gap: var(--space-8);
+}
+
+.label {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: var(--fs-label);
+}
+
+.hugeCode {
+  align-self: flex-start;
+  padding: var(--space-6) var(--space-18);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-tint);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-display-xl);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 600px) {
+  .hugeCode {
+    font-size: 40px;
+  }
+}

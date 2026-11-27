@@ -25,7 +25,9 @@
   color: var(--text-secondary);
 }
 
+/* flex: none keeps the square from being squeezed when the label wraps */
 .swatch {
+  flex: none;
   width: 10px;
   height: 10px;
   border: var(--bw-default) solid var(--border-strong);

@@ -39,7 +39,12 @@ export function LiveNowPanel({ sessions }) {
   const rows = [];
   for (const session of sessions) {
     const control = <Button disabled title="Coming soon">Open control</Button>;
-    rows.push({ session: <span className={styles.name}>{session.title}</span>, connected: "—", control: control });
+    const name = (
+      <Link href={"/instructor/sessions/" + session.id} className={styles.name}>
+        {session.title}
+      </Link>
+    );
+    rows.push({ session: name, connected: session.connectedCount, control: control });
   }
   return (
     <Card className={shared.panel}>
@@ -59,7 +64,9 @@ export function CompletedPanel({ sessions }) {
       <ul className={styles.upcomingList}>
         {sessions.slice(0, 5).map((session) => (
           <li key={session.id}>
-            <span className={styles.upcomingTitle}>{session.title}</span>
+            <Link href={"/instructor/sessions/" + session.id} className={styles.upcomingTitle}>
+              {session.title}
+            </Link>
             <span className={styles.upcomingTime}>{formatShortDate(session.startTime)}</span>
           </li>
         ))}

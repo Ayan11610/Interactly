@@ -5,7 +5,7 @@
 // Screens: SM-01 to SM-08
 
 // Returns { id, title, presentationId, sessionCode, joinLink, status, startTime, endTime,
-//           accessMode, requiresApproval, createdAt }
+//           accessMode, requiresApproval, participantCount, connectedCount, waitingCount, createdAt }
 function formatSession(row) {
   let title = row.presentation_title;
   if (!title) {
@@ -23,6 +23,9 @@ function formatSession(row) {
     endTime: row.end_time,
     accessMode: row.access_mode,
     requiresApproval: row.requires_approval,
+    participantCount: row.participant_count,
+    connectedCount: row.connected_count,
+    waitingCount: row.waiting_count,
     createdAt: row.created_at,
   };
 }

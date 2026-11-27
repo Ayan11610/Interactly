@@ -27,3 +27,10 @@ export async function updateSession(token, sessionId, fields) {
   const body = await apiRequest("/api/sessions/" + sessionId, { method: "PATCH", token: token, json: fields });
   return body.session;
 }
+
+// Moves a session on: action is "start", "pause", "resume" or "end". Returns the updated session.
+export async function changeSessionStatus(token, sessionId, action) {
+  const path = "/api/sessions/" + sessionId + "/" + action;
+  const body = await apiRequest(path, { method: "POST", token: token });
+  return body.session;
+}

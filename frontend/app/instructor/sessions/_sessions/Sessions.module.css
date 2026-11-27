@@ -39,6 +39,10 @@
 }
 
 .code {
+  padding: 3px var(--space-8);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-tint);
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);
   white-space: nowrap;

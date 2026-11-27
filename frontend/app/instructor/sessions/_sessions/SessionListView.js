@@ -1,13 +1,14 @@
 // File: frontend/app/instructor/sessions/_sessions/SessionListView.js
 // Purpose: One session list (active, upcoming or completed) with search and sort, shared by
 //          SM-05, SM-06 and SM-07. On SM-06, ?created=<id> shows the ST-34 "Session created" toast.
+//          Start (SM-06) opens the POP-06 pop-up, then Session Details.
 // Source: docs/design/screens/SM-05.html, SM-06.html, SM-07.html, ST-12.html, ST-13.html, ST-34.html
-// Screens: SM-05, SM-06, SM-07, ST-12, ST-13, ST-34, ERR-08
+// Screens: SM-05, SM-06, SM-07, ST-12, ST-13, ST-34, POP-06, ERR-08
 
 "use client";
 
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Table from "@/components/Table/Table";
 import EmptyState from "@/components/EmptyState/EmptyState";
 import ErrorState from "@/components/ErrorState/ErrorState";
@@ -16,6 +17,7 @@ import Toast from "@/components/Toast/Toast";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchSessions } from "@/services/sessionService";
 import { formatJoinCode } from "@/services/sessionFormat";
+import SessionStatusDialog from "../_details/SessionStatusDialog";
 import LibraryToolbar from "../../presentations/_presentations/LibraryToolbar";
 import { sessionKinds, pickSessions } from "./sessionKinds";
 import { sessionColumns, buildSessionRow } from "./sessionTables";
@@ -38,7 +40,9 @@ function filterAndSort(sessions, search, sort) {
 
 // kind is "active", "upcoming" or "completed"
 export default function SessionListView({ kind }) {
+  const router = useRouter();
   const params = useSearchParams();
+  const [toStart, setToStart] = useState(null);
   const { data, error, retry } = useApiData(fetchSessions, kind);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("recent");
@@ -77,7 +81,7 @@ export default function SessionListView({ kind }) {
 
   const rows = [];
   for (const session of filterAndSort(sessions, search, sort)) {
-    rows.push(buildSessionRow(session, kind));
+    rows.push(buildSessionRow(session, kind, setToStart));
   }
 
   return (
@@ -86,6 +90,14 @@ export default function SessionListView({ kind }) {
       {rows.length === 0 && <p className={shared.noMatch}>No sessions match “{search.trim()}”.</p>}
       {rows.length > 0 && <Table columns={sessionColumns[kind]} rows={rows} caption="Sessions" />}
       {toast}
+      {toStart && (
+        <SessionStatusDialog
+          action="start"
+          session={toStart}
+          onDone={(started) => router.push("/instructor/sessions/" + started.id)}
+          onClose={() => setToStart(null)}
+        />
+      )}
     </>
   );
 }
