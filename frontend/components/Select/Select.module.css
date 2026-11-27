@@ -54,3 +54,13 @@
   color: var(--text-secondary);
   font-size: var(--fs-label);
 }
+
+.invalid {
+  border-color: var(--status-error);
+}
+
+.error {
+  color: var(--error-text);
+  font-weight: 600;
+  font-size: var(--fs-label);
+}

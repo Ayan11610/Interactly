@@ -9,11 +9,17 @@ import { useId } from "react";
 import Icon from "@/components/Icon/Icon";
 import styles from "./Select.module.css";
 
-// options is a list of strings or { value, label }. Any other prop goes to the <select>.
-export default function Select({ label, hint, options, id, ...selectProps }) {
+// options is a list of strings or { value, label }. error replaces hint and turns the border red.
+// Any other prop goes to the <select>.
+export default function Select({ label, hint, error, options, id, ...selectProps }) {
   const autoId = useId();
   const selectId = id || autoId;
   const hintId = selectId + "-hint";
+
+  let selectClass = styles.select;
+  if (error) {
+    selectClass = selectClass + " " + styles.invalid;
+  }
 
   return (
     <div className={styles.field}>
@@ -25,8 +31,9 @@ export default function Select({ label, hint, options, id, ...selectProps }) {
       <span className={styles.control}>
         <select
           id={selectId}
-          className={styles.select}
-          aria-describedby={hint ? hintId : undefined}
+          className={selectClass}
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={hint || error ? hintId : undefined}
           {...selectProps}
         >
           {options.map((option) => {
@@ -47,7 +54,12 @@ export default function Select({ label, hint, options, id, ...selectProps }) {
           <Icon name="chevron-down" />
         </span>
       </span>
-      {hint && (
+      {error && (
+        <span id={hintId} className={styles.error} role="alert">
+          {error}
+        </span>
+      )}
+      {!error && hint && (
         <span id={hintId} className={styles.hint}>
           {hint}
         </span>

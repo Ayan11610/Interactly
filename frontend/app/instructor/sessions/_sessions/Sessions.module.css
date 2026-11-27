@@ -1,0 +1,74 @@
+/*
+  File: frontend/app/instructor/sessions/_sessions/Sessions.module.css
+  Purpose: Styles for the session pages: form rows, dashboard panels and table cells.
+           The toolbar, chips and form layout come from Presentations.module.css.
+  Source: docs/design/screens/SM-01.html, SM-02.html, SM-05.html to SM-07.html
+*/
+
+.twoFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.wide {
+  display: flex;
+  flex: 999 1 560px;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.narrow {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.upcomingList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upcomingTitle {
+  display: block;
+  font-weight: 600;
+}
+
+.upcomingTime {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+@media (max-width: 600px) {
+  .twoFields {
+    grid-template-columns: 1fr;
+  }
+}
