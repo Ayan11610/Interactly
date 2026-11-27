@@ -1,8 +1,8 @@
 // File: frontend/app/instructor/sessions/_details/SessionActions.js
 // Purpose: The buttons at the top of Session Details. They follow the session's status:
 //          scheduled -> Edit details, Start session; live -> Pause, End session;
-//          paused -> Resume, End session; ended -> none. "Open live control" (LC-01) is
-//          greyed out: the Live Control Center is not in phase 1.
+//          paused -> Resume, End session; ended -> none. A running session also gets
+//          "Open live control" (LC-01).
 // Source: docs/design/screens/SM-08.html (header buttons)
 // Screens: SM-04, SM-08, POP-06, POP-07, POP-08
 // Diagram: state machine (Session Ready -> Live Session <-> Paused -> Session Ended)
@@ -72,7 +72,7 @@ export default function SessionActions({ session, onChanged, onError }) {
         </Button>
       )}
       {live && (
-        <Button icon="live" size="md" disabled title="Coming soon">
+        <Button icon="live" size="md" href={"/instructor/live-control/" + session.id}>
           Open live control
         </Button>
       )}

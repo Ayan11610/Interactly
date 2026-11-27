@@ -2,8 +2,9 @@
 // Purpose: Sends live updates after something changes. Rooms:
 //          "session:<id>"      every participant's phone in that session (lobby)
 //          "participant:<id>"  one participant's phone(s)
-//          "host:<id>"         the instructor's pages for that session (SM-08, SM-09)
-// Screens: SM-08, SM-09, SM-14, SM-15, SM-17
+//          "host:<id>"         the instructor's pages for that session (SM-08, SM-09,
+//                              LC-01 control panel, LC-02 projector)
+// Screens: SM-08, SM-09, SM-14, SM-15, SM-17, LC-01, LC-02
 // Diagram: class diagram (LiveSession.synchronizeSession()), activity diagram
 //          (Synchronize Session in Real Time, Pause Session & Notify Participants)
 
@@ -46,4 +47,15 @@ function notifyParticipant(sessionId, participantId, connectionStatus) {
   }
 }
 
-module.exports = { notifyPeopleChanged, notifySessionStatus, notifyParticipant };
+// The instructor moved to another slide: the host's pages (control panel, projector) reload,
+// and the phones learn the new slide id (step 8 uses it to open activity slides)
+function notifySlideChanged(sessionId, slideId) {
+  const io = getIo();
+  if (!io) {
+    return;
+  }
+  io.to("host:" + sessionId).emit("host:changed", { sessionId: sessionId });
+  io.to("session:" + sessionId).emit("session:slide", { slideId: slideId });
+}
+
+module.exports = { notifyPeopleChanged, notifySessionStatus, notifyParticipant, notifySlideChanged };

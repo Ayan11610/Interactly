@@ -6,7 +6,6 @@
 
 export const comingSoonSections = {
   participants: "Participants", // PM-01, later phase
-  "live-control": "Live control", // LC-01, later phase
   reports: "Reports", // REP-01, later phase
   "ai-insights": "AI insights", // AI-01, later phase
   subscription: "Subscription", // SUB-01, later phase

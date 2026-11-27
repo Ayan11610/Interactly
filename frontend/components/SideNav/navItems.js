@@ -12,7 +12,7 @@ export const mainNavItems = [
   { label: "Activity bank", icon: "activity-bank", href: "/instructor/activity-bank" }, // IS-10, step 7
   { label: "Sessions", icon: "play", href: "/instructor/sessions" }, // SM-01, step 6
   { label: "Participants", icon: "participants", href: "/instructor/participants" }, // PM-01, later phase
-  { label: "Live control", icon: "live", href: "/instructor/live-control" }, // LC-01, later phase
+  { label: "Live control", icon: "live", href: "/instructor/live-control" }, // LC-01, built early for the demo
   { label: "Reports", icon: "reports", href: "/instructor/reports" }, // REP-01, later phase
   { label: "AI insights", icon: "ai-insights", href: "/instructor/ai-insights" }, // AI-01, later phase
   { label: "Subscription", icon: "subscription", href: "/instructor/subscription" }, // SUB-01, later phase

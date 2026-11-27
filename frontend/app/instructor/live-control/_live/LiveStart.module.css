@@ -1,0 +1,42 @@
+/*
+  File: frontend/app/instructor/live-control/_live/LiveStart.module.css
+  Purpose: Styles for the "Live control" start page: the list of sessions running now.
+  Source: docs/design/screens/LC-01.dc.html (card title), SM-01.html (session list)
+*/
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.runningList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.runningList li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.runningTitle {
+  font-weight: 600;
+}
+
+.runningMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}

@@ -1,0 +1,111 @@
+/*
+  File: frontend/app/projector/_projector/Projector.module.css
+  Purpose: Styles for the projector screen. The design is drawn at 1920 x 1080; here the page
+           fills any screen and every size is in em, with 1em = 26px at 1920 wide (1.35vw).
+           data-theme="dark" on the screen switches the tokens to the projector colours.
+  Source: docs/design/screens/LC-02.dc.html
+*/
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  height: 100vh;
+  padding: 2.5em 3em;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 1.35vw;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+}
+
+/* The logo's word uses --fs-card-title; here it grows to the design's 32px at 1920 wide */
+.brand {
+  --fs-card-title: 1.23em;
+}
+
+.join {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.code {
+  padding: 0.08em 0.38em;
+  border-radius: var(--radius-sm);
+  background: var(--action-primary);
+  color: var(--on-action);
+  font-family: var(--font-mono);
+  font-size: 1.85em;
+  letter-spacing: 0.04em;
+}
+
+.main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 1.4em;
+}
+
+.paused {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background: var(--bg-page);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8em;
+  height: 100%;
+}
+
+.messageTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.75em;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.messageText {
+  margin: 0;
+  font-size: 1.15em;
+  color: var(--text-secondary);
+}
+
+.spiral {
+  position: absolute;
+  top: -90px;
+  right: -90px;
+}
+
+.star {
+  position: absolute;
+  bottom: 80px;
+  left: 60px;
+}
+
+.bolt {
+  position: absolute;
+  top: 120px;
+  left: 46%;
+}

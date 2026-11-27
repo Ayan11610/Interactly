@@ -1,7 +1,7 @@
 // File: server/routes/sessions/sessionRoutes.js
 // Purpose: Maps the session URLs to their controllers. Only instructors can use them, and
 //          each instructor only sees their own sessions.
-// Screens: SM-01 to SM-09, POP-06, POP-07, POP-08
+// Screens: SM-01 to SM-09, POP-06, POP-07, POP-08, LC-01 to LC-03
 
 const express = require("express");
 const requireAuth = require("../../middleware/requireAuth");
@@ -14,6 +14,8 @@ const startSession = require("../../controllers/sessions/startSession");
 const pauseSession = require("../../controllers/sessions/pauseSession");
 const resumeSession = require("../../controllers/sessions/resumeSession");
 const endSession = require("../../controllers/sessions/endSession");
+const getLiveControl = require("../../controllers/sessions/getLiveControl");
+const showSlide = require("../../controllers/sessions/showSlide");
 const participantRoutes = require("./participantRoutes");
 
 const router = express.Router();
@@ -38,6 +40,12 @@ router.post("/:id/start", startSession);
 router.post("/:id/pause", pauseSession);
 router.post("/:id/resume", resumeSession);
 router.post("/:id/end", endSession);
+
+// GET /api/sessions/:id/live (control panel and projector)
+router.get("/:id/live", getLiveControl);
+
+// PATCH /api/sessions/:id/current-slide
+router.patch("/:id/current-slide", showSlide);
 
 // /api/sessions/:id/participants/...
 router.use("/:id/participants", participantRoutes);
