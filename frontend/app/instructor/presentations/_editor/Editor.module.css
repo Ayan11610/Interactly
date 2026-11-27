@@ -1,0 +1,148 @@
+/*
+  File: frontend/app/instructor/presentations/_editor/Editor.module.css
+  Purpose: Layout of the Presentation Editor: toolbar, the three columns, slide list
+           and settings panel.
+  Source: docs/design/screens/IS-04.html
+*/
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--space-14);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.statusText {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-20);
+}
+
+.slidesColumn {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.slidesCard {
+  padding: var(--space-14);
+}
+
+.slideList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slideItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  padding: var(--space-8);
+  border: var(--bw-default) solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: grab;
+}
+
+.slideItem[aria-current="true"] {
+  border: var(--bw-selected) solid var(--border-strong);
+  background: var(--bg-tint);
+}
+
+.slideNumber {
+  width: 18px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+}
+
+.slideName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.addButton {
+  margin-top: var(--space-12);
+}
+
+.settingsColumn {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.settingsCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-18);
+}
+
+.settingsTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: var(--lh-heading);
+}
+
+.settingsList {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+  font-size: var(--fs-label);
+}
+
+.settingsList dt {
+  color: var(--text-secondary);
+}
+
+.settingsList dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.settingsNote {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.addChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}

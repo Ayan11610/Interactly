@@ -38,3 +38,9 @@ export async function uploadPresentationPdf(token, presentationId, file) {
   const path = "/api/presentations/" + presentationId + "/pdf";
   return apiRequest(path, { method: "PUT", token: token, file: file });
 }
+
+// Returns a signed link to the presentation's PDF that works for one hour
+export async function fetchPdfUrl(token, presentationId) {
+  const body = await apiRequest("/api/presentations/" + presentationId + "/pdf-url", { token: token });
+  return body.url;
+}

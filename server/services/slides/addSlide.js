@@ -7,6 +7,7 @@
 const findOwnPresentation = require("../presentations/findOwnPresentation");
 const findActivityById = require("../../queries/activities/findActivityById");
 const insertSlide = require("../../queries/slides/insertSlide");
+const findSlidesByPresentation = require("../../queries/slides/findSlidesByPresentation");
 const touchPresentation = require("../../queries/presentations/touchPresentation");
 const makeError = require("../../utils/makeError");
 const validateContent = require("./validateContent");
@@ -39,11 +40,11 @@ async function addSlide(instructorId, presentationIdFromUrl, body) {
     activityId = await checkActivity(instructorId, body.activityId);
   }
 
-  // The new slide goes after the last one
-  const slides = await getSlides(presentation.id);
+  // The new slide goes after the last one (its saved position, which may have gaps)
+  const rows = await findSlidesByPresentation(presentation.id);
   let slideOrder = 1;
-  if (slides.length > 0) {
-    slideOrder = slides[slides.length - 1].order + 1;
+  if (rows.length > 0) {
+    slideOrder = rows[rows.length - 1].slide_order + 1;
   }
 
   await insertSlide(presentation.id, {

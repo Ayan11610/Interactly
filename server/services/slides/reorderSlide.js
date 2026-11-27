@@ -1,5 +1,5 @@
 // File: server/services/slides/reorderSlide.js
-// Purpose: Moves one slide to a new position and numbers all slides 1, 2, 3, ... again.
+// Purpose: Moves one slide to a new position and saves all slides as 1, 2, 3, ... again.
 // Screens: IS-04 (Presentation Editor, moving slides up and down)
 // Diagram: class diagram (Slide.reorderSlide(newOrder))
 
@@ -27,11 +27,9 @@ async function reorderSlide(instructorId, presentationIdFromUrl, slideIdFromUrl,
   }
   others.splice(newOrder - 1, 0, found.slide);
 
-  // Save the position of every slide whose number changed
+  // Save the new position of every slide, so the saved positions are 1, 2, 3, ... again
   for (let index = 0; index < others.length; index++) {
-    if (others[index].order !== index + 1) {
-      await updateSlideOrder(others[index].id, index + 1);
-    }
+    await updateSlideOrder(others[index].id, index + 1);
   }
   await touchPresentation(found.presentation.id);
   return getSlides(found.presentation.id);

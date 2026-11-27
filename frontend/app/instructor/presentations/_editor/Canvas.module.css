@@ -1,0 +1,114 @@
+/*
+  File: frontend/app/instructor/presentations/_editor/Canvas.module.css
+  Purpose: Styles for the slide canvas in the middle of the editor (16:9 slide,
+           text slide inputs, activity slide, PDF page).
+  Source: docs/design/screens/IS-04.html (slide canvas)
+*/
+
+.column {
+  display: flex;
+  flex: 999 1 520px;
+  flex-direction: column;
+  gap: var(--space-10);
+  min-width: 0;
+}
+
+.frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-18);
+  height: 100%;
+  padding: var(--space-32);
+}
+
+.titleInput {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: var(--bw-default) dashed transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.textInput {
+  flex: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: var(--bw-default) dashed transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-lg);
+  line-height: 1.5;
+  resize: none;
+}
+
+.titleInput:hover,
+.textInput:hover {
+  border-bottom-color: var(--neutral-400);
+}
+
+.typeChip {
+  padding: 1px var(--space-8);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: var(--fs-label);
+}
+
+.activityTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.pdfSlide {
+  height: 100%;
+  background: var(--bg-sunken);
+}
+
+.pdfFrame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.position {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .slide {
+    padding: var(--space-16);
+  }
+
+  .titleInput,
+  .activityTitle {
+    font-size: 22px;
+  }
+}

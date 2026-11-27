@@ -8,9 +8,9 @@ import { MonitorDoodle } from "@/components/Doodles/Doodles";
 import Button from "@/components/Button/Button";
 import styles from "./EmptyState.module.css";
 
-// actionLabel + actionHref add the yellow button. compact = smaller, for use inside a card.
-// children are shown under the button (e.g. an extra temporary button).
-export default function EmptyState({ title, text, actionLabel, actionHref, compact = false, children }) {
+// actionLabel + actionHref (a link) or onAction (a click handler) add the yellow button.
+// compact = smaller, for use inside a card. children are shown under the button.
+export default function EmptyState({ title, text, actionLabel, actionHref, onAction, compact = false, children }) {
   let boxClass = styles.box;
   let drawingSize = 150;
   let headingClass = styles.title;
@@ -26,7 +26,7 @@ export default function EmptyState({ title, text, actionLabel, actionHref, compa
       <h2 className={headingClass}>{title}</h2>
       {text && <p className={styles.text}>{text}</p>}
       {actionLabel && (
-        <Button href={actionHref} variant="primary" size="md">
+        <Button href={actionHref} onClick={onAction} variant="primary" size="md">
           {actionLabel}
         </Button>
       )}

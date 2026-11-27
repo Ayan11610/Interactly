@@ -1,28 +1,40 @@
 // File: frontend/app/instructor/presentations/[id]/page.js
-// Purpose: TEMPORARY page for "/instructor/presentations/<id>" until the Presentation
-//          Editor (IS-04) is built in step 7, part 3. It only stops card links from
-//          showing a 404. Replace this whole file in part 3.
-// Screens: IS-04 (coming next)
+// Purpose: Presentation Editor page (route "/instructor/presentations/<id>"): loads the
+//          presentation and its slides, then shows the editor.
+// Screens: IS-04 Presentation Editor, ERR-08 (failed to load)
 
 "use client";
 
 import { useParams } from "next/navigation";
 import PageHeader from "@/components/PageHeader/PageHeader";
-import EmptyState from "@/components/EmptyState/EmptyState";
+import Skeleton from "@/components/Skeleton/Skeleton";
+import ErrorState from "@/components/ErrorState/ErrorState";
+import { useApiData } from "@/hooks/useApiData";
+import { fetchPresentation } from "@/services/presentationService";
+import PresentationEditor from "../_editor/PresentationEditor";
 
-// Shows a short note with a link to the details page
-export default function TemporaryEditorPage() {
+// Reads the id from the URL, loads the presentation and shows the editor
+export default function PresentationEditorPage() {
   const params = useParams();
+  const loader = (token) => fetchPresentation(token, params.id);
+  const { data, error, retry } = useApiData(loader, params.id);
+
+  if (error) {
+    return <ErrorState title="This presentation didn't load" text={error} onRetry={retry} />;
+  }
+  if (!data) {
+    return (
+      <>
+        <PageHeader screenId="IS-04" eyebrow="Presentation Editor" title="Loading…" />
+        <Skeleton height={480} />
+      </>
+    );
+  }
 
   return (
     <>
-      <PageHeader screenId="IS-04" eyebrow="Presentations" title="Presentation Editor" />
-      <EmptyState
-        title="The slide editor is coming next"
-        text="You can already change this presentation's title and description."
-        actionLabel="Edit details"
-        actionHref={"/instructor/presentations/" + params.id + "/edit"}
-      />
+      <PageHeader screenId="IS-04" eyebrow="Presentation Editor" title={data.presentation.title} />
+      <PresentationEditor presentation={data.presentation} initialSlides={data.slides} />
     </>
   );
 }
