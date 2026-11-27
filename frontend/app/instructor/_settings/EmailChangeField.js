@@ -14,7 +14,7 @@ import TextField from "@/components/TextField/TextField";
 import Button from "@/components/Button/Button";
 import Alert from "@/components/Alert/Alert";
 import { useAuth } from "@/hooks/useAuth";
-import { requestEmailChange, verifyEmailChange } from "@/services/accountService";
+import { requestEmailChange, checkEmailChangeCode } from "@/services/accountService";
 import { updateMyProfile } from "@/services/profileService";
 import styles from "./Settings.module.css";
 
@@ -26,16 +26,14 @@ export default function EmailChangeField({ onChanged }) {
   const currentEmail = profile.email || "";
   const [email, setEmail] = useState(currentEmail);
   const [code, setCode] = useState("");
-  const [codeStep, setCodeStep] = useState(""); // "", "new" or "current": whose code we wait for
+  // Which code we wait for: "" (none sent), "either" (first code, from either inbox),
+  // then "current" or "new" (the code from the inbox that is still left)
+  const [codeStep, setCodeStep] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   const newEmail = email.trim().toLowerCase();
   const isChanged = newEmail !== currentEmail.toLowerCase();
-  let codeAddress = newEmail;
-  if (codeStep === "current") {
-    codeAddress = currentEmail;
-  }
 
   // Checks the address and asks Supabase to send the code(s)
   async function handleSendCode() {
@@ -47,21 +45,23 @@ export default function EmailChangeField({ onChanged }) {
     const result = await requestEmailChange(newEmail);
     setError(result.error);
     if (!result.error) {
-      setCodeStep("new");
+      setCodeStep("either");
     }
     setBusy(false);
   }
 
-  // Checks the code. Asks for the second code if Supabase still waits for it;
+  // Checks the code. Asks for the other code if Supabase still waits for it;
   // otherwise copies the new email into the profile.
   async function handleConfirm() {
     setBusy(true);
-    const result = await verifyEmailChange(codeAddress, code.trim());
+    const { result, matched } = await checkEmailChangeCode(codeStep, newEmail, currentEmail, code.trim());
     setCode("");
     if (result.error || !result.done) {
       setError(result.error);
-      if (!result.error) {
+      if (!result.error && matched === "new") {
         setCodeStep("current");
+      } else if (!result.error) {
+        setCodeStep("new");
       }
       setBusy(false);
       return;
@@ -87,9 +87,13 @@ export default function EmailChangeField({ onChanged }) {
     setError("");
   }
 
-  let codeMessage = "We sent a 6-digit code to " + newEmail + ".";
+  let codeMessage =
+    "We sent a 6-digit code to " + newEmail + " and another to your current address, " +
+    currentEmail + ". Enter either one first. Only the newest codes work.";
   if (codeStep === "current") {
     codeMessage = "One more step: enter the code we sent to your current address, " + currentEmail + ".";
+  } else if (codeStep === "new") {
+    codeMessage = "One more step: enter the code we sent to your new address, " + newEmail + ".";
   }
 
   return (

@@ -34,6 +34,21 @@ export async function verifyEmailChange(email, code) {
   return { error: "", done: true, accessToken: data.session.access_token };
 }
 
+// Checks a code typed on IAM-12 against the inbox it may have come from.
+// step "either" (first code): we don't know which inbox it came from, so the new address
+// is tried first, then the current one. step "new" / "current": only that address.
+// Returns { result, matched }: result from verifyEmailChange, matched "new" or "current".
+export async function checkEmailChangeCode(step, newEmail, currentEmail, code) {
+  if (step === "current") {
+    return { result: await verifyEmailChange(currentEmail, code), matched: "current" };
+  }
+  const result = await verifyEmailChange(newEmail, code);
+  if (!result.error || step === "new") {
+    return { result: result, matched: "new" };
+  }
+  return { result: await verifyEmailChange(currentEmail, code), matched: "current" };
+}
+
 // Checks the current password by logging in with it again, then saves the new one.
 // The user stays logged in on this device.
 export async function changePassword(email, currentPassword, newPassword) {
