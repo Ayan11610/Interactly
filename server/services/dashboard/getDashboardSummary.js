@@ -1,10 +1,15 @@
 // File: server/services/dashboard/getDashboardSummary.js
 // Purpose: Collects the dashboard numbers and lists for one instructor.
-//          The tables these come from do not exist yet, so every value starts at 0 or an
-//          empty list. When a later step creates a table, it adds one query file in
+//          Recent presentations are real (step 7). The other tables do not exist yet, so
+//          those values start at 0 or an empty list. When a later step creates a table, it adds one query file in
 //          server/queries/<table>/ and replaces the matching line below. The response
 //          shape stays the same, so the frontend does not need to change.
 // Screens: GEN-01 (Instructor Main Dashboard)
+
+const getPresentations = require("../presentations/getPresentations");
+
+// How many presentations the "Recent presentations" panel shows
+const recentLimit = 3;
 
 // Returns { stats, recentPresentations, upcomingSessions } for the given instructor id
 async function getDashboardSummary(instructorId) {
@@ -19,10 +24,13 @@ async function getDashboardSummary(instructorId) {
     activitiesRun: 0,
   };
 
+  // The three most recently edited presentations (the list is newest first)
+  const presentations = await getPresentations(instructorId);
+  const recentPresentations = presentations.slice(0, recentLimit);
+
   return {
     stats: stats,
-    // Step 7 (presentations table): the three most recently edited presentations
-    recentPresentations: [],
+    recentPresentations: recentPresentations,
     // Step 6 (sessions table): the next sessions that have not started yet
     upcomingSessions: [],
   };

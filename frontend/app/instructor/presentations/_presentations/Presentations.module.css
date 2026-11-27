@@ -1,0 +1,106 @@
+/*
+  File: frontend/app/instructor/presentations/_presentations/Presentations.module.css
+  Purpose: Layout shared by the presentation pages: card grid, stat row, panel heads,
+           library toolbar and the create / edit forms.
+  Source: docs/design/screens/IS-01.html, IS-02.html, IS-03.html, IS-05.html
+*/
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-20);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-16);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+}
+
+.panelLink {
+  font-weight: 600;
+}
+
+.typeChip {
+  padding: 1px var(--space-8);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: var(--fs-label);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.search {
+  flex: 0 1 300px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.chip {
+  height: 36px;
+  padding: 0 var(--space-12);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--bg-tint);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  max-width: 860px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-12);
+}
+
+.noMatch {
+  margin: 0;
+  color: var(--text-secondary);
+}

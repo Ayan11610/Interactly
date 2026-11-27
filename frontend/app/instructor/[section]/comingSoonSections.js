@@ -5,7 +5,6 @@
 // Screens: SideNav links (GEN-01)
 
 export const comingSoonSections = {
-  presentations: "Presentations", // IS-01, step 7
   "activity-bank": "Activity bank", // IS-10, step 7
   sessions: "Sessions", // SM-01, step 6
   participants: "Participants", // PM-01, later phase

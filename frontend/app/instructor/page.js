@@ -73,7 +73,7 @@ export default function InstructorDashboardPage() {
       <StatRow stats={summary.stats} />
       <div className={styles.columns}>
         <div className={styles.wide}>
-          <RecentPresentations presentations={summary.recentPresentations} />
+          <RecentPresentations presentations={summary.recentPresentations} onDeleted={retry} />
         </div>
         <div className={styles.narrow}>
           <NextUp sessions={summary.upcomingSessions} />

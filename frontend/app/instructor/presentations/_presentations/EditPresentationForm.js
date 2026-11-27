@@ -1,0 +1,101 @@
+// File: frontend/app/instructor/presentations/_presentations/EditPresentationForm.js
+// Purpose: The Edit Presentation Details form: loads the presentation, lets the instructor
+//          change the title and description, saves through PATCH /api/presentations/:id and
+//          shows a "Details saved" toast (same toast component as ST-29 / ST-30).
+// Source: docs/design/screens/IS-05.html
+// Screens: IS-05 Edit Presentation Details, ERR-08 (failed to load)
+
+"use client";
+
+import { useState } from "react";
+import Button from "@/components/Button/Button";
+import Alert from "@/components/Alert/Alert";
+import Toast from "@/components/Toast/Toast";
+import Skeleton from "@/components/Skeleton/Skeleton";
+import ErrorState from "@/components/ErrorState/ErrorState";
+import { useAuth } from "@/hooks/useAuth";
+import { useApiData } from "@/hooks/useApiData";
+import { fetchPresentation, updatePresentation } from "@/services/presentationService";
+import PresentationFields from "./PresentationFields";
+import styles from "./Presentations.module.css";
+
+// Shows the form for one presentation (the inner form appears once it has loaded)
+export default function EditPresentationForm({ presentationId }) {
+  const loader = (token) => fetchPresentation(token, presentationId);
+  const { data, error, retry } = useApiData(loader, presentationId);
+
+  if (error) {
+    return <ErrorState title="This presentation didn't load" text={error} onRetry={retry} />;
+  }
+  if (!data) {
+    return <Skeleton height={320} />;
+  }
+  return <LoadedForm presentation={data.presentation} />;
+}
+
+// The form itself, filled in with the loaded title and description
+function LoadedForm({ presentation }) {
+  const { session } = useAuth();
+  const [values, setValues] = useState({
+    title: presentation.title,
+    description: presentation.description || "",
+  });
+  const [titleError, setTitleError] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  // Saves one field as the user types
+  function handleChange(field, text) {
+    setValues({ ...values, [field]: text });
+    setSaved(false);
+  }
+
+  // Checks the title and saves both fields
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setError("");
+    if (values.title.trim() === "") {
+      setTitleError("Please enter a title.");
+      return;
+    }
+    setTitleError("");
+    setBusy(true);
+    try {
+      await updatePresentation(session.access_token, presentation.id, values);
+      setSaved(true);
+    } catch (err) {
+      setError(err.message);
+    }
+    setBusy(false);
+  }
+
+  const editorHref = "/instructor/presentations/" + presentation.id;
+
+  return (
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      {error && <Alert tone="error" title="Couldn't save the details">{error}</Alert>}
+      <PresentationFields values={values} onChange={handleChange} titleError={titleError} />
+      <div className={styles.buttons}>
+        <Button href="/instructor/presentations/library" size="md">
+          Cancel
+        </Button>
+        <Button type="submit" variant="primary" size="md" disabled={busy}>
+          {busy ? "Saving…" : "Save details"}
+        </Button>
+      </div>
+      {saved && (
+        <Toast
+          title="Details saved"
+          text={"“" + values.title.trim() + "”"}
+          onClose={() => setSaved(false)}
+          action={
+            <Button href={editorHref} size="md">
+              View
+            </Button>
+          }
+        />
+      )}
+    </form>
+  );
+}
