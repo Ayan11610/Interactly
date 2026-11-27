@@ -2,9 +2,10 @@
 // Purpose: The big screen the audience sees: the join address and code at the top, the slide
 //          on screen in the middle, and how many people are here. It follows the control panel
 //          live (Socket.IO). A presentation clicker or the arrow keys also change slide.
-//          The design's QR code is left out for now (it needs a QR package).
+//          On an activity slide it shows the activity (ProjectorActivity). The design's QR
+//          code is left out for now (it needs a QR package).
 // Source: docs/design/screens/LC-02.dc.html
-// Screens: LC-02 Live Presentation Screen
+// Screens: LC-02 Live Presentation Screen, CAS-02, POL-07, TF-07, QZ-07
 
 "use client";
 
@@ -16,6 +17,7 @@ import { useLiveControl } from "@/hooks/useLiveControl";
 import { useSlideKeys } from "@/hooks/useSlideKeys";
 import { formatJoinCode } from "@/services/sessionFormat";
 import ProjectorMessage from "./ProjectorMessage";
+import ProjectorActivity from "./ProjectorActivity";
 import styles from "./Projector.module.css";
 
 // Returns "1 person here" or "26 people here"
@@ -48,6 +50,8 @@ export default function ProjectorView({ sessionId }) {
     main = <ProjectorMessage title="Starting soon" text="Get your phone ready and join with the code above." />;
   } else if (status === "ended") {
     main = <ProjectorMessage title="This session has ended" text="Thanks for taking part." />;
+  } else if (live.activityRun) {
+    main = <ProjectorActivity run={live.activityRun} />;
   } else {
     const slide = live.slides[control.index] || null;
     const place = "Slide " + (control.index + 1) + " of " + live.slides.length;

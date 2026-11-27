@@ -1,11 +1,13 @@
 // File: server/services/sessions/showSlide.js
 // Purpose: Moves a running session to another slide (Previous, Next, or a slide picked from
 //          the list). The slide must belong to the session's presentation, and the session
-//          must be live or paused.
+//          must be live or paused. Any activity that was running stops.
 // Screens: LC-01 (Live Presentation Control Panel), LC-03 (Presentation Navigation Panel)
-// Diagram: class diagram (LiveSession.currentSlideId, LiveSession.synchronizeSession())
+// Diagram: class diagram (LiveSession.currentSlideId, LiveSession.synchronizeSession(),
+//          SessionControl.switchActivity())
 
 const updateCurrentSlide = require("../../queries/liveSessions/updateCurrentSlide");
+const saveSessionControl = require("../../queries/sessionControls/saveSessionControl");
 const makeError = require("../../utils/makeError");
 const getLiveControl = require("./getLiveControl");
 
@@ -31,9 +33,9 @@ async function showSlide(instructorId, idFromUrl, body) {
   if (!changed) {
     throw makeError(400, "Only a live or paused session can change slide");
   }
-  live.session.currentSlideId = slideId;
-  live.currentSlideId = slideId;
-  return live;
+  // Moving on stops any running activity (SessionControl.switchActivity())
+  await saveSessionControl(live.session.id, { activityStatus: "idle", timeLimit: null, startedAt: null });
+  return getLiveControl(instructorId, idFromUrl);
 }
 
 module.exports = showSlide;

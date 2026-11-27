@@ -17,8 +17,9 @@ function percent(count, total) {
   return Math.round((count / total) * 100);
 }
 
-// bars is [{ label, count }]; showCounts writes the counts instead of percents
-export default function ResultBars({ bars, showCounts = false }) {
+// bars is [{ label, count }]; showCounts writes the counts instead of percents;
+// height is the chart's height (bigger on the projector)
+export default function ResultBars({ bars, showCounts = false, height = 160 }) {
   let total = 0;
   for (const bar of bars) {
     total = total + bar.count;
@@ -26,7 +27,7 @@ export default function ResultBars({ bars, showCounts = false }) {
 
   return (
     <div className={styles.chart} role="img" aria-label={"Bar chart: " + bars.map((bar) => bar.label + " " + bar.count).join(", ")}>
-      <div className={styles.plot}>
+      <div className={styles.plot} style={{ height: height }}>
         {bars.map((bar, index) => {
           const share = percent(bar.count, total);
           return (

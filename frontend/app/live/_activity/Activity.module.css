@@ -1,0 +1,103 @@
+/*
+  File: frontend/app/live/_activity/Activity.module.css
+  Purpose: Styles for the participant's activity screens (countdown, answer, waiting, results).
+  Source: docs/design/screens/CAS-02.html, QZ-05.html, QZ-06.html, POL-08.html
+*/
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  font-size: 16px;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.timeLeft {
+  padding: 2px var(--space-10);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-tint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-lg);
+}
+
+.eyebrow {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.subTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-subheading);
+}
+
+.tip {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10);
+}
+
+.stacked {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-10);
+  padding: var(--space-18);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: var(--fs-subheading);
+  font-weight: 600;
+}
+
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  padding-top: var(--space-24);
+  text-align: center;
+}
+
+.countdownTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+.bigNumber {
+  font-family: var(--font-display);
+  font-size: var(--fs-timer-numeral);
+  font-weight: 700;
+  line-height: 1;
+}

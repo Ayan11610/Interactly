@@ -6,7 +6,7 @@
 
 import Badge from "@/components/Badge/Badge";
 import { formatJoinCode } from "@/services/sessionFormat";
-import styles from "./Lobby.module.css";
+import styles from "./LobbyHeader.module.css";
 
 // session = { title, hostName, sessionCode }; status is the current session status
 export default function LobbyHeader({ session, status }) {

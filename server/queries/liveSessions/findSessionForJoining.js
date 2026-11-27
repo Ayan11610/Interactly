@@ -6,7 +6,8 @@
 
 const db = require("../../config/db");
 
-const columns = `SELECT s.id, s.instructor_id, s.session_code, s.status, s.start_time, s.end_time,
+const columns = `SELECT s.id, s.instructor_id, s.presentation_id, s.current_slide_id, s.session_code,
+            s.status, s.start_time, s.end_time,
             p.title AS presentation_title, host.name AS host_name,
             a.access_mode, a.requires_approval
      FROM live_sessions s

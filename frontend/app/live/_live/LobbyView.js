@@ -2,9 +2,11 @@
 // Purpose: The participant's phone after joining. Loads the lobby, then follows live changes:
 //          the waiting room (SM-15) until the host admits them, the lobby (SM-14), the paused
 //          message, "This session has ended" (SM-17) and "removed" (SM-24 wording).
-//          Activities appear here in step 8.
+//          When the host starts an activity, the phone switches to it (PhoneActivity) until
+//          the participant taps "Back to session" on the results.
 // Source: docs/design/screens/SM-14.html, SM-15.html, SM-17.html
-// Screens: SM-14, SM-15, SM-17, SM-24, ERR-08
+// Screens: SM-14, SM-15, SM-17, SM-24, ERR-08, CAS-02, POL-05 to POL-08, TF-05 to TF-08,
+//          QZ-05 to QZ-08
 // Diagram: state machine (Participant Session: Verified -> Waiting for Activity)
 
 "use client";
@@ -18,9 +20,10 @@ import AppLoader from "@/components/AppLoader/AppLoader";
 import ErrorState from "@/components/ErrorState/ErrorState";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
-import { fetchLobby } from "@/services/joinService";
+import { fetchLobby, fetchMyActivity } from "@/services/joinService";
 import JoinProblem from "../../join/_join/JoinProblem";
 import { problemScreen, endedScreen } from "../../join/_join/problemScreens";
+import PhoneActivity from "../_activity/PhoneActivity";
 import LobbyHeader from "./LobbyHeader";
 import PeopleRow from "./PeopleRow";
 import BubbleGame from "./BubbleGame";
@@ -36,6 +39,10 @@ export default function LobbyView({ sessionId }) {
   const { data, error, retry } = useApiData((loginToken) => fetchLobby(loginToken, sessionId), sessionId);
   const live = useLobbySocket(token, sessionId);
   const [showJoined, setShowJoined] = useState(true);
+  // Reloads when the socket says the activity changed, or when the host lets this person in
+  const activityKey = sessionId + ":" + live.activityTick + ":" + live.myStatus;
+  const mine = useApiData((loginToken) => fetchMyActivity(loginToken, sessionId), activityKey);
+  const [doneRun, setDoneRun] = useState("");
 
   if (error) {
     return <ErrorState title="The session didn't load" text={error} onRetry={retry} homeHref="/join" />;
@@ -55,6 +62,20 @@ export default function LobbyView({ sessionId }) {
   }
   if (myStatus === "removed" || myStatus === "left") {
     return <JoinProblem screen={problemScreen("blocked", {}, { reset: backToJoin, retry: backToJoin })} />;
+  }
+
+  // The activity on screen, unless this participant already went back from its results
+  const activity = mine.data && mine.data.activity && myStatus !== "waiting" ? mine.data : null;
+  let runKey = "";
+  if (activity) {
+    runKey = activity.activity.id + ":" + activity.control.startedAt;
+  }
+  if (activity && runKey !== doneRun) {
+    return (
+      <PhoneScreen header={<LobbyHeader session={data.session} status={sessionStatus} />}>
+        <PhoneActivity sessionId={sessionId} mine={activity} onAnswered={mine.refresh} onDone={() => setDoneRun(runKey)} />
+      </PhoneScreen>
+    );
   }
 
   const words = lobbyWords(myStatus, sessionStatus);

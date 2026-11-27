@@ -1,10 +1,11 @@
 // File: frontend/app/instructor/live-control/_live/LiveControlView.js
 // Purpose: The live control panel for one running session. It joins two designs on one page:
 //          LC-01 (live bar, what is on screen, up next) and LC-03 (every slide as a tile).
-//          Previous / Next, the tiles and the arrow keys move the projector. The design's
+//          Previous / Next, the tiles and the arrow keys move the projector. On an activity
+//          slide the main card runs the activity (POL-04 / TF-04 / QZ-04). The design's
 //          Questions panel is left out: live Q&A is not in phase 1.
 // Source: docs/design/screens/LC-01.dc.html, LC-03.dc.html
-// Screens: LC-01, LC-03, POP-07, POP-08
+// Screens: LC-01, LC-03, POP-07, POP-08, POL-04, POL-07, TF-04, TF-07, QZ-04, QZ-07
 
 "use client";
 
@@ -25,7 +26,10 @@ import LiveBar from "./LiveBar";
 import CurrentSlideCard from "./CurrentSlideCard";
 import SlideGrid from "./SlideGrid";
 import UpNextCard from "./UpNextCard";
+import ActivityControlCard from "./ActivityControlCard";
+import LatestAnswers from "./LatestAnswers";
 import NotRunning from "./NotRunning";
+import styles from "./LiveControl.module.css";
 
 // sessionId comes from the URL
 export default function LiveControlView({ sessionId }) {
@@ -72,6 +76,7 @@ export default function LiveControlView({ sessionId }) {
 
   const slide = live.slides[control.index] || null;
   const place = "Slide " + (control.index + 1) + " of " + live.slides.length;
+  const run = live.activityRun;
 
   return (
     <>
@@ -91,10 +96,21 @@ export default function LiveControlView({ sessionId }) {
       {statusError && <Alert tone="error" title="That didn't work">{statusError}</Alert>}
       <div className={columns.columns}>
         <div className={columns.wide}>
-          <CurrentSlideCard slide={slide} place={place} pdfUrl={control.pdfUrl} sessionId={live.session.id} />
+          {run ? (
+            <ActivityControlCard
+              run={run}
+              connected={live.session.connectedCount}
+              busy={control.busy}
+              onAction={control.runActivity}
+              projectorHref={"/projector/" + live.session.id}
+            />
+          ) : (
+            <CurrentSlideCard slide={slide} place={place} pdfUrl={control.pdfUrl} sessionId={live.session.id} />
+          )}
           <SlideGrid slides={live.slides} currentSlideId={live.currentSlideId} busy={control.busy} onPick={control.goTo} />
         </div>
-        <div className={columns.narrow}>
+        <div className={columns.narrow + " " + styles.side}>
+          {run && run.control.status !== "idle" && <LatestAnswers latest={run.results.latest} />}
           <UpNextCard next={live.slides[control.index + 1]} />
         </div>
       </div>

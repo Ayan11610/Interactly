@@ -4,7 +4,8 @@
 //          "participant:<id>"  one participant's phone(s)
 //          "host:<id>"         the instructor's pages for that session (SM-08, SM-09,
 //                              LC-01 control panel, LC-02 projector)
-// Screens: SM-08, SM-09, SM-14, SM-15, SM-17, LC-01, LC-02
+// Screens: SM-08, SM-09, SM-14, SM-15, SM-17, LC-01, LC-02, POL-04 to POL-08, TF-04 to TF-08,
+//          QZ-04 to QZ-08
 // Diagram: class diagram (LiveSession.synchronizeSession()), activity diagram
 //          (Synchronize Session in Real Time, Pause Session & Notify Participants)
 
@@ -58,4 +59,17 @@ function notifySlideChanged(sessionId, slideId) {
   io.to("session:" + sessionId).emit("session:slide", { slideId: slideId });
 }
 
-module.exports = { notifyPeopleChanged, notifySessionStatus, notifyParticipant, notifySlideChanged };
+// An activity started, closed, got more time or got an answer: the host's pages reload, and
+// the phones reload too when toPhones is true (not for every answer, only for live poll bars)
+function notifyActivityChanged(sessionId, toPhones) {
+  const io = getIo();
+  if (!io) {
+    return;
+  }
+  io.to("host:" + sessionId).emit("host:changed", { sessionId: sessionId });
+  if (toPhones) {
+    io.to("session:" + sessionId).emit("activity:changed", { sessionId: sessionId });
+  }
+}
+
+module.exports = { notifyPeopleChanged, notifySessionStatus, notifyParticipant, notifySlideChanged, notifyActivityChanged };

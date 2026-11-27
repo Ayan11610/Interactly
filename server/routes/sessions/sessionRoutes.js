@@ -16,6 +16,7 @@ const resumeSession = require("../../controllers/sessions/resumeSession");
 const endSession = require("../../controllers/sessions/endSession");
 const getLiveControl = require("../../controllers/sessions/getLiveControl");
 const showSlide = require("../../controllers/sessions/showSlide");
+const controlActivity = require("../../controllers/liveActivities/controlActivity");
 const participantRoutes = require("./participantRoutes");
 
 const router = express.Router();
@@ -46,6 +47,11 @@ router.get("/:id/live", getLiveControl);
 
 // PATCH /api/sessions/:id/current-slide
 router.patch("/:id/current-slide", showSlide);
+
+// POST /api/sessions/:id/activity/start, /close, /add-time (the activity on screen)
+router.post("/:id/activity/start", controlActivity.startActivity);
+router.post("/:id/activity/close", controlActivity.closeActivity);
+router.post("/:id/activity/add-time", controlActivity.addActivityTime);
 
 // /api/sessions/:id/participants/...
 router.use("/:id/participants", participantRoutes);

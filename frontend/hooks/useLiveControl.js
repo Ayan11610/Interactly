@@ -1,8 +1,9 @@
 // File: frontend/hooks/useLiveControl.js
 // Purpose: The shared brain of the live control panel and the projector: loads the session
 //          and its slides, keeps them up to date over Socket.IO (slide changes, people joining,
-//          pause / end), gets the PDF link if the presentation has one, and moves between slides.
-// Screens: LC-01, LC-02, LC-03
+//          pause / end, answers), gets the PDF link if the presentation has one, moves between
+//          slides and runs the activity buttons (start, close, add time).
+// Screens: LC-01, LC-02, LC-03, POL-04, TF-04, QZ-04
 // Diagram: class diagram (LiveSession.currentSlideId, LiveSession.synchronizeSession())
 
 "use client";
@@ -11,7 +12,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
 import { useHostUpdates } from "@/hooks/useHostUpdates";
-import { fetchLiveControl, showSlide } from "@/services/liveService";
+import { fetchLiveControl, showSlide, controlActivity } from "@/services/liveService";
 import { fetchPdfUrl } from "@/services/presentationService";
 
 // Returns the place (0, 1, 2 ...) of the slide on screen, or -1
@@ -61,6 +62,18 @@ export function useLiveControl(sessionId) {
     setBusy(false);
   }
 
+  // Runs an activity button ("start", "close" or "add-time") and keeps the new view
+  async function runActivity(action) {
+    setBusy(true);
+    setMoveError("");
+    try {
+      setData(await controlActivity(token, sessionId, action));
+    } catch (err) {
+      setMoveError(err.message);
+    }
+    setBusy(false);
+  }
+
   // Moves by change slides (-1 = previous, 1 = next) if there is one
   function step(change) {
     if (!data) {
@@ -87,6 +100,7 @@ export function useLiveControl(sessionId) {
     busy: busy,
     index: index,
     goTo: goTo,
+    runActivity: runActivity,
     goPrevious: () => step(-1),
     goNext: () => step(1),
   };

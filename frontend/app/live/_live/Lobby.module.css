@@ -1,52 +1,8 @@
 /*
   File: frontend/app/live/_live/Lobby.module.css
-  Purpose: Styles for the participant lobby (header, mascot, people row, bubble game).
+  Purpose: Styles for the participant lobby (mascot, people row, bubble game).
   Source: docs/design/screens/SM-14.html
 */
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-12);
-  padding: var(--space-14) var(--space-20);
-  border-bottom: var(--bw-default) solid var(--border-strong);
-  background: var(--bg-surface);
-}
-
-.headerText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.sessionTitle {
-  font-weight: 600;
-  font-size: var(--fs-body);
-}
-
-.host {
-  color: var(--text-secondary);
-  font-size: var(--fs-label);
-}
-
-.headerSide {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-6);
-}
-
-.code {
-  padding: 3px var(--space-8);
-  border: var(--bw-default) solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-tint);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-sm);
-  white-space: nowrap;
-}
 
 .lobby {
   display: flex;
