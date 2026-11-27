@@ -1,8 +1,9 @@
 // File: frontend/app/instructor/sessions/_details/ParticipantsView.js
 // Purpose: Session Participants: everyone who joined, with status filters (counts in the
 //          chips), search, Admit for the waiting room and Remove (POP-09). "Message everyone"
-//          is greyed out (messaging is not in phase 1). People appear here once joining is built
-//          (step 6, part 3); until then the list shows the shared empty state (ST-14 text).
+//          is greyed out (messaging is not in phase 1).
+//          The list updates live as people join, leave or wait (Socket.IO). With nobody yet it
+//          shows the shared empty state (ST-14 text).
 // Source: docs/design/screens/SM-09.html, ST-14.html
 // Screens: SM-09 Session Participants, ST-14, POP-09, ERR-08
 
@@ -19,6 +20,7 @@ import ErrorState from "@/components/ErrorState/ErrorState";
 import Alert from "@/components/Alert/Alert";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
+import { useHostUpdates } from "@/hooks/useHostUpdates";
 import { fetchSession } from "@/services/sessionService";
 import { fetchParticipants, admitParticipant } from "@/services/participantService";
 import BackLink from "./BackLink";
@@ -47,7 +49,8 @@ function countFor(participants, filter) {
 // sessionId comes from the URL
 export default function ParticipantsView({ sessionId }) {
   const { session } = useAuth();
-  const { data, error, retry, setData } = useApiData((token) => loadBoth(token, sessionId), sessionId);
+  const { data, error, retry, refresh, setData } = useApiData((token) => loadBoth(token, sessionId), sessionId);
+  useHostUpdates(sessionId, refresh);
   const [filter, setFilter] = useState("");
   const [search, setSearch] = useState("");
   const [toRemove, setToRemove] = useState(null);

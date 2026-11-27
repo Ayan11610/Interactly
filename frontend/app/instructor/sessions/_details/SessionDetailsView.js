@@ -2,6 +2,7 @@
 // Purpose: Session Details: header with the status buttons, About this session, the
 //          activities and the Right now / Share cards. Shared by SM-04 and SM-08 (same design).
 //          Starting shows the ST-35 "You're live" toast; ending shows ST-36 "Session ended".
+//          The Connected / Waiting numbers update live (Socket.IO).
 // Source: docs/design/screens/SM-04.html, SM-08.html, ST-35.html, ST-36.html
 // Screens: SM-04 Session Overview, SM-08 Session Details, ST-35, ST-36, ERR-08
 
@@ -14,6 +15,7 @@ import ErrorState from "@/components/ErrorState/ErrorState";
 import Alert from "@/components/Alert/Alert";
 import Toast from "@/components/Toast/Toast";
 import { useApiData } from "@/hooks/useApiData";
+import { useHostUpdates } from "@/hooks/useHostUpdates";
 import { fetchSession } from "@/services/sessionService";
 import { formatJoinCode } from "@/services/sessionFormat";
 import BackLink from "./BackLink";
@@ -36,7 +38,8 @@ function toastFor(action, session) {
 
 // screenId and eyebrow are "SM-08 Session Details" or "SM-04 Session Overview"
 export default function SessionDetailsView({ sessionId, screenId, eyebrow }) {
-  const { data, error, retry, setData } = useApiData((token) => fetchSession(token, sessionId), sessionId);
+  const { data, error, retry, refresh, setData } = useApiData((token) => fetchSession(token, sessionId), sessionId);
+  useHostUpdates(sessionId, refresh);
   const [toast, setToast] = useState(null);
   const [actionError, setActionError] = useState("");
 

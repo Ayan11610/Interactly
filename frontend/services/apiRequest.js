@@ -1,7 +1,7 @@
 // File: frontend/services/apiRequest.js
 // Purpose: Sends one request to our backend with plain fetch and the login token.
 //          The presentation and activity services use it, so each of them stays short.
-// Screens: IS-01 to IS-05, IS-10 to IS-12, IS-22, IS-23
+// Screens: IS-01 to IS-05, IS-10 to IS-12, IS-22, IS-23, SM-01 to SM-25
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
@@ -43,6 +43,9 @@ export async function apiRequest(path, options) {
     }
     const error = new Error(message);
     error.status = response.status;
+    // Join errors say why ("not_started", "full", ...) so the page can pick its screen
+    error.reason = body.reason || "";
+    error.details = body.details || {};
     throw error;
   }
   return body;

@@ -107,7 +107,7 @@ export async function logOut() {
   await supabase.auth.signOut();
 }
 
-// Where each role goes after logging in (/join is a temporary page until step 6)
+// Where each role goes after logging in (participants and guests go to Join, SM-13)
 export function homePathForRole(role) {
   if (role === "instructor") {
     return "/instructor";

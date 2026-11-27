@@ -10,7 +10,8 @@ import { useAuth } from "@/hooks/useAuth";
 
 // loader(token) is an async function that returns the data (e.g. fetchPresentations).
 // key is anything that should load the data again when it changes (e.g. an id from the URL).
-// Returns { data, error, retry, setData }: data is null while loading.
+// Returns { data, error, retry, refresh, setData }: data is null while loading.
+// retry() shows the loading state again; refresh() reloads quietly, keeping the old data on screen.
 export function useApiData(loader, key) {
   const { session } = useAuth();
   const [data, setData] = useState(null);
@@ -53,5 +54,10 @@ export function useApiData(loader, key) {
     setAttempt(attempt + 1);
   }
 
-  return { data: data, error: error, retry: retry, setData: setData };
+  // Loads again in the background (e.g. after a live update), without clearing the page
+  function refresh() {
+    setAttempt((count) => count + 1);
+  }
+
+  return { data: data, error: error, retry: retry, refresh: refresh, setData: setData };
 }
