@@ -1,7 +1,7 @@
 // File: frontend/app/(auth)/_auth/ChangePasswordForm.js
 // Purpose: Lets a logged-in user change their password. The current password is checked
 //          first; the user stays logged in on this device afterwards.
-//          Cancel goes back to Account Settings (IAM-12) until Security (IAM-17) is built.
+//          Cancel and "Back to settings" go back to the Security page (IAM-17), as in the design.
 // Screens: IAM-13 Change Password
 
 "use client";
@@ -18,7 +18,7 @@ import AuthHeading from "./AuthHeading";
 import StrengthMeter from "./StrengthMeter";
 import styles from "./AuthForm.module.css";
 
-const settingsPath = "/instructor/settings";
+const settingsPath = "/instructor/settings/security";
 
 // Shows the three password boxes and the strength meter
 export default function ChangePasswordForm() {

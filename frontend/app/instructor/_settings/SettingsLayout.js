@@ -2,7 +2,7 @@
 // Purpose: The frame shared by the settings pages: page header ("Settings" eyebrow),
 //          the Settings menu on the left and the page's cards on the right.
 // Source: docs/design/screens/IAM-10.html, IAM-11.html, IAM-12.html
-// Screens: IAM-10, IAM-11, IAM-12
+// Screens: IAM-10, IAM-11, IAM-12, IAM-17
 
 import PageHeader from "@/components/PageHeader/PageHeader";
 import SettingsNav from "./SettingsNav";

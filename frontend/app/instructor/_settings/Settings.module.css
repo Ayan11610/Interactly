@@ -67,6 +67,17 @@
   line-height: var(--lh-heading);
 }
 
+/* A setting row with a line above it (IAM-17: Password ... Change) */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-top: var(--space-10);
+  padding: var(--space-14) 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
 /* Stack of fields inside a card */
 .stack {
   display: flex;

@@ -1,6 +1,6 @@
 // File: frontend/app/(auth)/change-password/page.js
 // Purpose: Change Password page (route "/change-password") for logged-in instructors.
-//          Opened from Settings -> Security until the Security page (IAM-17) is built.
+//          Opened from the Change button on the Security page (IAM-17).
 //          Logged-out visitors go to the login page; other roles see Access Denied (IAM-18).
 // Screens: IAM-13 Change Password
 
