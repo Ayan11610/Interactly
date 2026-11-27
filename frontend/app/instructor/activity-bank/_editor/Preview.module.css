@@ -1,0 +1,124 @@
+/*
+  File: frontend/app/instructor/activity-bank/_editor/Preview.module.css
+  Purpose: Styles for the activity preview: the dashed stage, the phone and the projector.
+  Source: docs/design/screens/QZ-03.html
+*/
+
+.notice {
+  align-self: flex-start;
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-32);
+  padding: var(--space-24);
+  border: var(--bw-default) dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.phone {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(340px, 100%);
+  height: 640px;
+  overflow: hidden;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  box-shadow: var(--shadow-md);
+}
+
+.phoneTop,
+.phoneBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-10) var(--space-14);
+  background: var(--bg-surface);
+}
+
+.phoneTop {
+  border-bottom: var(--bw-default) solid var(--border-strong);
+}
+
+.phoneBottom {
+  border-top: var(--bw-default) solid var(--border-strong);
+}
+
+.code {
+  padding: 3px var(--space-8);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+}
+
+.phoneMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-14);
+  overflow-y: auto;
+  font-size: 15px;
+}
+
+.phoneQuestion {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10);
+}
+
+.tilesStacked {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.screen {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-28);
+  box-sizing: border-box;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.screenTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  font-family: var(--font-mono);
+}
+
+.joinLine {
+  color: var(--text-secondary);
+}
+
+.timer {
+  color: var(--action-primary);
+}
+
+.screenQuestion {
+  font-family: var(--font-display);
+  font-size: var(--fs-projector-title);
+  font-weight: 700;
+  line-height: 1.2;
+}

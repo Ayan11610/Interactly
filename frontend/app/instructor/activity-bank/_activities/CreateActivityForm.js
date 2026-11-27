@@ -1,8 +1,7 @@
 // File: frontend/app/instructor/activity-bank/_activities/CreateActivityForm.js
 // Purpose: The Create Activity form: pick a type, name it and add tags (comma separated,
-//          saved as conceptTags). It saves the activity and opens the bank with the ST-32
-//          toast. The design's "Continue to editor" opens the activity editor (IS-13), which
-//          comes in step 8, so the button says "Create activity" until then.
+//          saved as conceptTags). "Continue to editor" saves the activity and opens its
+//          editor (POL-02, TF-02 or QZ-02), where the question and answers are written.
 // Source: docs/design/screens/IS-12.html
 // Screens: IS-12 Create Activity, ST-32 (shown on the bank page)
 // Diagram: sequence 5.5.7 (createActivity(configuration, conceptTags) -> <<Activity Created>>)
@@ -31,7 +30,7 @@ function splitTags(text) {
   return tags;
 }
 
-// Shows the two cards and the Cancel / Create activity buttons
+// Shows the two cards and the Cancel / Continue to editor buttons
 export default function CreateActivityForm() {
   const router = useRouter();
   const { session } = useAuth();
@@ -48,7 +47,7 @@ export default function CreateActivityForm() {
     setTitleError("");
   }
 
-  // Checks the name, saves the activity and opens the bank
+  // Checks the name, saves the activity and opens its editor
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
@@ -61,7 +60,7 @@ export default function CreateActivityForm() {
     try {
       const fields = { title: title, activityType: activityType, conceptTags: splitTags(tags) };
       const created = await createActivity(session.access_token, fields);
-      router.push("/instructor/activity-bank?created=" + created.id);
+      router.push("/instructor/activity-bank/" + created.id);
     } catch (err) {
       setError(err.message);
       setBusy(false);
@@ -89,7 +88,7 @@ export default function CreateActivityForm() {
           Cancel
         </Button>
         <Button type="submit" variant="primary" size="md" disabled={busy}>
-          {busy ? "Creating…" : "Create activity"}
+          {busy ? "Creating…" : "Continue to editor"}
         </Button>
       </div>
     </form>

@@ -1,0 +1,87 @@
+/*
+  File: frontend/app/instructor/activity-bank/_editor/OptionRow.module.css
+  Purpose: Styles for one answer option row in the activity editor.
+  Source: docs/design/screens/QZ-02.html (option rows)
+*/
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-14);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.correctOption {
+  background: var(--bg-tint);
+}
+
+.letter {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-md);
+  color: var(--text-on-light);
+}
+
+.letterA {
+  background: var(--answer-a);
+}
+
+.letterB {
+  background: var(--answer-b);
+}
+
+.letterC {
+  background: var(--answer-c);
+}
+
+.letterD {
+  background: var(--answer-d);
+  color: var(--text-on-dark);
+}
+
+.optionInput {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 var(--space-10);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.optionInput[readonly] {
+  background: var(--bg-sunken);
+}
+
+.correctButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  height: 36px;
+  padding: 0 var(--space-10);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.correctOn {
+  background: var(--text-primary);
+  color: var(--bg-surface);
+}

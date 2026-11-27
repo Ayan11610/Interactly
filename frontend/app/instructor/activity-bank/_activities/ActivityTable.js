@@ -6,6 +6,7 @@
 // Source: docs/design/screens/IS-10.html
 // Screens: IS-10 Activity Bank, IS-11 Activity Library, IS-23
 
+import Link from "next/link";
 import Table from "@/components/Table/Table";
 import Button from "@/components/Button/Button";
 import IconButton from "@/components/IconButton/IconButton";
@@ -37,7 +38,11 @@ export default function ActivityTable({ activities, onDelete }) {
   const rows = [];
   for (const activity of activities) {
     rows.push({
-      activity: <span className={styles.name}>{activity.title}</span>,
+      activity: (
+        <Link href={"/instructor/activity-bank/" + activity.id} className={styles.name}>
+          {activity.title}
+        </Link>
+      ),
       type: (
         <span className={shared.typeChip} style={{ background: activityTypes[activity.activityType].tint }}>
           {getActivityTypeLabel(activity.activityType)}
