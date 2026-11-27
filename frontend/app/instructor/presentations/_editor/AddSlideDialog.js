@@ -73,7 +73,7 @@ export default function AddSlideDialog({ onAdd, onClose }) {
       )}
       {slideType === "activity" && activities && activities.length === 0 && (
         <p className={styles.settingsNote}>
-          Your activity bank is empty. <Link href="/instructor/activity-bank">Go to the activity bank</Link>
+          Your activity bank is empty. <Link href="/instructor/activity-bank/new">Create an activity</Link>
         </p>
       )}
     </Dialog>

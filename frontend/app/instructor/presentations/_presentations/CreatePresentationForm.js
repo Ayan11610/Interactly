@@ -51,6 +51,9 @@ export default function CreatePresentationForm() {
   // Saves one field as the user types
   function handleChange(field, text) {
     setValues({ ...values, [field]: text });
+    if (field === "title") {
+      setTitleError("");
+    }
   }
 
   // Keeps the chosen PDF and checks it straight away

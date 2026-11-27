@@ -68,7 +68,7 @@ export default function PopularActivities({ activities }) {
           title="Your activity bank is empty"
           text="Make a quiz, poll or true / false question to reuse in any presentation."
           actionLabel="Create activity"
-          actionHref="/instructor/activity-bank"
+          actionHref="/instructor/activity-bank/new"
         />
       )}
       {rows.length > 0 && <Table columns={columns} rows={rows} caption="Popular activities" />}

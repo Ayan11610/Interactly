@@ -1,0 +1,67 @@
+/*
+  File: frontend/app/instructor/activity-bank/_activities/Activities.module.css
+  Purpose: Styles for the activity bank pages (table cells, the type picker on IS-12).
+           The toolbar, chips and form layout come from Presentations.module.css.
+  Source: docs/design/screens/IS-10.html, IS-12.html
+*/
+
+.name {
+  font-weight: 600;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.type {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-14);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.type[aria-pressed="true"] {
+  border-width: var(--bw-selected);
+  background: var(--bg-tint);
+  box-shadow: var(--shadow-sm);
+}
+
+.type:disabled {
+  border-style: dashed;
+  border-color: var(--neutral-400);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.soon {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: var(--fs-caption);
+}

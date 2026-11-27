@@ -1,9 +1,9 @@
 // File: frontend/app/instructor/presentations/_presentations/EditPresentationForm.js
 // Purpose: The Edit Presentation Details form: loads the presentation, lets the instructor
 //          change the title and description, saves through PATCH /api/presentations/:id and
-//          shows a "Details saved" toast (same toast component as ST-29 / ST-30).
+//          shows the ST-31 "Saved" toast.
 // Source: docs/design/screens/IS-05.html
-// Screens: IS-05 Edit Presentation Details, ERR-08 (failed to load)
+// Screens: IS-05 Edit Presentation Details, ST-31 (Saved toast), ERR-08 (failed to load)
 
 "use client";
 
@@ -48,6 +48,9 @@ function LoadedForm({ presentation }) {
   // Saves one field as the user types
   function handleChange(field, text) {
     setValues({ ...values, [field]: text });
+    if (field === "title") {
+      setTitleError("");
+    }
     setSaved(false);
   }
 
@@ -86,8 +89,8 @@ function LoadedForm({ presentation }) {
       </div>
       {saved && (
         <Toast
-          title="Details saved"
-          text={"“" + values.title.trim() + "”"}
+          title="Saved"
+          text="All changes are up to date"
           onClose={() => setSaved(false)}
           action={
             <Button href={editorHref} size="md">
