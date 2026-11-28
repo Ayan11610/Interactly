@@ -58,7 +58,7 @@ export default function LobbyView({ sessionId }) {
   const backToJoin = () => router.push("/join");
 
   if (sessionStatus === "ended") {
-    return <JoinProblem screen={endedScreen(data.session.title)} />;
+    return <JoinProblem screen={endedScreen(data.session.title, sessionId)} />;
   }
   if (myStatus === "removed" || myStatus === "left") {
     return <JoinProblem screen={problemScreen("blocked", {}, { reset: backToJoin, retry: backToJoin })} />;

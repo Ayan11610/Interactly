@@ -1,0 +1,20 @@
+/*
+  File: frontend/components/QrCode/QrCode.module.css
+  Purpose: Styles for QrCode: a white box with an ink border, the QR filling it.
+  Source: docs/design/screens/SM-10.html (QR code box)
+*/
+
+.qr {
+  flex: none;
+  padding: 10px;
+  box-sizing: border-box;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--activity-open);
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

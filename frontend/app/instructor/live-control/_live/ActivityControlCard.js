@@ -2,7 +2,9 @@
 // Purpose: The control panel's main card when the slide on screen is an activity. Before it
 //          starts: what is missing, or "Start activity". While it runs: the countdown or time
 //          left, "19 / 26 answered", the live bars, "Close and show results" and "Add 30s".
-//          After it closes: responses, % correct, average time, the bars and "Run again".
+//          "Lock" stops answers but keeps the results from the room until "Show results".
+//          After it closes: responses, % correct, average time, the bars, "Run again" and
+//          "Export" (CSV of every answer).
 // Source: docs/design/screens/POL-04.html, POL-07.html (also TF-04 / TF-07, QZ-04 / QZ-07)
 // Screens: LC-01, POL-04, POL-07, TF-04, TF-07, QZ-04, QZ-07, CAS-02
 
@@ -34,8 +36,9 @@ function clockText(clock) {
 }
 
 // run is the live view's activityRun; connected is how many people are here;
-// onAction("start" | "close" | "add-time") runs a button; projectorHref opens LC-02
-export default function ActivityControlCard({ run, connected, busy, onAction, projectorHref }) {
+// onAction("start" | "close" | "lock" | "show-results" | "add-time") runs a button;
+// onExport downloads the answers; projectorHref opens LC-02
+export default function ActivityControlCard({ run, connected, busy, onAction, onExport, projectorHref }) {
   const clock = useActivityClock(run.control, run.serverNow);
   const activity = run.activity;
   const results = run.results;
@@ -92,6 +95,9 @@ export default function ActivityControlCard({ run, connected, busy, onAction, pr
           <Button icon="reports" size="md" variant="primary" onClick={() => onAction("close")} disabled={busy}>
             Close and show results
           </Button>
+          <Button icon="lock" size="md" onClick={() => onAction("lock")} disabled={busy}>
+            Lock
+          </Button>
           {run.control.timeLimit !== null && (
             <Button icon="clock" size="md" onClick={() => onAction("add-time")} disabled={busy}>
               Add 30s
@@ -99,10 +105,21 @@ export default function ActivityControlCard({ run, connected, busy, onAction, pr
           )}
         </div>
       )}
+      {status === "closed" && !run.control.visibility && (
+        <p className={styles.note}>Locked: answers are closed and the room does not see the results yet.</p>
+      )}
       {status === "closed" && (
         <div className={styles.buttons}>
+          {!run.control.visibility && (
+            <Button icon="eye" size="md" variant="primary" onClick={() => onAction("show-results")} disabled={busy}>
+              Show results
+            </Button>
+          )}
           <Button icon="refresh" size="md" onClick={() => onAction("start")} disabled={busy}>
             Run again
+          </Button>
+          <Button icon="download" size="md" onClick={onExport}>
+            Export
           </Button>
         </div>
       )}

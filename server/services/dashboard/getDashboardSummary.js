@@ -1,13 +1,12 @@
 // File: server/services/dashboard/getDashboardSummary.js
-// Purpose: Collects the dashboard numbers and lists for one instructor.
-//          Recent presentations (step 7), sessions this month and the next sessions (step 6)
-//          are real. The other tables do not exist yet, so those values start at 0. When a
-//          later step creates a table, it adds its query and replaces the matching line
-//          below. The response shape stays the same, so the frontend does not need to change.
+// Purpose: Collects the dashboard numbers and lists for one instructor: sessions this month,
+//          participants, average response rate and activities run, the recent presentations
+//          and the next sessions.
 // Screens: GEN-01 (Instructor Main Dashboard)
 
 const getPresentations = require("../presentations/getPresentations");
 const getSessions = require("../sessions/getSessions");
+const countParticipation = require("../../queries/dashboard/countParticipation");
 
 // How many presentations / sessions the two dashboard panels show
 const recentLimit = 3;
@@ -42,16 +41,17 @@ function pickUpcoming(sessions) {
 // Returns { stats, recentPresentations, upcomingSessions } for the given instructor id
 async function getDashboardSummary(instructorId) {
   const sessions = await getSessions(instructorId);
+  const participation = await countParticipation(instructorId);
 
   const stats = {
     // Sessions this instructor started in the current month
     sessionsThisMonth: countSessionsThisMonth(sessions),
-    // Step 6 (session_participants table): people who joined this instructor's sessions
-    participants: 0,
-    // Step 8 (responses table): average share of participants who answered, as a percent
-    responseRate: 0,
-    // Step 8 (activities run in sessions): activities launched in this instructor's sessions
-    activitiesRun: 0,
+    // People let into this instructor's sessions
+    participants: participation.participants,
+    // Average share of a session's people who answered an activity, as a percent
+    responseRate: participation.responseRate,
+    // Activities that got answers in this instructor's sessions
+    activitiesRun: participation.activitiesRun,
   };
 
   // The three most recently edited presentations (the list is newest first)

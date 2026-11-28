@@ -78,14 +78,14 @@ export function problemScreen(reason, details, actions) {
   };
 }
 
-// SM-17: shown in the lobby when the host ends the session
-export function endedScreen(title) {
+// SM-17: shown in the lobby when the host ends the session; sessionId opens the recap (QZ-08)
+export function endedScreen(title, sessionId) {
   return {
     screenId: "SM-17",
     title: "This session has ended",
     text: "Thanks for taking part in " + title + ".",
     handNote: "see you next lecture",
-    primary: { label: "See your recap", disabled: true },
+    primary: { label: "See your recap", href: "/live/" + sessionId + "/recap" },
     secondary: home,
   };
 }

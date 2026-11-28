@@ -34,7 +34,7 @@ async function showSlide(instructorId, idFromUrl, body) {
     throw makeError(400, "Only a live or paused session can change slide");
   }
   // Moving on stops any running activity (SessionControl.switchActivity())
-  await saveSessionControl(live.session.id, { activityStatus: "idle", timeLimit: null, startedAt: null });
+  await saveSessionControl(live.session.id, { activityStatus: "idle", timeLimit: null, startedAt: null, visibility: true });
   return getLiveControl(instructorId, idFromUrl);
 }
 

@@ -49,17 +49,26 @@
   letter-spacing: 0.04em;
 }
 
-.main {
+.body {
   position: relative;
+  display: flex;
   flex: 1;
+  gap: 2.5em;
   min-height: 0;
 }
 
-.footer {
+.main {
   position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.joinSide {
   display: flex;
-  justify-content: flex-end;
-  min-height: 1.4em;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
 }
 
 .paused {
@@ -108,38 +117,4 @@
   position: absolute;
   top: 120px;
   left: 46%;
-}
-
-.activity {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.2em;
-  height: 100%;
-}
-
-.activityTop {
-  display: flex;
-  justify-content: space-between;
-  color: var(--text-secondary);
-}
-
-.activityQuestion {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 2.4em;
-  font-weight: 700;
-  line-height: 1.08;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8em;
-}
-
-.correct {
-  margin: 0;
-  font-size: 1.15em;
-  font-weight: 600;
 }

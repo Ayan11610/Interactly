@@ -19,6 +19,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useLiveControl } from "@/hooks/useLiveControl";
 import { useSlideKeys } from "@/hooks/useSlideKeys";
 import { changeSessionStatus } from "@/services/sessionService";
+import { downloadActivityCsv } from "@/services/liveService";
 import BackLink from "../../sessions/_details/BackLink";
 import SessionStatusDialog from "../../sessions/_details/SessionStatusDialog";
 import columns from "../../sessions/_sessions/Sessions.module.css";
@@ -63,6 +64,16 @@ export default function LiveControlView({ sessionId }) {
     }
   }
 
+  // Downloads the answers to the activity on screen as a CSV file
+  async function handleExport() {
+    setStatusError("");
+    try {
+      await downloadActivityCsv(login.access_token, live.session.id);
+    } catch (err) {
+      setStatusError(err.message);
+    }
+  }
+
   // After Pause the page shows the new status; after End it goes back to the session's details
   function handleDone(updated) {
     const action = dialog;
@@ -102,6 +113,7 @@ export default function LiveControlView({ sessionId }) {
               connected={live.session.connectedCount}
               busy={control.busy}
               onAction={control.runActivity}
+              onExport={handleExport}
               projectorHref={"/projector/" + live.session.id}
             />
           ) : (

@@ -53,7 +53,7 @@ export default function SessionDetailsView({ sessionId, screenId, eyebrow }) {
   // Keeps the updated session and shows the matching toast
   function handleChanged(updated, action) {
     setActionError("");
-    setData(updated);
+    setData({ ...updated, joinQr: data.joinQr });
     setToast(toastFor(action, updated));
   }
 

@@ -1,0 +1,39 @@
+/*
+  File: frontend/app/projector/_projector/ProjectorActivity.module.css
+  Purpose: Styles for the projector during an activity (question, tiles, results line).
+  Source: docs/design/screens/LC-02.dc.html
+*/
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2em;
+  height: 100%;
+}
+
+.activityTop {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+.activityQuestion {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.4em;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em;
+}
+
+.correct {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 600;
+}

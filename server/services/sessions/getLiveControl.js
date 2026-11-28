@@ -12,6 +12,7 @@ const getSlides = require("../slides/getSlides");
 const findOwnSession = require("./findOwnSession");
 const formatSession = require("./formatSession");
 const getHostRun = require("../liveActivities/getHostRun");
+const makeQrSvg = require("../../utils/makeQrSvg");
 
 // Returns the id of the slide on screen: the saved one if it still exists, else the first
 function pickCurrentSlide(savedSlideId, slides) {
@@ -31,6 +32,7 @@ function pickCurrentSlide(savedSlideId, slides) {
 async function getLiveControl(instructorId, idFromUrl) {
   const row = await findOwnSession(instructorId, idFromUrl);
   const session = formatSession(row);
+  session.joinQr = await makeQrSvg(session.joinLink);
 
   // A deleted presentation leaves the session with no slides
   let slides = [];

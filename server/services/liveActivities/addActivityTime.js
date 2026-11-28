@@ -19,6 +19,7 @@ async function addActivityTime(instructorId, idFromUrl) {
     activityStatus: "live",
     timeLimit: run.control.time_limit + extraSeconds,
     startedAt: run.control.started_at,
+    visibility: run.control.visibility,
   });
   return run.session.id;
 }

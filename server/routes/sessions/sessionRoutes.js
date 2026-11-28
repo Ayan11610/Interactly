@@ -17,6 +17,7 @@ const endSession = require("../../controllers/sessions/endSession");
 const getLiveControl = require("../../controllers/sessions/getLiveControl");
 const showSlide = require("../../controllers/sessions/showSlide");
 const controlActivity = require("../../controllers/liveActivities/controlActivity");
+const exportResponses = require("../../controllers/liveActivities/exportResponses");
 const participantRoutes = require("./participantRoutes");
 
 const router = express.Router();
@@ -48,10 +49,15 @@ router.get("/:id/live", getLiveControl);
 // PATCH /api/sessions/:id/current-slide
 router.patch("/:id/current-slide", showSlide);
 
-// POST /api/sessions/:id/activity/start, /close, /add-time (the activity on screen)
+// POST /api/sessions/:id/activity/start, /close, /lock, /show-results, /add-time
 router.post("/:id/activity/start", controlActivity.startActivity);
 router.post("/:id/activity/close", controlActivity.closeActivity);
+router.post("/:id/activity/lock", controlActivity.lockActivity);
+router.post("/:id/activity/show-results", controlActivity.showActivityResults);
 router.post("/:id/activity/add-time", controlActivity.addActivityTime);
+
+// GET /api/sessions/:id/activity/export (CSV of the answers)
+router.get("/:id/activity/export", exportResponses);
 
 // /api/sessions/:id/participants/...
 router.use("/:id/participants", participantRoutes);

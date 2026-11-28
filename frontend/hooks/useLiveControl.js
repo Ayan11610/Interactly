@@ -62,7 +62,7 @@ export function useLiveControl(sessionId) {
     setBusy(false);
   }
 
-  // Runs an activity button ("start", "close" or "add-time") and keeps the new view
+  // Runs an activity button ("start", "close", "lock", "show-results", "add-time") and keeps the new view
   async function runActivity(action) {
     setBusy(true);
     setMoveError("");

@@ -1,6 +1,6 @@
 // File: frontend/app/instructor/_dashboard/StatRow.js
-// Purpose: The four numbers at the top of the dashboard. They are 0 until the sessions,
-//          participants and responses tables exist (steps 6 to 8); the backend fills them in.
+// Purpose: The four numbers at the top of the dashboard: sessions this month, participants,
+//          average response rate and activities run (worked out by the backend).
 // Screens: GEN-01
 
 import StatCard from "@/components/StatCard/StatCard";

@@ -1,8 +1,9 @@
 // File: frontend/app/instructor/sessions/_details/AccessView.js
 // Purpose: Session Access Information: the big join code, where to type it, "Copy link", and
 //          the access rules. The rules save straight away, but only before the session starts
-//          (the backend refuses changes after that). "Show on projector" (LC-02) and
-//          "University accounts only" are greyed out: they are not in phase 1.
+//          (the backend refuses changes after that). The QR code opens the join link.
+//          "Show on projector" opens LC-02. "University accounts only" is greyed out: it is
+//          not in phase 1.
 // Source: docs/design/screens/SM-10.html
 // Screens: SM-10 Session Access Information, ERR-08
 
@@ -13,6 +14,7 @@ import PageHeader from "@/components/PageHeader/PageHeader";
 import Card from "@/components/Card/Card";
 import Button from "@/components/Button/Button";
 import Toggle from "@/components/Toggle/Toggle";
+import QrCode from "@/components/QrCode/QrCode";
 import Toast from "@/components/Toast/Toast";
 import Alert from "@/components/Alert/Alert";
 import Skeleton from "@/components/Skeleton/Skeleton";
@@ -55,7 +57,7 @@ export default function AccessView({ sessionId }) {
     setSaveError("");
     try {
       const updated = await updateSession(session.access_token, sessionId, fields);
-      setData(updated);
+      setData({ ...updated, joinQr: data.joinQr });
       setToast("Saved");
     } catch (err) {
       setSaveError(err.message);
@@ -77,15 +79,20 @@ export default function AccessView({ sessionId }) {
       {saveError && <Alert tone="error" title="That didn't work">{saveError}</Alert>}
       <div className={columns.columns}>
         <div className={columns.wide}>
-          <Card raised className={shared.panel}>
-            <span className={styles.label}>Join code</span>
-            <span className={styles.hugeCode}>{formatJoinCode(data.sessionCode)}</span>
-            <span>
-              Go to <strong>{site}</strong> and type the code.
-            </span>
-            <div className={styles.rowActions}>
-              <Button icon="copy" size="md" onClick={handleCopy}>Copy link</Button>
-              <Button icon="eye" size="md" disabled title="Coming soon">Show on projector</Button>
+          <Card raised className={styles.qrPanel}>
+            <QrCode svg={data.joinQr} code={data.sessionCode} size={200} />
+            <div className={styles.qrText}>
+              <span className={styles.label}>Join code</span>
+              <span className={styles.hugeCode}>{formatJoinCode(data.sessionCode)}</span>
+              <span>
+                Go to <strong>{site}</strong> and type the code, or scan the QR code.
+              </span>
+              <div className={styles.rowActions}>
+                <Button icon="copy" size="md" onClick={handleCopy}>Copy link</Button>
+                <Button icon="presentation" size="md" href={"/projector/" + data.id} target="_blank" rel="noopener">
+                  Show on projector
+                </Button>
+              </div>
             </div>
           </Card>
         </div>

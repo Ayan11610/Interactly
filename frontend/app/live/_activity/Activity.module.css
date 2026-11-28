@@ -101,3 +101,9 @@
   font-weight: 700;
   line-height: 1;
 }
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}

@@ -22,11 +22,15 @@ export default function PhoneActivity({ sessionId, mine, onAnswered, onDone }) {
   if (clock.phase === "countdown") {
     return <CountdownScreen activity={activity} countdown={clock.countdown} />;
   }
+  if (clock.phase === "closed" && !mine.control.visibility) {
+    return <WaitingScreen activity={activity} myAnswer={mine.myAnswer} results={null} locked />;
+  }
   if (clock.phase === "closed") {
-    return <ResultScreen activity={activity} myAnswer={mine.myAnswer} results={mine.results} onDone={onDone} />;
+    const recapHref = "/live/" + sessionId + "/recap";
+    return <ResultScreen activity={activity} myAnswer={mine.myAnswer} results={mine.results} recapHref={recapHref} onDone={onDone} />;
   }
   if (clock.phase === "open" && !mine.myAnswer) {
     return <AnswerScreen sessionId={sessionId} activity={activity} secondsLeft={clock.secondsLeft} onAnswered={onAnswered} />;
   }
-  return <WaitingScreen activity={activity} myAnswer={mine.myAnswer} results={mine.results} timeUp={clock.phase === "timeup"} />;
+  return <WaitingScreen activity={activity} myAnswer={mine.myAnswer} results={mine.results} />;
 }

@@ -1,8 +1,8 @@
 // File: frontend/app/projector/_projector/ProjectorActivity.js
 // Purpose: The projector during an activity: the "Get ready" countdown (CAS-02), then the
 //          question with the answer tiles, the time left and how many answered (a poll with
-//          live bars shows the bars instead), and after it closes the results with the
-//          correct answer.
+//          live bars shows the bars instead), "Answers locked" while the host holds the
+//          results back, and after it closes the results with the correct answer.
 // Source: docs/design/screens/LC-02.dc.html, CAS-02.html, QZ-03.html (projector bars)
 // Screens: LC-02, CAS-02, POL-07, TF-07, QZ-07
 
@@ -15,7 +15,7 @@ import { getActivityTypeLabel } from "@/services/activityTypes";
 import { letters } from "@/services/activityContent";
 import { makeBars, correctText, formatSeconds } from "@/services/runLabels";
 import ProjectorMessage from "./ProjectorMessage";
-import styles from "./Projector.module.css";
+import styles from "./ProjectorActivity.module.css";
 
 // Returns the small line above the question, e.g. "Quiz · 0:34" or "Poll · Time's up"
 function eyebrow(activity, clock) {
@@ -37,6 +37,10 @@ export default function ProjectorActivity({ run }) {
 
   if (clock.phase === "countdown") {
     return <ProjectorMessage title={String(clock.countdown)} text="Get ready… answers open on your phone." />;
+  }
+
+  if (clock.phase === "closed" && !run.control.visibility) {
+    return <ProjectorMessage title="Answers locked" text="Results coming up." />;
   }
 
   const closed = clock.phase === "closed";

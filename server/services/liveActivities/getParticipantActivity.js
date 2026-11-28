@@ -5,17 +5,24 @@
 //          False activity can keep results hidden with "Show results to students" off).
 // Screens: CAS-02, POL-05 to POL-08, TF-05 to TF-08, QZ-05 to QZ-08
 // Diagram: sequence 5.5.5 (viewActivity(activityId) -> activityDetails), 5.5.4 (feedback, score)
+// Feedback extras: streak (right answers in a row) and perfect (right and very fast), QZ-06.
 
 const findMyResponse = require("../../queries/activityResponses/findMyResponse");
 const findResponsesForRun = require("../../queries/activityResponses/findResponsesForRun");
+const findSessionResponses = require("../../queries/activityResponses/findSessionResponses");
+const { countStreak, isPerfect } = require("./recapRules");
 const findMyRun = require("./findMyRun");
 const summarizeResponses = require("./summarizeResponses");
 const { formatControl, formatRunActivity } = require("./formatRun");
 
 // True when this participant may see the answer key and the class's votes now
-function canSeeResults(activity, status) {
+// (a locked activity keeps them hidden until the host shows the results)
+function canSeeResults(activity, control) {
   const settings = activity.configuration.settings;
-  if (status === "live") {
+  if (control.status === "closed" && !control.visibility) {
+    return false;
+  }
+  if (control.status === "live") {
     return activity.activity_type === "poll" && settings.showLiveBars;
   }
   if (activity.activity_type === "true_false") {
@@ -33,7 +40,7 @@ async function getParticipantActivity(profile, idFromUrl) {
   }
 
   const activity = my.run.activity;
-  const showResults = canSeeResults(activity, control.status);
+  const showResults = canSeeResults(activity, control);
   const closedAndShown = control.status === "closed" && showResults;
 
   let myAnswer = null;
@@ -43,6 +50,12 @@ async function getParticipantActivity(profile, idFromUrl) {
     if (closedAndShown) {
       myAnswer.isCorrect = mine.is_correct;
       myAnswer.score = mine.score;
+      if (activity.activity_type !== "poll") {
+        const allRows = await findSessionResponses(my.session.id);
+        const myRows = allRows.filter((row) => row.participation_id === my.participant.id);
+        myAnswer.streak = countStreak(myRows);
+        myAnswer.perfect = isPerfect({ ...mine, configuration: activity.configuration });
+      }
     }
   }
 

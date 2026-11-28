@@ -1,0 +1,75 @@
+/*
+  File: frontend/app/live/_recap/RecapLists.module.css
+  Purpose: Styles for the recap's "Your answers" and "Around you" lists.
+  Source: docs/design/screens/QZ-08.html
+*/
+
+.small {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.listTitle {
+  margin: 0 0 var(--space-10);
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-14);
+  border-bottom: var(--bw-default) solid var(--border-subtle);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.me {
+  background: var(--bg-tint);
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowRank,
+.rowPoints {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-md);
+}
+
+.right,
+.wrong {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.right {
+  background: var(--tint-mint);
+}
+
+.wrong {
+  background: var(--tint-peach);
+}

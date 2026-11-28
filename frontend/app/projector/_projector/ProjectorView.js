@@ -2,8 +2,8 @@
 // Purpose: The big screen the audience sees: the join address and code at the top, the slide
 //          on screen in the middle, and how many people are here. It follows the control panel
 //          live (Socket.IO). A presentation clicker or the arrow keys also change slide.
-//          On an activity slide it shows the activity (ProjectorActivity). The design's QR
-//          code is left out for now (it needs a QR package).
+//          On an activity slide it shows the activity (ProjectorActivity). The QR code on the
+//          right opens the join page on a phone.
 // Source: docs/design/screens/LC-02.dc.html
 // Screens: LC-02 Live Presentation Screen, CAS-02, POL-07, TF-07, QZ-07
 
@@ -11,6 +11,7 @@
 
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo/Logo";
+import QrCode from "@/components/QrCode/QrCode";
 import SlideView from "@/components/SlideView/SlideView";
 import { RoughFilter, SpiralDoodle, StarDoodle, BoltDoodle } from "@/components/Doodles/Doodles";
 import { useLiveControl } from "@/hooks/useLiveControl";
@@ -77,18 +78,22 @@ export default function ProjectorView({ sessionId }) {
         )}
       </header>
 
-      <main className={styles.main}>
-        {main}
-        {status === "paused" && (
-          <div className={styles.paused}>
-            <ProjectorMessage title="Paused" text="We'll be right back." />
-          </div>
+      <div className={styles.body}>
+        <main className={styles.main}>
+          {main}
+          {status === "paused" && (
+            <div className={styles.paused}>
+              <ProjectorMessage title="Paused" text="We'll be right back." />
+            </div>
+          )}
+        </main>
+        {live && status !== "ended" && (
+          <aside className={styles.joinSide}>
+            <QrCode svg={live.session.joinQr} code={live.session.sessionCode} size="11.5em" />
+            <span>{peopleText(live.session.connectedCount)}</span>
+          </aside>
         )}
-      </main>
-
-      <footer className={styles.footer}>
-        {live && status !== "ended" && <span>{peopleText(live.session.connectedCount)}</span>}
-      </footer>
+      </div>
     </div>
   );
 }

@@ -21,7 +21,12 @@ async function startActivity(instructorId, idFromUrl) {
 
   await deleteResponsesForRun(run.session.id, run.activity.id);
   const startedAt = new Date(Date.now() + countdownSeconds * 1000);
-  await saveSessionControl(run.session.id, { activityStatus: "live", timeLimit: run.activity.duration, startedAt: startedAt });
+  await saveSessionControl(run.session.id, {
+    activityStatus: "live",
+    timeLimit: run.activity.duration,
+    startedAt: startedAt,
+    visibility: true,
+  });
   return run.session.id;
 }
 

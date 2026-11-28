@@ -1,5 +1,5 @@
 // File: frontend/app/live/_activity/WaitingScreen.js
-// Purpose: After answering (or when time runs out): "Answer sent, B · Queue, locked in" and
+// Purpose: After answering (or when time runs out, or the host locks answers): "Answer sent, B · Queue, locked in" and
 //          "Results show when the host closes it", or "Time's up" with no answer. A poll with
 //          live bars also shows how the room is voting.
 // Source: docs/design/screens/POL-06.html, TF-06.html, QZ-06.html (answer sent, time's up)
@@ -21,8 +21,9 @@ export function pickedText(activity, choices) {
   return parts.join(", ");
 }
 
-// myAnswer is { choices } or null; results are live poll counts or null; timeUp = timer ended
-export default function WaitingScreen({ activity, myAnswer, results, timeUp }) {
+// myAnswer is { choices } or null; results are live poll counts or null; locked = the host
+// stopped answers and holds the results back
+export default function WaitingScreen({ activity, myAnswer, results, locked = false }) {
   return (
     <div className={styles.screen}>
       <h1 className={styles.question}>{activity.question}</h1>
@@ -34,11 +35,11 @@ export default function WaitingScreen({ activity, myAnswer, results, timeUp }) {
           </>
         ) : (
           <>
-            <Badge tone="lemon">Time's up</Badge>
+            <Badge tone="lemon">{locked ? "Answers locked" : "Time's up"}</Badge>
             <p className={styles.sheetTitle}>No answer sent</p>
           </>
         )}
-        <p className={styles.tip}>Results show when the host closes the activity.</p>
+        <p className={styles.tip}>{locked ? "Answers are locked. Results show soon." : "Results show when the host closes the activity."}</p>
       </div>
       {results && <ResultBars bars={makeBars(activity, results.counts)} />}
     </div>

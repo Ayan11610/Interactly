@@ -11,6 +11,7 @@ const joinSession = require("../../controllers/join/joinSession");
 const getLobby = require("../../controllers/join/getLobby");
 const getMyActivity = require("../../controllers/liveActivities/getMyActivity");
 const submitResponse = require("../../controllers/liveActivities/submitResponse");
+const getRecap = require("../../controllers/liveActivities/getRecap");
 
 const router = express.Router();
 
@@ -28,5 +29,8 @@ router.get("/:sessionId/activity", getMyActivity);
 
 // POST /api/join/:sessionId/responses (send an answer)
 router.post("/:sessionId/responses", submitResponse);
+
+// GET /api/join/:sessionId/recap (the participant's results for the whole session)
+router.get("/:sessionId/recap", getRecap);
 
 module.exports = router;
