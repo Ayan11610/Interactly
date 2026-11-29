@@ -28,7 +28,7 @@ function findCurrentIndex(live) {
 // sessionId comes from the URL. Returns the loaded data (null while loading) plus the actions.
 export function useLiveControl(sessionId) {
   const { session: login } = useAuth();
-  const { data, error, retry, refresh, setData } = useApiData((token) => fetchLiveControl(token, sessionId), sessionId);
+  const { data, error, errorStatus, retry, refresh, setData } = useApiData((token) => fetchLiveControl(token, sessionId), sessionId);
   useHostUpdates(sessionId, refresh);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [moveError, setMoveError] = useState("");
@@ -93,6 +93,7 @@ export function useLiveControl(sessionId) {
   return {
     data: data,
     error: error,
+    errorStatus: errorStatus,
     retry: retry,
     setData: setData,
     pdfUrl: pdfUrl,

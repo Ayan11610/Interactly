@@ -1,12 +1,12 @@
 // File: frontend/services/authErrors.js
 // Purpose: Turns Supabase auth error messages into short, friendly sentences for the forms.
-// Screens: IAM-01 to IAM-09
+// Screens: IAM-01 to IAM-09, ERR-11 (wrong password), ERR-12 (email already registered)
 
 // Supabase error text (lower case, partial match) -> what we show the user
 const knownErrors = [
-  { match: "invalid login credentials", text: "That email and password don't match. Check them and try again." },
+  { match: "invalid login credentials", text: "That email and password don't match. Try again or reset it." },
   { match: "email not confirmed", text: "Please confirm your email first. We can send you a new code." },
-  { match: "user already registered", text: "An account with this email already exists. Try logging in." },
+  { match: "user already registered", text: "This email already has an account. Log in instead." },
   { match: "already been registered", text: "Another account already uses this email." },
   { match: "unable to validate email", text: "That doesn't look like an email address." },
   { match: "token has expired or is invalid", text: "That code is wrong or has expired." },

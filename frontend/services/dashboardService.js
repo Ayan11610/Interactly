@@ -14,7 +14,9 @@ export async function fetchDashboardSummary(accessToken) {
       headers: { Authorization: "Bearer " + accessToken },
     });
   } catch (err) {
-    throw new Error("We couldn't reach the server. Check your connection and try again.");
+    const unreachable = new Error("We couldn't reach the server. Check your connection and try again.");
+    unreachable.status = 0;
+    throw unreachable;
   }
 
   let body = {};
@@ -25,7 +27,9 @@ export async function fetchDashboardSummary(accessToken) {
   }
 
   if (!response.ok) {
-    throw new Error(body.error || "The dashboard didn't load.");
+    const error = new Error(body.error || "The dashboard didn't load.");
+    error.status = response.status;
+    throw error;
   }
   return body;
 }

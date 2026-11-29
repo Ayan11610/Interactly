@@ -38,13 +38,13 @@ function filterAndSort(presentations, search, sort) {
 // Shows the toolbar and the cards (or the loading, error and empty states)
 export default function LibraryView() {
   const params = useSearchParams();
-  const { data, error, retry, setData } = useApiData(fetchPresentations, "library");
+  const { data, error, errorStatus, retry, setData } = useApiData(fetchPresentations, "library");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("recent");
   const [createdId, setCreatedId] = useState(Number(params.get("created")));
 
   if (error) {
-    return <ErrorState text={error} onRetry={retry} />;
+    return <ErrorState text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return <PresentationsSkeleton cards={6} />;

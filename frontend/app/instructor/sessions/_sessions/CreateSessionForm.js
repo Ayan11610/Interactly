@@ -29,10 +29,10 @@ function nextFullHour() {
 export default function CreateSessionForm() {
   const router = useRouter();
   const { session } = useAuth();
-  const { data: presentations, error, retry } = useApiData(fetchPresentations, "create-session");
+  const { data: presentations, error, errorStatus, retry } = useApiData(fetchPresentations, "create-session");
 
   if (error) {
-    return <ErrorState text={error} onRetry={retry} />;
+    return <ErrorState text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!presentations) {
     return <Skeleton height={420} />;

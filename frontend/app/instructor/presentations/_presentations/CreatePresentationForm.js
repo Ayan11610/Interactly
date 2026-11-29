@@ -4,14 +4,14 @@
 //          the "Presentation created" toast. If only the PDF upload fails, the presentation
 //          is already saved, so trying again only sends the PDF.
 // Source: docs/design/screens/IS-03.html
-// Screens: IS-03 Create Presentation, ST-30 (shown on the library page)
+// Screens: IS-03 Create Presentation, ST-30 (shown on the library page), ERR-31 (create failed)
 
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import InlineError from "@/components/InlineError/InlineError";
 import { useAuth } from "@/hooks/useAuth";
 import { createPresentation, uploadPresentationPdf } from "@/services/presentationService";
 import PresentationFields from "./PresentationFields";
@@ -62,9 +62,15 @@ export default function CreatePresentationForm() {
     setFileError(checkFile(chosen));
   }
 
-  // Checks the form, creates the presentation and uploads the PDF if one was chosen
-  async function handleSubmit(event) {
+  // The form's submit: stops the page reload, then saves
+  function handleSubmit(event) {
     event.preventDefault();
+    save();
+  }
+
+  // Checks the form, creates the presentation and uploads the PDF if one was chosen.
+  // "Try again" in the error box calls it too.
+  async function save() {
     setError("");
     const titleMissing = values.title.trim() === "";
     setTitleError(titleMissing ? "Please enter a title." : "");
@@ -92,7 +98,7 @@ export default function CreatePresentationForm() {
       router.push("/instructor/presentations/library?created=" + presentationId);
     } catch (err) {
       if (presentationId) {
-        setError("Your presentation was saved, but the PDF didn't upload. " + err.message);
+        setError("Your presentation was saved, nothing was lost. " + err.message);
       } else {
         setError(err.message);
       }
@@ -111,7 +117,15 @@ export default function CreatePresentationForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      {error && <Alert tone="error" title="Couldn't finish creating the presentation">{error}</Alert>}
+      {error && (
+        <InlineError
+          title={createdId ? "Couldn't upload the PDF" : "Couldn't create the presentation"}
+          text={error}
+          actionLabel="Try again"
+          onAction={save}
+          busy={busyText !== ""}
+        />
+      )}
       <PresentationFields values={values} onChange={handleChange} titleError={titleError} />
       <StartFromPicker value={startFrom} onChange={setStartFrom} file={file} onFile={handleFile} fileError={fileError} />
       <div className={styles.buttons}>

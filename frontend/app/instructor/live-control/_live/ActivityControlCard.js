@@ -6,7 +6,7 @@
 //          After it closes: responses, % correct, average time, the bars, "Run again" and
 //          "Export" (CSV of every answer).
 // Source: docs/design/screens/POL-04.html, POL-07.html (also TF-04 / TF-07, QZ-04 / QZ-07)
-// Screens: LC-01, POL-04, POL-07, TF-04, TF-07, QZ-04, QZ-07, CAS-02
+// Screens: LC-01, POL-04, POL-07, TF-04, TF-07, QZ-04, QZ-07, CAS-02, ERR-37 (not ready)
 
 "use client";
 
@@ -14,6 +14,7 @@ import Card from "@/components/Card/Card";
 import Button from "@/components/Button/Button";
 import ResultBars from "@/components/ResultBars/ResultBars";
 import StatCard from "@/components/StatCard/StatCard";
+import ActivityProblems from "./ActivityProblems";
 import { useActivityClock } from "@/hooks/useActivityClock";
 import { makeBars, correctText, formatSeconds } from "@/services/runLabels";
 import styles from "./ActivityControl.module.css";
@@ -59,11 +60,7 @@ export default function ActivityControlCard({ run, connected, busy, onAction, on
         </Button>
       </div>
 
-      {status === "idle" && run.missing.length > 0 && (
-        <p className={styles.note}>
-          This activity still needs {run.missing.join(", ")}. Finish it in the activity editor first.
-        </p>
-      )}
+      {status === "idle" && run.missing.length > 0 && <ActivityProblems missing={run.missing} activityId={activity.id} />}
       {status === "idle" && run.missing.length === 0 && (
         <div className={styles.idle}>
           <p className={styles.note}>Answers open on every phone after a short "get ready" countdown.</p>

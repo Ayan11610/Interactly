@@ -29,11 +29,11 @@ async function loadBoth(token, sessionId) {
 // sessionId comes from the URL
 export default function EditSessionForm({ sessionId }) {
   const { session } = useAuth();
-  const { data, error, retry } = useApiData((token) => loadBoth(token, sessionId), sessionId);
+  const { data, error, errorStatus, retry } = useApiData((token) => loadBoth(token, sessionId), sessionId);
   const [saved, setSaved] = useState(false);
 
   if (error) {
-    return <ErrorState title="This session didn't load" text={error} onRetry={retry} />;
+    return <ErrorState title="This session didn't load" text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return <Skeleton height={420} />;

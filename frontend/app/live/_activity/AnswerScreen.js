@@ -3,7 +3,8 @@
 //          Tap a tile to pick it (a poll may allow several), then Vote / Submit. The pick can
 //          change until it is sent.
 // Source: docs/design/screens/POL-05.html, TF-05.html, QZ-05.html
-// Screens: POL-05 Poll Participation, TF-05 True / False Participation, QZ-05 Quiz participation
+// Screens: POL-05 Poll Participation, TF-05 True / False Participation, QZ-05 Quiz participation,
+//          ERR-38 to ERR-40 (answer not sent / already answered / closed)
 // Diagram: sequence 5.5.5 (submitResponse(responseData) -> <<Response Recorded>>)
 
 "use client";
@@ -17,6 +18,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { getActivityTypeLabel } from "@/services/activityTypes";
 import { letters } from "@/services/activityContent";
 import { submitAnswer } from "@/services/joinService";
+import { answerProblem } from "./answerProblems";
 import styles from "./Activity.module.css";
 
 // Returns the button text: "Vote", "Submit" or "Submit B"
@@ -35,7 +37,7 @@ export default function AnswerScreen({ sessionId, activity, secondsLeft, onAnswe
   const { session } = useAuth();
   const [picked, setPicked] = useState([]);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [problem, setProblem] = useState(null);
   const several = activity.activityType === "poll" && activity.settings.multipleChoice;
 
   // Picks or un-picks one tile
@@ -52,14 +54,30 @@ export default function AnswerScreen({ sessionId, activity, secondsLeft, onAnswe
   // Sends the answer; the page then shows "Answer sent"
   async function handleSubmit() {
     setBusy(true);
-    setError("");
+    setProblem(null);
     try {
       await submitAnswer(session.access_token, sessionId, picked);
       onAnswered();
     } catch (err) {
-      setError(err.message);
+      setProblem(answerProblem(err));
       setBusy(false);
     }
+  }
+
+  // The big button: normally sends the pick; after a refusal it does what the message says
+  function handleButton() {
+    if (problem && problem.button === "reload") {
+      onAnswered();
+    } else {
+      handleSubmit();
+    }
+  }
+
+  let mainText = "Pick an answer";
+  if (problem) {
+    mainText = problem.buttonText;
+  } else if (picked.length > 0) {
+    mainText = buttonText(activity, picked);
   }
 
   let chip = getActivityTypeLabel(activity.activityType);
@@ -92,9 +110,13 @@ export default function AnswerScreen({ sessionId, activity, secondsLeft, onAnswe
           />
         ))}
       </div>
-      {error && <Alert tone="error" title="Not sent">{error}</Alert>}
-      <Button variant="primary" size="lg" block onClick={handleSubmit} disabled={busy || picked.length === 0}>
-        {picked.length === 0 ? "Pick an answer" : buttonText(activity, picked)}
+      {problem && (
+        <Alert tone="error" title={problem.title}>
+          {problem.text}
+        </Alert>
+      )}
+      <Button variant="primary" size="lg" block onClick={handleButton} disabled={busy || picked.length === 0}>
+        {mainText}
       </Button>
     </div>
   );

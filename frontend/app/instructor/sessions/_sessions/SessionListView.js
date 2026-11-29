@@ -43,13 +43,13 @@ export default function SessionListView({ kind }) {
   const router = useRouter();
   const params = useSearchParams();
   const [toStart, setToStart] = useState(null);
-  const { data, error, retry } = useApiData(fetchSessions, kind);
+  const { data, error, errorStatus, retry } = useApiData(fetchSessions, kind);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("recent");
   const [createdId, setCreatedId] = useState(Number(params.get("created")));
 
   if (error) {
-    return <ErrorState text={error} onRetry={retry} />;
+    return <ErrorState text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return <Skeleton height={320} />;

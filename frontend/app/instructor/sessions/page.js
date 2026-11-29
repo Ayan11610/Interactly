@@ -18,11 +18,11 @@ import styles from "./_sessions/Sessions.module.css";
 
 // Shows the loading, error or finished session dashboard
 export default function SessionDashboardPage() {
-  const { data, error, retry } = useApiData(fetchSessions, "session-dashboard");
+  const { data, error, errorStatus, retry } = useApiData(fetchSessions, "session-dashboard");
   const header = <PageHeader screenId="SM-01" eyebrow="Session dashboard" title="Sessions" actions={<CreateSessionButton />} />;
 
   if (error) {
-    return <ErrorState text={error} onRetry={retry} />;
+    return <ErrorState text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return (

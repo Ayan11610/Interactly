@@ -22,6 +22,7 @@ export default function InstructorDashboardPage() {
   const { session, profile } = useAuth();
   const [summary, setSummary] = useState(null);
   const [error, setError] = useState("");
+  const [errorStatus, setErrorStatus] = useState(undefined);
   const [attempt, setAttempt] = useState(0);
   const accessToken = session ? session.access_token : "";
 
@@ -39,6 +40,7 @@ export default function InstructorDashboardPage() {
       } catch (err) {
         if (active) {
           setError(err.message);
+          setErrorStatus(err.status);
         }
       }
     }
@@ -61,7 +63,7 @@ export default function InstructorDashboardPage() {
   const name = profile ? profile.name : "";
 
   if (error) {
-    return <ErrorState text={error} onRetry={retry} />;
+    return <ErrorState text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!summary) {
     return <DashboardSkeleton name={name} />;

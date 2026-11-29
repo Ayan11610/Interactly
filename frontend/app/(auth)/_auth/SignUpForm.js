@@ -24,7 +24,7 @@ function validate(name, email, password, agreed) {
     return "Enter your name.";
   }
   if (!email.includes("@") || !email.includes(".")) {
-    return "Enter a valid email address.";
+    return "Enter a full email, like name@university.edu.pk";
   }
   const passwordProblem = checkPassword(password);
   if (passwordProblem) {

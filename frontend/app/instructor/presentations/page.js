@@ -28,7 +28,7 @@ async function loadDashboard(token) {
 
 // Shows the loading, error or finished presentation dashboard
 export default function PresentationDashboardPage() {
-  const { data, error, retry, setData } = useApiData(loadDashboard, "dashboard");
+  const { data, error, errorStatus, retry, setData } = useApiData(loadDashboard, "dashboard");
 
   // Takes a deleted presentation out of the list without loading again
   function removePresentation(deleted) {
@@ -39,7 +39,7 @@ export default function PresentationDashboardPage() {
   const header = <PageHeader screenId="IS-01" eyebrow="Presentation dashboard" title="Presentations" actions={<CreateButton />} />;
 
   if (error) {
-    return <ErrorState text={error} onRetry={retry} />;
+    return <ErrorState text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return (

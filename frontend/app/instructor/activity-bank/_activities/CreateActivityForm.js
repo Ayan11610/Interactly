@@ -3,7 +3,7 @@
 //          saved as conceptTags). "Continue to editor" saves the activity and opens its
 //          editor (POL-02, TF-02 or QZ-02), where the question and answers are written.
 // Source: docs/design/screens/IS-12.html
-// Screens: IS-12 Create Activity, ST-32 (shown on the bank page)
+// Screens: IS-12 Create Activity, ST-32 (shown on the bank page), ERR-34 (create failed)
 // Diagram: sequence 5.5.7 (createActivity(configuration, conceptTags) -> <<Activity Created>>)
 
 "use client";
@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import Card from "@/components/Card/Card";
 import TextField from "@/components/TextField/TextField";
 import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import InlineError from "@/components/InlineError/InlineError";
 import { useAuth } from "@/hooks/useAuth";
 import { createActivity } from "@/services/activityService";
 import TypePicker from "./TypePicker";
@@ -47,9 +47,14 @@ export default function CreateActivityForm() {
     setTitleError("");
   }
 
-  // Checks the name, saves the activity and opens its editor
-  async function handleSubmit(event) {
+  // The form's submit: stops the page reload, then saves
+  function handleSubmit(event) {
     event.preventDefault();
+    save();
+  }
+
+  // Checks the name, saves the activity and opens its editor ("Try again" calls it too)
+  async function save() {
     setError("");
     if (title.trim() === "") {
       setTitleError("Please name the activity.");
@@ -69,7 +74,7 @@ export default function CreateActivityForm() {
 
   return (
     <form className={shared.form} onSubmit={handleSubmit} noValidate>
-      {error && <Alert tone="error" title="Couldn't create the activity">{error}</Alert>}
+      {error && <InlineError title="Couldn't create the activity" text={error + " Your settings are still here."} actionLabel="Try again" onAction={save} busy={busy} />}
       <TypePicker value={activityType} onChange={setActivityType} />
       <Card>
         <h3 className={shared.panelTitle}>Name it</h3>

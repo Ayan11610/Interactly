@@ -41,7 +41,7 @@ function filterAndSort(activities, search, type, sort) {
 // Shows the toolbar and table (or the loading, error and empty states)
 export default function ActivityBankView() {
   const params = useSearchParams();
-  const { data, error, retry, setData } = useApiData(fetchActivities, "activity-bank");
+  const { data, error, errorStatus, retry, setData } = useApiData(fetchActivities, "activity-bank");
   const [search, setSearch] = useState("");
   const [type, setType] = useState("");
   const [sort, setSort] = useState("recent");
@@ -49,7 +49,7 @@ export default function ActivityBankView() {
   const [createdId, setCreatedId] = useState(Number(params.get("created")));
 
   if (error) {
-    return <ErrorState text={error} onRetry={retry} />;
+    return <ErrorState text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return <Skeleton height={320} />;

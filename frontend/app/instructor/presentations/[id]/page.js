@@ -1,7 +1,7 @@
 // File: frontend/app/instructor/presentations/[id]/page.js
 // Purpose: Presentation Editor page (route "/instructor/presentations/<id>"): loads the
 //          presentation and its slides, then shows the editor.
-// Screens: IS-04 Presentation Editor, ERR-08 (failed to load)
+// Screens: IS-04 Presentation Editor, ERR-33 (failed to load), ERR-09 / ERR-10 (missing / not yours)
 
 "use client";
 
@@ -17,10 +17,10 @@ import PresentationEditor from "../_editor/PresentationEditor";
 export default function PresentationEditorPage() {
   const params = useParams();
   const loader = (token) => fetchPresentation(token, params.id);
-  const { data, error, retry } = useApiData(loader, params.id);
+  const { data, error, errorStatus, retry } = useApiData(loader, params.id);
 
   if (error) {
-    return <ErrorState title="This presentation didn't load" text={error} onRetry={retry} />;
+    return <ErrorState title="Couldn't load this presentation" text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return (

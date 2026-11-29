@@ -38,13 +38,13 @@ function toastFor(action, session) {
 
 // screenId and eyebrow are "SM-08 Session Details" or "SM-04 Session Overview"
 export default function SessionDetailsView({ sessionId, screenId, eyebrow }) {
-  const { data, error, retry, refresh, setData } = useApiData((token) => fetchSession(token, sessionId), sessionId);
+  const { data, error, errorStatus, retry, refresh, setData } = useApiData((token) => fetchSession(token, sessionId), sessionId);
   useHostUpdates(sessionId, refresh);
   const [toast, setToast] = useState(null);
   const [actionError, setActionError] = useState("");
 
   if (error) {
-    return <ErrorState title="This session didn't load" text={error} onRetry={retry} />;
+    return <ErrorState title="This session didn't load" text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return <Skeleton height={420} />;

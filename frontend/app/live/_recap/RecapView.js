@@ -31,10 +31,10 @@ function ordinal(number) {
 
 // sessionId comes from the URL
 export default function RecapView({ sessionId }) {
-  const { data, error, retry } = useApiData((token) => fetchRecap(token, sessionId), sessionId);
+  const { data, error, errorStatus, retry } = useApiData((token) => fetchRecap(token, sessionId), sessionId);
 
   if (error) {
-    return <ErrorState title="Your recap didn't load" text={error} onRetry={retry} homeHref="/join" />;
+    return <ErrorState title="Your recap didn't load" text={error} onRetry={retry} status={errorStatus} homeHref="/join" />;
   }
   if (!data) {
     return <AppLoader message="Adding up your points…" />;

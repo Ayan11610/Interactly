@@ -31,12 +31,12 @@ import styles from "./Details.module.css";
 // sessionId comes from the URL
 export default function AccessView({ sessionId }) {
   const { session } = useAuth();
-  const { data, error, retry, setData } = useApiData((token) => fetchSession(token, sessionId), sessionId);
+  const { data, error, errorStatus, retry, setData } = useApiData((token) => fetchSession(token, sessionId), sessionId);
   const [toast, setToast] = useState("");
   const [saveError, setSaveError] = useState("");
 
   if (error) {
-    return <ErrorState title="This session didn't load" text={error} onRetry={retry} />;
+    return <ErrorState title="This session didn't load" text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return <Skeleton height={320} />;

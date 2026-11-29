@@ -4,7 +4,7 @@
 //          when its box is left). The designs show the presentation's slide list on the left;
 //          here the editor opens from the activity bank, so that list is left out.
 // Source: docs/design/screens/POL-01.html, POL-02.html, TF-01.html, TF-02.html, QZ-01.html, QZ-02.html
-// Screens: POL-01, POL-02, TF-01, TF-02, QZ-01, QZ-02
+// Screens: POL-01, POL-02, TF-01, TF-02, QZ-01, QZ-02, ERR-35 (save failed)
 // Diagram: sequence 5.5.7 (updateActivity() -> <<Activity Created>>)
 
 "use client";
@@ -13,6 +13,7 @@ import { useState } from "react";
 import PageHeader from "@/components/PageHeader/PageHeader";
 import Card from "@/components/Card/Card";
 import Button from "@/components/Button/Button";
+import InlineError from "@/components/InlineError/InlineError";
 import { useAuth } from "@/hooks/useAuth";
 import { saveActivityContent } from "@/services/activityService";
 import { contentFromActivity } from "@/services/activityContent";
@@ -62,6 +63,14 @@ export default function ActivityEditor({ activity }) {
           Preview
         </Button>
       </Card>
+      {save.status === "error" && (
+        <InlineError
+          title="Couldn't save the activity"
+          text={save.message + " Your edits are still here."}
+          actionLabel="Save now"
+          onAction={() => handleSave(content)}
+        />
+      )}
       <div className={columns.columns}>
         <div className={columns.wide}>
           <QuestionCard type={type} content={content} onChange={setContent} onSave={handleSave} />

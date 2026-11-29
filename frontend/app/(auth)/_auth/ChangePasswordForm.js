@@ -43,7 +43,7 @@ export default function ChangePasswordForm() {
       return;
     }
     if (password !== confirm) {
-      setError("The two new passwords don't match.");
+      setError("These don't match yet. Check the last few characters.");
       return;
     }
     setBusy(true);

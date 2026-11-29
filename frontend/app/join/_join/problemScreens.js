@@ -3,7 +3,7 @@
 //          Texts come from the designs; where the design's case does not exist in phase 1
 //          (university accounts, report recaps) the wording fits what really happened.
 //          actions: retry() tries the same code again, reset() goes back to the code form.
-// Screens: SM-19, SM-21, SM-22, SM-23, SM-24, SM-25
+// Screens: SM-19, SM-21, SM-22, SM-23, SM-24, SM-25, ERR-25
 
 import { formatClock } from "@/services/sessionFormat";
 
@@ -86,6 +86,18 @@ export function endedScreen(title, sessionId) {
     text: "Thanks for taking part in " + title + ".",
     handNote: "see you next lecture",
     primary: { label: "See your recap", href: "/live/" + sessionId + "/recap" },
+    secondary: home,
+  };
+}
+
+// ERR-25: the join failed for another reason (server down, no connection)
+export function joinFailedScreen(actions) {
+  return {
+    screenId: "ERR-25",
+    drawing: "cross",
+    title: "We couldn't join you to that session",
+    text: "The host may have closed joining, or the connection dropped. Check with them.",
+    primary: { label: "Try again", onClick: actions.retry },
     secondary: home,
   };
 }

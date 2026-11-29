@@ -43,9 +43,10 @@ function findMissing(activity) {
   }
   const options = config.options || [];
   let correctCount = 0;
-  for (const option of options) {
+  for (let index = 0; index < options.length; index++) {
+    const option = options[index];
     if (!option.text) {
-      missing.push("an empty option");
+      missing.push("the text of option " + String.fromCharCode(65 + index));
     }
     if (option.correct) {
       correctCount = correctCount + 1;

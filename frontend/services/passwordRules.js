@@ -1,15 +1,15 @@
 // File: frontend/services/passwordRules.js
 // Purpose: The password rule from the design ("At least 8 characters with a number")
 //          and a simple strength score for the IAM-06 strength meter.
-// Screens: IAM-02, IAM-04, IAM-06
+// Screens: IAM-02, IAM-04, IAM-06, ERR-14 (weak password)
 
 // Returns an error message, or "" when the password is good enough
 export function checkPassword(password) {
   if (password.length < 8) {
-    return "Use at least 8 characters.";
+    return "Too short. Use at least 8 characters with a number.";
   }
   if (!/[0-9]/.test(password)) {
-    return "Add at least one number.";
+    return "Add a number. Use at least 8 characters with a number.";
   }
   return "";
 }

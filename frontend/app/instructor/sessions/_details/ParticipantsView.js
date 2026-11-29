@@ -49,7 +49,7 @@ function countFor(participants, filter) {
 // sessionId comes from the URL
 export default function ParticipantsView({ sessionId }) {
   const { session } = useAuth();
-  const { data, error, retry, refresh, setData } = useApiData((token) => loadBoth(token, sessionId), sessionId);
+  const { data, error, errorStatus, retry, refresh, setData } = useApiData((token) => loadBoth(token, sessionId), sessionId);
   useHostUpdates(sessionId, refresh);
   const [filter, setFilter] = useState("");
   const [search, setSearch] = useState("");
@@ -57,7 +57,7 @@ export default function ParticipantsView({ sessionId }) {
   const [actionError, setActionError] = useState("");
 
   if (error) {
-    return <ErrorState title="The participant list didn't load" text={error} onRetry={retry} />;
+    return <ErrorState title="The participant list didn't load" text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return <Skeleton height={320} />;

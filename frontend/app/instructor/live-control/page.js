@@ -31,11 +31,11 @@ function pickRunning(sessions) {
 
 // Shows the running sessions, or the empty state
 export default function LiveControlStartPage() {
-  const { data, error, retry } = useApiData(fetchSessions, "running");
+  const { data, error, errorStatus, retry } = useApiData(fetchSessions, "running");
 
   let body = <Skeleton height={200} />;
   if (error) {
-    body = <ErrorState title="Your sessions didn't load" text={error} onRetry={retry} />;
+    body = <ErrorState title="Your sessions didn't load" text={error} onRetry={retry} status={errorStatus} />;
   } else if (data && pickRunning(data).length === 0) {
     body = (
       <EmptyState

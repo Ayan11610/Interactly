@@ -1,9 +1,21 @@
 // File: frontend/services/apiRequest.js
 // Purpose: Sends one request to our backend with plain fetch and the login token.
 //          The presentation and activity services use it, so each of them stays short.
-// Screens: IS-01 to IS-05, IS-10 to IS-12, IS-22, IS-23, SM-01 to SM-25
+//          If an instructor's login is no longer accepted (401), they are logged out and sent
+//          to the login page with "Your session timed out" (ERR-20).
+// Screens: IS-01 to IS-05, IS-10 to IS-12, IS-22, IS-23, SM-01 to SM-25, ERR-20
+
+import { supabase } from "./supabaseClient";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+// Logs out and opens the login page with the "timed out" note (instructor pages only)
+async function sendToLogin() {
+  if (window.location.pathname.startsWith("/instructor")) {
+    await supabase.auth.signOut();
+    window.location.href = "/login?expired=1";
+  }
+}
 
 // Sends the request and returns the JSON body (or {} for 204 No Content).
 // options: { method, token, json, file } - json is sent as JSON, file (a PDF) as the raw body.
@@ -26,7 +38,10 @@ export async function apiRequest(path, options) {
   try {
     response = await fetch(apiUrl + path, request);
   } catch (err) {
-    throw new Error("We couldn't reach the server. Check your connection and try again.");
+    // Status 0: no answer came back (offline, or the server is down)
+    const unreachable = new Error("We couldn't reach the server. Check your connection and try again.");
+    unreachable.status = 0;
+    throw unreachable;
   }
 
   let body = {};
@@ -36,6 +51,9 @@ export async function apiRequest(path, options) {
     body = {};
   }
 
+  if (response.status === 401) {
+    await sendToLogin();
+  }
   if (!response.ok) {
     let message = body.error || "Something went wrong. Please try again.";
     if (response.status === 413) {

@@ -14,10 +14,10 @@ import ActivityPreview from "../../_editor/ActivityPreview";
 // Loads the activity from the URL id, then shows the preview
 export default function ActivityPreviewPage() {
   const params = useParams();
-  const { data, error, retry } = useApiData((token) => fetchActivity(token, params.id), params.id);
+  const { data, error, errorStatus, retry } = useApiData((token) => fetchActivity(token, params.id), params.id);
 
   if (error) {
-    return <ErrorState title="This activity didn't load" text={error} onRetry={retry} />;
+    return <ErrorState title="This activity didn't load" text={error} onRetry={retry} status={errorStatus} />;
   }
   if (!data) {
     return <Skeleton height={420} />;

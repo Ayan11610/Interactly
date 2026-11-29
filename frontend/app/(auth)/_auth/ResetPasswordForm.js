@@ -1,7 +1,7 @@
 // File: frontend/app/(auth)/_auth/ResetPasswordForm.js
 // Purpose: Lets a user who opened the reset email link choose a new password.
 //          The link logs them in for this one step; afterwards they log in again (IAM-01).
-// Screens: IAM-06 Reset Password
+// Screens: IAM-06 Reset Password, ERR-15 (passwords don't match), ERR-18 (reset link expired)
 
 "use client";
 
@@ -36,7 +36,7 @@ export default function ResetPasswordForm() {
       return;
     }
     if (password !== confirm) {
-      setError("The two passwords don't match.");
+      setError("These don't match yet. Check the last few characters.");
       return;
     }
     setBusy(true);
@@ -47,7 +47,7 @@ export default function ResetPasswordForm() {
       return;
     }
     await logOut();
-    router.push("/login");
+    router.push("/login?reset=1");
   }
 
   // Opened without a valid link (or the link expired)
@@ -55,12 +55,17 @@ export default function ResetPasswordForm() {
     return (
       <div className={styles.form}>
         <AuthHeading title="Set a new password" />
-        <Alert tone="error" title="This reset link has expired">
-          Reset links work once and only for a short time. Ask for a new one.
+        <Alert tone="error" title="That reset link expired">
+          Reset links work for 1 hour, and only once. Ask for a new one.
         </Alert>
         <Button href="/forgot-password" variant="primary" size="lg" block>
           Send a new link
         </Button>
+        <div className={styles.links}>
+          <Link href="/login" className={styles.link}>
+            Back to log in
+          </Link>
+        </div>
       </div>
     );
   }

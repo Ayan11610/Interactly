@@ -1,12 +1,14 @@
 // File: frontend/app/(auth)/_auth/LoginForm.js
 // Purpose: Email + password login form shared by the instructor and student login screens.
 //          After login it sends the user to the home page for their role (read from the profile).
-// Screens: IAM-01 (instructor), IAM-03 (student)
+//          A note on top says why the user is here: the password was just reset, or the
+//          login timed out (?reset=1 / ?expired=1).
+// Screens: IAM-01 (instructor), IAM-03 (student), ERR-13 (bad email), ERR-20 (timed out)
 // Diagram: sequence 5.5.2 (login -> validateCredentials -> Login Successful / Invalid Credentials)
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import TextField from "@/components/TextField/TextField";
@@ -24,6 +26,17 @@ export default function LoginForm({ forStudents = false }) {
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+
+  // Reads ?reset=1 or ?expired=1 from the address once the page opens
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("reset") === "1") {
+      setNote("reset");
+    } else if (params.get("expired") === "1") {
+      setNote("expired");
+    }
+  }, []);
 
   // Logs in, or shows why it failed. Unconfirmed accounts get a new code and go to IAM-07.
   async function handleSubmit(event) {
@@ -31,6 +44,10 @@ export default function LoginForm({ forStudents = false }) {
     setError("");
     if (email.trim() === "" || password === "") {
       setError("Enter your email and password.");
+      return;
+    }
+    if (!email.includes("@") || !email.includes(".")) {
+      setError("Enter a full email, like name@university.edu.pk");
       return;
     }
 
@@ -56,6 +73,10 @@ export default function LoginForm({ forStudents = false }) {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      {note === "reset" && !error && <Alert tone="success" title="Password saved">Log in with your new password.</Alert>}
+      {note === "expired" && !error && (
+        <Alert tone="warning" title="Your session timed out">Log in to pick up where you left off.</Alert>
+      )}
       {error && <Alert tone="error" title="Couldn't log you in">{error}</Alert>}
       <TextField label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       <TextField

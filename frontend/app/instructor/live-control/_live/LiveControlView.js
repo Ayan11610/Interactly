@@ -44,7 +44,7 @@ export default function LiveControlView({ sessionId }) {
   useSlideKeys(running && !dialog, control.goPrevious, control.goNext);
 
   if (control.error) {
-    return <ErrorState title="Live control didn't load" text={control.error} onRetry={control.retry} />;
+    return <ErrorState title="Live control didn't load" text={control.error} onRetry={control.retry} status={control.errorStatus} />;
   }
   if (!live) {
     return <Skeleton height={420} />;

@@ -5,7 +5,7 @@
 //          When the host starts an activity, the phone switches to it (PhoneActivity) until
 //          the participant taps "Back to session" on the results.
 // Source: docs/design/screens/SM-14.html, SM-15.html, SM-17.html
-// Screens: SM-14, SM-15, SM-17, SM-24, ERR-08, CAS-02, POL-05 to POL-08, TF-05 to TF-08,
+// Screens: SM-14, SM-15, SM-17, SM-24, ERR-08, ERR-22 to ERR-24, CAS-02, POL-05 to POL-08, TF-05 to TF-08,
 //          QZ-05 to QZ-08
 // Diagram: state machine (Participant Session: Verified -> Waiting for Activity)
 
@@ -18,6 +18,7 @@ import Toast from "@/components/Toast/Toast";
 import PhoneScreen from "@/components/PhoneScreen/PhoneScreen";
 import AppLoader from "@/components/AppLoader/AppLoader";
 import ErrorState from "@/components/ErrorState/ErrorState";
+import ConnectionBanner from "@/components/ConnectionBanner/ConnectionBanner";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchLobby, fetchMyActivity } from "@/services/joinService";
@@ -29,6 +30,7 @@ import PeopleRow from "./PeopleRow";
 import BubbleGame from "./BubbleGame";
 import { lobbyWords } from "./lobbyWords";
 import { useLobbySocket } from "./useLobbySocket";
+import { reconnectFailedScreen, outOfSyncScreen } from "./connectionScreens";
 import styles from "./Lobby.module.css";
 
 // sessionId comes from the URL
@@ -36,7 +38,7 @@ export default function LobbyView({ sessionId }) {
   const router = useRouter();
   const { session } = useAuth();
   const token = session ? session.access_token : "";
-  const { data, error, retry } = useApiData((loginToken) => fetchLobby(loginToken, sessionId), sessionId);
+  const { data, error, errorStatus, retry } = useApiData((loginToken) => fetchLobby(loginToken, sessionId), sessionId);
   const live = useLobbySocket(token, sessionId);
   const [showJoined, setShowJoined] = useState(true);
   // Reloads when the socket says the activity changed, or when the host lets this person in
@@ -45,7 +47,7 @@ export default function LobbyView({ sessionId }) {
   const [doneRun, setDoneRun] = useState("");
 
   if (error) {
-    return <ErrorState title="The session didn't load" text={error} onRetry={retry} homeHref="/join" />;
+    return <ErrorState title="The session didn't load" text={error} onRetry={retry} status={errorStatus} homeHref="/join" />;
   }
   if (!data) {
     return <AppLoader message="Getting you in…" />;
@@ -63,6 +65,20 @@ export default function LobbyView({ sessionId }) {
   if (myStatus === "removed" || myStatus === "left") {
     return <JoinProblem screen={problemScreen("blocked", {}, { reset: backToJoin, retry: backToJoin })} />;
   }
+  if (live.connection === "failed") {
+    return <JoinProblem screen={reconnectFailedScreen(live.reconnect, backToJoin)} />;
+  }
+  if (mine.error && myStatus !== "waiting") {
+    return <JoinProblem screen={outOfSyncScreen(mine.retry, backToJoin)} />;
+  }
+
+  // The lobby header, with the "Connection lost" banner above it while reconnecting
+  const header = (
+    <>
+      {live.connection === "lost" && <ConnectionBanner onRetry={live.reconnect} />}
+      <LobbyHeader session={data.session} status={sessionStatus} />
+    </>
+  );
 
   // The activity on screen, unless this participant already went back from its results
   const activity = mine.data && mine.data.activity && myStatus !== "waiting" ? mine.data : null;
@@ -72,7 +88,7 @@ export default function LobbyView({ sessionId }) {
   }
   if (activity && runKey !== doneRun) {
     return (
-      <PhoneScreen header={<LobbyHeader session={data.session} status={sessionStatus} />}>
+      <PhoneScreen header={header}>
         <PhoneActivity sessionId={sessionId} mine={activity} onAnswered={mine.refresh} onDone={() => setDoneRun(runKey)} />
       </PhoneScreen>
     );
@@ -80,7 +96,7 @@ export default function LobbyView({ sessionId }) {
 
   const words = lobbyWords(myStatus, sessionStatus);
   return (
-    <PhoneScreen header={<LobbyHeader session={data.session} status={sessionStatus} />}>
+    <PhoneScreen header={header}>
       <div className={styles.lobby}>
         <div className={styles.mascot} aria-hidden="true">
           <Logo size={120} markOnly />
