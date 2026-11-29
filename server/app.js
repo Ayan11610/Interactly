@@ -18,7 +18,7 @@ const errorHandler = require("./middleware/errorHandler");
 const app = express();
 
 // Allow the frontend to call the API and read JSON request bodies
-app.use(cors({ origin: env.clientUrl }));
+app.use(cors({ origin: env.clientUrls }));
 app.use(express.json());
 
 // Routes

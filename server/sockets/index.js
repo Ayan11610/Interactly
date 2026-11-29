@@ -12,7 +12,7 @@ const registerLobbySocket = require("./sessions/lobbySocket");
 
 // Attaches Socket.IO to the server started in index.js
 function setupSockets(httpServer) {
-  const io = new Server(httpServer, { cors: { origin: env.clientUrl } });
+  const io = new Server(httpServer, { cors: { origin: env.clientUrls } });
   io.use(socketAuth);
   io.on("connection", (socket) => {
     registerHostSocket(socket);
