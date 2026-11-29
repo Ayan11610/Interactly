@@ -22,6 +22,6 @@ export const mainNavItems = [
 // alsoCurrentFor lists other pages that highlight the same link (the design highlights
 // Settings on the profile pages IAM-10 and IAM-11 too).
 export const footerNavItems = [
-  { label: "Help", icon: "help", href: "/instructor/help" }, // GEN-05, later phase
+  { label: "Help", icon: "help", href: "/instructor/help" }, // GEN-05 (team design)
   { label: "Settings", icon: "settings", href: "/instructor/settings", alsoCurrentFor: ["/instructor/profile"] }, // IAM-12
 ];

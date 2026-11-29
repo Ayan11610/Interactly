@@ -1,0 +1,93 @@
+/*
+  File: frontend/app/instructor/help/_help/Help.module.css
+  Purpose: Styles for the Help page, built from the design tokens (cards with hard shadows,
+           lemon highlights, mono key labels) like the other instructor pages.
+  Screens: GEN-05 Help & Support
+*/
+
+.search {
+  max-width: 560px;
+}
+
+.topics,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.topicTitle {
+  margin: 0 0 var(--space-12);
+  font-size: var(--fs-heading);
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+}
+
+.question {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-14) 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.question[open] .summary svg {
+  transform: rotate(180deg);
+}
+
+.answer {
+  margin: 0 0 var(--space-14);
+  color: var(--text-secondary);
+  line-height: var(--lh-body);
+}
+
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  margin: 0;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.keys {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+}
+
+.keyAction {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--link);
+  font-weight: 600;
+}

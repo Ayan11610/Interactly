@@ -2,8 +2,13 @@
 // Purpose: Turns Supabase auth error messages into short, friendly sentences for the forms.
 // Screens: IAM-01 to IAM-09, ERR-11 (wrong password), ERR-12 (email already registered)
 
-// Supabase error text (lower case, partial match) -> what we show the user
+// Supabase error text (lower case, partial match) -> what we show the user.
+// The list is checked from the top, so the more exact matches come first.
 const knownErrors = [
+  { match: "should be different from the old password", text: "That is your current password. Pick a new one you have not used here before." },
+  { match: "known to be weak", text: "That password is too common and easy to guess. Pick a different one." },
+  { match: "should contain at least one character", text: "Your password needs a mix of characters: lower case, upper case, a number (and a symbol if asked)." },
+  { match: "auth session missing", text: "This reset link has expired. Ask for a new one." },
   { match: "invalid login credentials", text: "That email and password don't match. Try again or reset it." },
   { match: "email not confirmed", text: "Please confirm your email first. We can send you a new code." },
   { match: "user already registered", text: "This email already has an account. Log in instead." },
@@ -19,7 +24,8 @@ const knownErrors = [
   { match: "failed to fetch", text: "Can't reach the server. Check your internet connection." },
 ];
 
-// Returns a friendly message for any error object or string
+// Returns a friendly message for any error object or string. An error we don't know is
+// shown as Supabase wrote it, so the real reason is never hidden.
 export function friendlyAuthError(error) {
   let message = "";
   if (typeof error === "string") {
@@ -33,6 +39,9 @@ export function friendlyAuthError(error) {
     if (lower.includes(knownErrors[i].match)) {
       return knownErrors[i].text;
     }
+  }
+  if (message) {
+    return message;
   }
   return "Something went wrong. Please try again.";
 }
