@@ -15,7 +15,7 @@ import { errorScreenFor } from "@/utils/errorScreens";
 export default function ServerDownPage() {
   const screen = errorScreenFor(0);
   return (
-    <ErrorPage screenId={screen.screenId} drawing={screen.drawing} title={screen.title} text={screen.text} handNote="we will keep trying">
+    <ErrorPage drawing={screen.drawing} title={screen.title} text={screen.text} handNote="we will keep trying">
       <Button variant="primary" size="lg" onClick={() => window.location.reload()}>
         Retry now
       </Button>

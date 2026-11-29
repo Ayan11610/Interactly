@@ -28,7 +28,7 @@ export default function LandingPage() {
         <PricingSection />
         <FaqSection />
       </main>
-      <PublicFooter screenCode="PUB-01" />
+      <PublicFooter />
     </div>
   );
 }

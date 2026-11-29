@@ -23,7 +23,6 @@ export default function PlanChooser() {
         <SpiralDoodle size={220} className={styles.spiral} />
         <StarDoodle size={48} className={styles.star} />
         <Container className={styles.introInner}>
-          <span className={styles.screenCode}>PUB-02</span>
           <h1 className={styles.title}>Pick a plan for how often you teach</h1>
           <p className={styles.lead}>
             Every plan includes the join code, live results on the projector and free access for students. Prices

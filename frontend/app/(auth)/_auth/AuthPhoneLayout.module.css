@@ -28,11 +28,6 @@
   padding: var(--space-20) var(--space-20) 0;
 }
 
-.screenCode {
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-xs);
-}
 
 .spiral {
   top: -46px;

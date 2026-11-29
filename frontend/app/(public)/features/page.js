@@ -31,7 +31,7 @@ export default function FeaturesPage() {
         <AiInsightsSection />
         <FeaturesCta />
       </main>
-      <PublicFooter compact screenCode="PUB-03" />
+      <PublicFooter compact />
     </div>
   );
 }

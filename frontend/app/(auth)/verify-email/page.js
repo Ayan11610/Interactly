@@ -13,7 +13,7 @@ export const metadata = {
 // Suspense is needed because the form reads the email from the URL
 export default function VerifyEmailPage() {
   return (
-    <AuthSplitLayout screenCode="IAM-07">
+    <AuthSplitLayout>
       <Suspense fallback={null}>
         <VerifyEmailForm />
       </Suspense>

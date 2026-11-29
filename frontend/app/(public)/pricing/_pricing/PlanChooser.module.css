@@ -27,11 +27,6 @@
   gap: var(--space-18);
 }
 
-.screenCode {
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-xs);
-}
 
 /* Fluid size from the design: 36px on phones up to 72px on desktop */
 .title {

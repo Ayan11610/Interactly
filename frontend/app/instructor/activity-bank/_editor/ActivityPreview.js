@@ -17,7 +17,6 @@ import PreviewPhone from "./PreviewPhone";
 import PreviewScreen from "./PreviewScreen";
 import styles from "./Preview.module.css";
 
-const screenIds = { poll: "POL-03", true_false: "TF-03", quiz: "QZ-03" };
 const screenNames = { poll: "Poll Preview", true_false: "Activity Preview", quiz: "Quiz Preview" };
 
 // Returns a list of zeros, one per option
@@ -66,7 +65,7 @@ export default function ActivityPreview({ activity }) {
 
   return (
     <>
-      <PageHeader screenId={screenIds[type]} eyebrow={screenNames[type]} title={"Preview: " + getActivityTypeLabel(type)} actions={actions} />
+      <PageHeader eyebrow={screenNames[type]} title={"Preview: " + getActivityTypeLabel(type)} actions={actions} />
       <span className={styles.notice}>
         <Badge tone="lemon">Preview mode · answers are not saved</Badge>
       </span>

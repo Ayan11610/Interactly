@@ -15,7 +15,6 @@ import Button from "@/components/ui/Button/Button";
 export default function PageError({ reset }) {
   return (
     <ErrorPage
-      screenId="ERR-06"
       drawing="plug"
       title="Something unexpected happened"
       text="Reload the page. If it happens again, tell us what you were doing."

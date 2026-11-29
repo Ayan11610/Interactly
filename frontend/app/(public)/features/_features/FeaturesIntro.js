@@ -14,7 +14,6 @@ export default function FeaturesIntro() {
       <SpiralDoodle size={220} className={styles.spiral} />
       <BoltDoodle width={36} className={styles.bolt} />
       <Container className={styles.inner}>
-        <span className={styles.screenCode}>PUB-03</span>
         <h1 className={styles.title}>Everything you need to run a class that talks back</h1>
         <p className={styles.lead}>From the first slide to the report you read after class.</p>
         <div className={styles.actions}>

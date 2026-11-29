@@ -12,7 +12,7 @@ export const metadata = {
 // Shows the IAM-05 card
 export default function ForgotPasswordPage() {
   return (
-    <AuthSplitLayout screenCode="IAM-05" handNote="happens to the best of us">
+    <AuthSplitLayout handNote="happens to the best of us">
       <ForgotPasswordForm />
     </AuthSplitLayout>
   );

@@ -15,7 +15,6 @@ export const metadata = {
 export default function NotFound() {
   return (
     <ErrorPage
-      screenId="ERR-01"
       drawing="map"
       title="This page skipped class"
       text="The link may be old, or the page has moved."

@@ -10,5 +10,5 @@ export const metadata = {
 
 // Shows the shared activity bank page with the IS-10 header
 export default function ActivityBankRoute() {
-  return <ActivityBankPage screenId="IS-10" title="Activity bank" />;
+  return <ActivityBankPage title="Activity bank" />;
 }

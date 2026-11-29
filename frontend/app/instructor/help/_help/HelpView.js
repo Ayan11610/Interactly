@@ -34,7 +34,7 @@ export default function HelpView() {
 
   return (
     <>
-      <PageHeader screenId="GEN-05" eyebrow="Help" title="Help & Support" />
+      <PageHeader eyebrow="Help" title="Help & Support" />
       <div className={styles.search}>
         <TextField
           type="search"

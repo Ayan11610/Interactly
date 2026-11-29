@@ -29,7 +29,7 @@ export default async function InstructorSignUpPage({ searchParams }) {
   }
 
   return (
-    <AuthSplitLayout screenCode="IAM-02" handNote="it's free, go on!">
+    <AuthSplitLayout handNote="it's free, go on!">
       <AuthHeading title="Create your instructor account" text="Free for up to 3 sessions a month." />
       <SignUpForm nextPath={nextPath} />
     </AuthSplitLayout>

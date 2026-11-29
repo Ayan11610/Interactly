@@ -12,7 +12,7 @@ export const metadata = {
 // Shows the IAM-06 card
 export default function ResetPasswordPage() {
   return (
-    <AuthSplitLayout screenCode="IAM-06">
+    <AuthSplitLayout>
       <ResetPasswordForm />
     </AuthSplitLayout>
   );

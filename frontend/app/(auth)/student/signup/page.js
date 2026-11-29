@@ -18,7 +18,7 @@ export default async function StudentSignUpPage({ searchParams }) {
   const nextPath = safeNextPath(params.next);
 
   return (
-    <AuthPhoneLayout screenCode="IAM-04" handNote="takes 20 seconds">
+    <AuthPhoneLayout handNote="takes 20 seconds">
       <AuthHeading phone title="Create a student account" text="Save your answers, stickers and session recaps." />
       <SignUpForm forStudents nextPath={nextPath} />
     </AuthPhoneLayout>

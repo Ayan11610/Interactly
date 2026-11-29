@@ -104,12 +104,6 @@
   gap: var(--space-18);
 }
 
-.screenCode {
-  align-self: flex-end;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-xs);
-}
 
 .card {
   display: flex;

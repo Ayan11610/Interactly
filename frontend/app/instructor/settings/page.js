@@ -17,7 +17,7 @@ export default function AccountSettingsPage() {
   const [changedEmail, setChangedEmail] = useState("");
 
   return (
-    <SettingsLayout screenId="IAM-12" title="Account Settings">
+    <SettingsLayout title="Account Settings">
       <AccountCard onEmailChanged={setChangedEmail} />
       <EmailPrefsCard />
       <DangerZoneCard />

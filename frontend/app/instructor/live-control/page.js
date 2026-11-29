@@ -68,7 +68,7 @@ export default function LiveControlStartPage() {
 
   return (
     <>
-      <PageHeader screenId="LC-01" eyebrow="Live control" title="Live control" />
+      <PageHeader eyebrow="Live control" title="Live control" />
       {body}
     </>
   );

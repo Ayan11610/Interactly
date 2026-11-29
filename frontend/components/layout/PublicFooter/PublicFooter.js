@@ -50,13 +50,10 @@ function FooterMascot() {
   );
 }
 
-// Shows the public footer. screenCode is printed after the copyright (e.g. "PUB-01").
+// Shows the public footer.
 // compact = the one-row footer used by PUB-02 and PUB-03.
-export default function PublicFooter({ screenCode, compact = false }) {
-  let copyright = "© 2026 Interactly";
-  if (screenCode) {
-    copyright = copyright + " · " + screenCode;
-  }
+export default function PublicFooter({ compact = false }) {
+  const copyright = "© 2026 Interactly";
 
   if (compact) {
     return <CompactFooter copyright={copyright} />;

@@ -13,7 +13,7 @@ export const metadata = {
 export default function CreatePresentationPage() {
   return (
     <>
-      <PageHeader screenId="IS-03" eyebrow="Presentations" title="Create Presentation" />
+      <PageHeader eyebrow="Presentations" title="Create Presentation" />
       <CreatePresentationForm />
     </>
   );

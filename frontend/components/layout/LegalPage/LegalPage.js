@@ -9,11 +9,11 @@ import Card from "@/components/ui/Card/Card";
 import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import styles from "./LegalPage.module.css";
 
-// content = { screenId, eyebrow, title, sections: [{ id, heading, text }] }
+// content = { eyebrow, title, sections: [{ id, heading, text }] }
 export default function LegalPage({ content }) {
   return (
     <>
-      <PageHeader screenId={content.screenId} eyebrow={content.eyebrow} title={content.title} />
+      <PageHeader eyebrow={content.eyebrow} title={content.title} />
       <div className={styles.columns}>
         <div className={styles.wide}>
           <Card className={styles.body}>

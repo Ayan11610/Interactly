@@ -10,5 +10,5 @@ export const metadata = {
 
 // Shows the shared session list page for completed sessions
 export default function CompletedSessionsPage() {
-  return <SessionListPage screenId="SM-07" title="Completed sessions" kind="completed" />;
+  return <SessionListPage title="Completed sessions" kind="completed" />;
 }

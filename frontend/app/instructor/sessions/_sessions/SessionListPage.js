@@ -10,11 +10,11 @@ import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import CreateSessionButton from "./CreateSessionButton";
 import SessionListView from "./SessionListView";
 
-// screenId, title and kind ("active", "upcoming", "completed") pick the list
-export default function SessionListPage({ screenId, title, kind }) {
+// title and kind ("active", "upcoming", "completed") pick the list
+export default function SessionListPage({ title, kind }) {
   return (
     <>
-      <PageHeader screenId={screenId} eyebrow="Sessions" title={title} actions={<CreateSessionButton />} />
+      <PageHeader eyebrow="Sessions" title={title} actions={<CreateSessionButton />} />
       <Suspense fallback={<Skeleton height={320} />}>
         <SessionListView kind={kind} />
       </Suspense>

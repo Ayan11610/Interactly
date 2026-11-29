@@ -25,7 +25,7 @@ export default function PresentationEditorPage() {
   if (!data) {
     return (
       <>
-        <PageHeader screenId="IS-04" eyebrow="Presentation Editor" title="Loading…" />
+        <PageHeader eyebrow="Presentation Editor" title="Loading…" />
         <Skeleton height={480} />
       </>
     );
@@ -33,7 +33,7 @@ export default function PresentationEditorPage() {
 
   return (
     <>
-      <PageHeader screenId="IS-04" eyebrow="Presentation Editor" title={data.presentation.title} />
+      <PageHeader eyebrow="Presentation Editor" title={data.presentation.title} />
       <PresentationEditor presentation={data.presentation} initialSlides={data.slides} />
     </>
   );

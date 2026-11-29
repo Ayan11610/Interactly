@@ -4,7 +4,6 @@
 // Screens: GEN-11 (About Interactly)
 
 export const aboutContent = {
-  screenId: "GEN-11",
   eyebrow: "Version 1.0",
   title: "About Interactly",
   sections: [

@@ -12,7 +12,7 @@ import SignInCard from "../../_settings/SignInCard";
 // Shows the Sign-in card inside the settings frame
 export default function SecuritySettingsPage() {
   return (
-    <SettingsLayout screenId="IAM-17" title="Account Security Settings">
+    <SettingsLayout title="Account Security Settings">
       <SignInCard />
     </SettingsLayout>
   );

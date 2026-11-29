@@ -74,7 +74,7 @@ export default function AccessView({ sessionId }) {
 
   return (
     <>
-      <PageHeader screenId="SM-10" eyebrow="Session Access Information" title="Session access" />
+      <PageHeader eyebrow="Session Access Information" title="Session access" />
       <BackLink href={"/instructor/sessions/" + sessionId}>{data.title}</BackLink>
       {saveError && <Alert tone="error" title="That didn't work">{saveError}</Alert>}
       <div className={columns.columns}>

@@ -11,8 +11,8 @@ import Button from "@/components/ui/Button/Button";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import ActivityBankView from "./ActivityBankView";
 
-// screenId and title are the only differences between the two pages
-export default function ActivityBankPage({ screenId, title }) {
+// title is the only difference between the two pages
+export default function ActivityBankPage({ title }) {
   const createButton = (
     <Button href="/instructor/activity-bank/new" variant="primary" size="md" icon="plus">
       Create activity
@@ -21,7 +21,7 @@ export default function ActivityBankPage({ screenId, title }) {
 
   return (
     <>
-      <PageHeader screenId={screenId} eyebrow="Reusable activities" title={title} actions={createButton} />
+      <PageHeader eyebrow="Reusable activities" title={title} actions={createButton} />
       <Suspense fallback={<Skeleton height={320} />}>
         <ActivityBankView />
       </Suspense>

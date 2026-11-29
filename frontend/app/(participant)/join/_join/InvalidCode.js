@@ -16,7 +16,6 @@ export default function InvalidCode({ code, onBack }) {
   const header = (
     <header className={styles.header}>
       <IconButton icon="arrow-left" label="Back to join" onClick={onBack} />
-      <span className={styles.screenId}>SM-20</span>
     </header>
   );
   const footer = (

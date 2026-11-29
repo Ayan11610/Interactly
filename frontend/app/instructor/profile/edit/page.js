@@ -11,7 +11,7 @@ import EditProfileForm from "../../_settings/EditProfileForm";
 // Shows the edit form inside the settings frame
 export default function EditProfilePage() {
   return (
-    <SettingsLayout screenId="IAM-11" title="Edit Profile">
+    <SettingsLayout title="Edit Profile">
       <EditProfileForm />
     </SettingsLayout>
   );

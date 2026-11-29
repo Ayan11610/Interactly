@@ -34,8 +34,8 @@ function toastFor(action, session) {
   return null;
 }
 
-// screenId and eyebrow are "SM-08 Session Details" or "SM-04 Session Overview"
-export default function SessionDetailsView({ sessionId, screenId, eyebrow }) {
+// eyebrow is "Session Details" (SM-08) or "Session Overview" (SM-04)
+export default function SessionDetailsView({ sessionId, eyebrow }) {
   const router = useRouter();
   const { data, error, errorStatus, retry, refresh, setData } = useApiData((token) => fetchSession(token, sessionId), sessionId);
   useHostUpdates(sessionId, refresh);
@@ -65,7 +65,7 @@ export default function SessionDetailsView({ sessionId, screenId, eyebrow }) {
 
   return (
     <>
-      <PageHeader screenId={screenId} eyebrow={eyebrow} title={data.title} actions={actions} />
+      <PageHeader eyebrow={eyebrow} title={data.title} actions={actions} />
       <BackLink href="/instructor/sessions">Sessions</BackLink>
       {actionError && <Alert tone="error" title="That didn't work">{actionError}</Alert>}
       <div className={columns.columns}>

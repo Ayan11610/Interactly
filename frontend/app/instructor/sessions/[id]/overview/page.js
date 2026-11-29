@@ -11,5 +11,5 @@ import SessionDetailsView from "../../_details/SessionDetailsView";
 // Reads the session id from the URL and shows the overview
 export default function SessionOverviewPage() {
   const params = useParams();
-  return <SessionDetailsView sessionId={params.id} screenId="SM-04" eyebrow="Session Overview" />;
+  return <SessionDetailsView sessionId={params.id} eyebrow="Session Overview" />;
 }

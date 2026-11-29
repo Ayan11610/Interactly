@@ -10,5 +10,5 @@ export const metadata = {
 
 // Shows the shared session list page for active sessions
 export default function ActiveSessionsPage() {
-  return <SessionListPage screenId="SM-05" title="Active sessions" kind="active" />;
+  return <SessionListPage title="Active sessions" kind="active" />;
 }

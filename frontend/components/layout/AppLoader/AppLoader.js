@@ -35,7 +35,6 @@ export default function AppLoader({ message = "Sharpening pencils…" }) {
         <DrawingMascot />
         <span className={styles.name}>Interactly</span>
         <span className={styles.message}>{message}</span>
-        <span className={styles.screenCode}>ST-01</span>
       </main>
     </div>
   );

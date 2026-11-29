@@ -7,15 +7,14 @@ import Logo from "@/components/ui/Logo/Logo";
 import { RoughFilter, SpiralDoodle, StarDoodle } from "@/components/ui/Doodles/Doodles";
 import styles from "./AuthPhoneLayout.module.css";
 
-// screenCode is shown in the top bar; handNote at the bottom; children is the form.
-export default function AuthPhoneLayout({ screenCode, handNote, children }) {
+// handNote is shown at the bottom; children is the form.
+export default function AuthPhoneLayout({ handNote, children }) {
   return (
     <div className={styles.page}>
       <RoughFilter />
       <div className={styles.phone}>
         <header className={styles.header}>
           <Logo size={28} />
-          <span className={styles.screenCode}>{screenCode}</span>
         </header>
         <SpiralDoodle size={150} className={styles.spiral} />
         <StarDoodle size={36} className={styles.star} />

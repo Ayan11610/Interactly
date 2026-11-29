@@ -15,8 +15,8 @@ import PublicFooter from "@/components/layout/PublicFooter/PublicFooter";
 import Container from "@/components/ui/Container/Container";
 import styles from "./LegalFrame.module.css";
 
-// screenCode is printed in the public footer, e.g. "GEN-09"
-export default function LegalFrame({ screenCode, children }) {
+// children is the legal page
+export default function LegalFrame({ children }) {
   const { profile } = useAuth();
 
   if (profile && profile.role === "instructor") {
@@ -29,7 +29,7 @@ export default function LegalFrame({ screenCode, children }) {
       <main>
         <Container className={styles.main}>{children}</Container>
       </main>
-      <PublicFooter compact screenCode={screenCode} />
+      <PublicFooter compact />
     </div>
   );
 }

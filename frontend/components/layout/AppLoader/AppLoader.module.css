@@ -100,11 +100,6 @@
   animation: fade 600ms 300ms both;
 }
 
-.screenCode {
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-xs);
-}
 
 @keyframes draw {
   from {

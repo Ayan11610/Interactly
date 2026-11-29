@@ -1,5 +1,5 @@
 // File: frontend/app/instructor/_dashboard/DashboardHeader.js
-// Purpose: Top of the dashboard: screen code, today's date, "Good morning, <first name>"
+// Purpose: Top of the dashboard: today's date, "Good morning, <first name>"
 //          and the two quick actions.
 // Screens: GEN-01, ST-02 (same header without the buttons)
 
@@ -33,5 +33,5 @@ export default function DashboardHeader({ name, showActions = false }) {
     );
   }
 
-  return <PageHeader screenId="GEN-01" eyebrow={getShortDate(now)} title={title} actions={actions} />;
+  return <PageHeader eyebrow={getShortDate(now)} title={title} actions={actions} />;
 }

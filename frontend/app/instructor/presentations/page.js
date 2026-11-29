@@ -36,7 +36,7 @@ export default function PresentationDashboardPage() {
     setData({ presentations: left, activities: data.activities });
   }
 
-  const header = <PageHeader screenId="IS-01" eyebrow="Presentation dashboard" title="Presentations" actions={<CreateButton />} />;
+  const header = <PageHeader eyebrow="Presentation dashboard" title="Presentations" actions={<CreateButton />} />;
 
   if (error) {
     return <ErrorState text={error} onRetry={retry} status={errorStatus} />;

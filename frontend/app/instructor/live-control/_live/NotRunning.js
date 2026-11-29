@@ -17,7 +17,7 @@ export default function NotRunning({ session }) {
 
   return (
     <>
-      <PageHeader screenId="LC-01" eyebrow="Live control" title={session.title} />
+      <PageHeader eyebrow="Live control" title={session.title} />
       <EmptyState title={title} text={text} actionLabel="Go to session" actionHref={"/instructor/sessions/" + session.id} />
     </>
   );

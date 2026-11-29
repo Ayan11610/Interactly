@@ -13,7 +13,7 @@ export const metadata = {
 // Shows the IAM-03 phone screen with the login form
 export default function StudentLoginPage() {
   return (
-    <AuthPhoneLayout screenCode="IAM-03" handNote="or just join with a code">
+    <AuthPhoneLayout handNote="or just join with a code">
       <AuthHeading phone title="Log in to keep your stickers" text="Your answers and stickers follow you to every session." />
       <LoginForm forStudents />
     </AuthPhoneLayout>

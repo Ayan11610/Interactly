@@ -29,7 +29,6 @@ export default function AccessDenied({ homeHref }) {
       <RoughFilter />
       <header className={styles.header}>
         <Logo size={30} />
-        <span className={styles.screenCode}>IAM-18</span>
       </header>
       <SpiralDoodle size={220} className={styles.spiral} />
       <StarDoodle size={46} className={styles.star} />

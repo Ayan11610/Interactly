@@ -3,7 +3,6 @@
 // Screens: GEN-09 (Terms & Conditions)
 
 export const termsContent = {
-  screenId: "GEN-09",
   eyebrow: "Last updated 1 Nov 2026",
   title: "Terms and conditions",
   sections: [

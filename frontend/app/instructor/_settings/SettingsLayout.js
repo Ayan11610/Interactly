@@ -8,11 +8,11 @@ import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import SettingsNav from "./SettingsNav";
 import styles from "./Settings.module.css";
 
-// screenId e.g. "IAM-10"; title e.g. "User Profile"; children are the cards
-export default function SettingsLayout({ screenId, title, children }) {
+// title e.g. "User Profile"; children are the cards
+export default function SettingsLayout({ title, children }) {
   return (
     <>
-      <PageHeader screenId={screenId} eyebrow="Settings" title={title} />
+      <PageHeader eyebrow="Settings" title={title} />
       <div className={styles.columns}>
         <div className={styles.menu}>
           <SettingsNav />

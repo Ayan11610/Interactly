@@ -28,7 +28,7 @@ export default function PricingPage() {
         <BillingFaq />
         <PricingCta />
       </main>
-      <PublicFooter compact screenCode="PUB-02" />
+      <PublicFooter compact />
     </div>
   );
 }

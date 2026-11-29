@@ -15,7 +15,6 @@ export function problemScreen(reason, details, actions) {
 
   if (reason === "not_found") {
     return {
-      screenId: "SM-19",
       title: "We can't find that session",
       text: "It may have been deleted or the link is wrong.",
       primary: { label: "Enter a code", onClick: actions.reset },
@@ -24,7 +23,6 @@ export function problemScreen(reason, details, actions) {
   }
   if (reason === "not_started") {
     return {
-      screenId: "SM-21",
       title: "This session is not open yet",
       text: "The host has not started it. Try again a little before class.",
       primary: { label: "Try again", onClick: actions.retry },
@@ -33,7 +31,6 @@ export function problemScreen(reason, details, actions) {
   }
   if (reason === "expired") {
     return {
-      screenId: "SM-22",
       title: "This session has expired",
       text: "Session links stay open for 7 days after class.",
       primary: another,
@@ -42,7 +39,6 @@ export function problemScreen(reason, details, actions) {
   }
   if (reason === "full") {
     return {
-      screenId: "SM-23",
       title: "This session is full",
       text: "It has reached its limit of " + details.limit + " people.",
       handNote: "popular class!",
@@ -52,7 +48,6 @@ export function problemScreen(reason, details, actions) {
   }
   if (reason === "blocked") {
     return {
-      screenId: "SM-24",
       title: "You can't join this session",
       text: "The host removed you from this session.",
       primary: another,
@@ -61,7 +56,6 @@ export function problemScreen(reason, details, actions) {
   }
   if (reason === "ended") {
     return {
-      screenId: "SM-25",
       title: "This session already ended",
       text: "It finished at " + formatClock(details.endTime) + ". Your answers were saved.",
       primary: { label: "See your recap", disabled: true },
@@ -70,7 +64,6 @@ export function problemScreen(reason, details, actions) {
   }
   // An instructor account (403 without a reason)
   return {
-    screenId: "SM-24",
     title: "This session is for participants",
     text: "Log in with a participant account, or log out to join as a guest.",
     primary: { label: "Log in", href: "/student/login?next=/join" },
@@ -81,7 +74,6 @@ export function problemScreen(reason, details, actions) {
 // SM-17: shown in the lobby when the host ends the session; sessionId opens the recap (QZ-08)
 export function endedScreen(title, sessionId) {
   return {
-    screenId: "SM-17",
     title: "This session has ended",
     text: "Thanks for taking part in " + title + ".",
     handNote: "see you next lecture",
@@ -93,7 +85,6 @@ export function endedScreen(title, sessionId) {
 // ERR-25: the join failed for another reason (server down, no connection)
 export function joinFailedScreen(actions) {
   return {
-    screenId: "ERR-25",
     drawing: "cross",
     title: "We couldn't join you to that session",
     text: "The host may have closed joining, or the connection dropped. Check with them.",

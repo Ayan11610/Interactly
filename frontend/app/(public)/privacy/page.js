@@ -14,7 +14,7 @@ export const metadata = {
 // Shows the privacy text in the right frame
 export default function PrivacyPage() {
   return (
-    <LegalFrame screenCode="GEN-10">
+    <LegalFrame>
       <LegalPage content={privacyContent} />
     </LegalFrame>
   );

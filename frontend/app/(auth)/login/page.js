@@ -13,7 +13,7 @@ export const metadata = {
 // Shows the IAM-01 card with the login form
 export default function InstructorLoginPage() {
   return (
-    <AuthSplitLayout screenCode="IAM-01" handNote="students join with a code, no login">
+    <AuthSplitLayout handNote="students join with a code, no login">
       <AuthHeading title="Log in" text="Welcome back. Your presentations are where you left them." />
       <LoginForm />
     </AuthSplitLayout>

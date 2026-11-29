@@ -13,7 +13,7 @@ export const metadata = {
 export default function CreateActivityPage() {
   return (
     <>
-      <PageHeader screenId="IS-12" eyebrow="Activity bank" title="Create activity" />
+      <PageHeader eyebrow="Activity bank" title="Create activity" />
       <CreateActivityForm />
     </>
   );

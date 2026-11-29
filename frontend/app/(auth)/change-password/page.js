@@ -16,7 +16,7 @@ export const metadata = {
 export default function ChangePasswordPage() {
   return (
     <RoleGate allowedRoles={["instructor"]} loginPath="/login">
-      <AuthSplitLayout screenCode="IAM-13">
+      <AuthSplitLayout>
         <ChangePasswordForm />
       </AuthSplitLayout>
     </RoleGate>

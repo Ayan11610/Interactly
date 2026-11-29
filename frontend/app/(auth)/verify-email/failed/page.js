@@ -13,7 +13,7 @@ export const metadata = {
 // Suspense is needed because the card reads the email from the URL
 export default function VerifyFailedPage() {
   return (
-    <AuthSplitLayout screenCode="IAM-09">
+    <AuthSplitLayout>
       <Suspense fallback={null}>
         <VerifyFailedCard />
       </Suspense>

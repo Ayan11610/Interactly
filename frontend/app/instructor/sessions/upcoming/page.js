@@ -10,5 +10,5 @@ export const metadata = {
 
 // Shows the shared session list page for upcoming sessions
 export default function UpcomingSessionsPage() {
-  return <SessionListPage screenId="SM-06" title="Upcoming sessions" kind="upcoming" />;
+  return <SessionListPage title="Upcoming sessions" kind="upcoming" />;
 }

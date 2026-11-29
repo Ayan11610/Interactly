@@ -17,7 +17,7 @@ export const metadata = {
 export default function PresentationLibraryPage() {
   return (
     <>
-      <PageHeader screenId="IS-02" eyebrow="Presentations" title="Presentation library" actions={<CreateButton />} />
+      <PageHeader eyebrow="Presentations" title="Presentation library" actions={<CreateButton />} />
       <Suspense fallback={<PresentationsSkeleton cards={6} />}>
         <LibraryView />
       </Suspense>

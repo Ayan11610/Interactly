@@ -8,7 +8,6 @@
 // ERR-23: retry starts a fresh try, leave goes back to the join page
 export function reconnectFailedScreen(retry, leave) {
   return {
-    screenId: "ERR-23",
     drawing: "unplugged",
     title: "We couldn't reconnect",
     text: "We tried 5 times. Check your Wi-Fi or switch to mobile data.",
@@ -20,7 +19,6 @@ export function reconnectFailedScreen(retry, leave) {
 // ERR-24: reload loads the activity again, leave goes back to the join page
 export function outOfSyncScreen(reload, leave) {
   return {
-    screenId: "ERR-24",
     drawing: "cable",
     title: "Your screen is out of sync",
     text: "Reload to catch up with the live session.",

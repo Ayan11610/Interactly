@@ -30,7 +30,7 @@ function FooterButton({ action, variant }) {
   );
 }
 
-// screen = { screenId, title, text, handNote, primary, secondary, drawing (optional) }
+// screen = { title, text, handNote, primary, secondary, drawing (optional) }
 export default function JoinProblem({ screen }) {
   const footer = (
     <>
@@ -40,7 +40,7 @@ export default function JoinProblem({ screen }) {
   );
 
   return (
-    <PhoneScreen header={<JoinHeader screenId={screen.screenId} />} footer={footer} centered>
+    <PhoneScreen header={<JoinHeader />} footer={footer} centered>
       <div className={styles.drawing}>
         {screen.drawing ? <ErrorDrawing name={screen.drawing} size={170} /> : <MonitorDoodle size={170} />}
       </div>

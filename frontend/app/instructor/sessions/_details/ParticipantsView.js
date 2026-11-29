@@ -105,7 +105,7 @@ export default function ParticipantsView({ sessionId }) {
 
   return (
     <>
-      <PageHeader screenId="SM-09" eyebrow={data.session.title} title="Session participants" actions={messageButton} />
+      <PageHeader eyebrow={data.session.title} title="Session participants" actions={messageButton} />
       <BackLink href={base}>{data.session.title}</BackLink>
       {actionError && <Alert tone="error" title="That didn't work">{actionError}</Alert>}
       {data.participants.length === 0 && (

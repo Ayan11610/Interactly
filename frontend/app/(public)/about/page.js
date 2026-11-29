@@ -14,7 +14,7 @@ export const metadata = {
 // Shows the about text in the right frame
 export default function AboutPage() {
   return (
-    <LegalFrame screenCode="GEN-11">
+    <LegalFrame>
       <LegalPage content={aboutContent} />
     </LegalFrame>
   );

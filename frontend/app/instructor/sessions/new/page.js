@@ -13,7 +13,7 @@ export const metadata = {
 export default function CreateSessionPage() {
   return (
     <>
-      <PageHeader screenId="SM-02" eyebrow="Sessions" title="Create session" />
+      <PageHeader eyebrow="Sessions" title="Create session" />
       <CreateSessionForm />
     </>
   );

@@ -14,7 +14,7 @@ export default function EditPresentationPage() {
 
   return (
     <>
-      <PageHeader screenId="IS-05" eyebrow="Presentations" title="Edit Presentation Details" />
+      <PageHeader eyebrow="Presentations" title="Edit Presentation Details" />
       <EditPresentationForm presentationId={params.id} />
     </>
   );

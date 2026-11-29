@@ -16,7 +16,7 @@ export default function ProfilePage() {
   const { profile } = useAuth();
 
   return (
-    <SettingsLayout screenId="IAM-10" title="User Profile">
+    <SettingsLayout title="User Profile">
       <ProfileSummary profile={profile} />
       <ProfileDetails profile={profile} />
     </SettingsLayout>

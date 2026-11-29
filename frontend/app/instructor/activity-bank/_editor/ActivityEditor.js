@@ -25,11 +25,11 @@ import SettingsPanel from "./SettingsPanel";
 import ReadyCard from "./ReadyCard";
 import styles from "./ActivityEditor.module.css";
 
-// The screen code and name per type, from the designs
+// The screen name per type, from the designs
 const screens = {
-  poll: { id: "POL-02", name: "Poll Options Editor" },
-  true_false: { id: "TF-02", name: "Statement & Answer Configuration" },
-  quiz: { id: "QZ-02", name: "Quiz Question Editor" },
+  poll: { name: "Poll Options Editor" },
+  true_false: { name: "Statement & Answer Configuration" },
+  quiz: { name: "Quiz Question Editor" },
 };
 
 // activity is the loaded activity
@@ -55,7 +55,7 @@ export default function ActivityEditor({ activity }) {
 
   return (
     <>
-      <PageHeader screenId={screen.id} eyebrow={screen.name} title={activity.title} />
+      <PageHeader eyebrow={screen.name} title={activity.title} />
       <BackLink href="/instructor/activity-bank">Activity bank</BackLink>
       <Card className={styles.toolbar}>
         <SaveStatus save={save} />

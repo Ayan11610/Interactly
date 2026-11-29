@@ -25,9 +25,9 @@ function PanelMascot() {
   );
 }
 
-// screenCode is shown above the card; handNote is the optional hand-written line in the panel.
+// handNote is the optional hand-written line in the panel.
 // children is the content of the card (title, form, links).
-export default function AuthSplitLayout({ screenCode, handNote, children }) {
+export default function AuthSplitLayout({ handNote, children }) {
   return (
     <div className={styles.page}>
       <RoughFilter />
@@ -51,7 +51,6 @@ export default function AuthSplitLayout({ screenCode, handNote, children }) {
 
       <main className={styles.main}>
         <div className={styles.column}>
-          <span className={styles.screenCode}>{screenCode}</span>
           <Card raised className={styles.card}>
             {children}
           </Card>

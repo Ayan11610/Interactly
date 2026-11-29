@@ -101,7 +101,7 @@ export default function LiveControlView({ sessionId }) {
 
   return (
     <>
-      <PageHeader screenId="LC-01" eyebrow="Live control" title="Live Presentation Control Panel" />
+      <PageHeader eyebrow="Live control" title="Live Presentation Control Panel" />
       <BackLink href={"/instructor/sessions/" + live.session.id}>Session details</BackLink>
       <LiveBar
         live={live}

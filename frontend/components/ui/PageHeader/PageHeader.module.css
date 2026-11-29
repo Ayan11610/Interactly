@@ -26,11 +26,6 @@
   gap: var(--space-10);
 }
 
-.screenId {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-xs);
-  color: var(--text-secondary);
-}
 
 .eyebrowText {
   font-size: var(--fs-label);

@@ -3,7 +3,6 @@
 // Screens: GEN-10 (Privacy Policy)
 
 export const privacyContent = {
-  screenId: "GEN-10",
   eyebrow: "Last updated 1 Nov 2026",
   title: "Privacy policy",
   sections: [

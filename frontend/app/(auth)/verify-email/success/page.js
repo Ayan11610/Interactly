@@ -13,7 +13,7 @@ export const metadata = {
 // Suspense is needed because the card reads the next path from the URL
 export default function VerifySuccessPage() {
   return (
-    <AuthSplitLayout screenCode="IAM-08" handNote="welcome aboard">
+    <AuthSplitLayout handNote="welcome aboard">
       <Suspense fallback={null}>
         <VerifiedCard />
       </Suspense>

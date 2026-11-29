@@ -14,7 +14,7 @@ export const metadata = {
 // Shows the terms text in the right frame
 export default function TermsPage() {
   return (
-    <LegalFrame screenCode="GEN-09">
+    <LegalFrame>
       <LegalPage content={termsContent} />
     </LegalFrame>
   );

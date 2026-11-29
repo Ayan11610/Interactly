@@ -14,7 +14,7 @@ export default function EditSessionPage() {
 
   return (
     <>
-      <PageHeader screenId="SM-03" eyebrow="Sessions" title="Edit session details" />
+      <PageHeader eyebrow="Sessions" title="Edit session details" />
       <EditSessionForm sessionId={params.id} />
     </>
   );
