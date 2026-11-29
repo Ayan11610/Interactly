@@ -2,7 +2,7 @@
 // Purpose: The activity table with search, type filters and sort, shared by the Activity Bank
 //          and the Activity Library (the two designs are the same). After IS-12 creates an
 //          activity it opens the bank with ?created=<id> and the ST-32 toast is shown.
-//          The toast has no View button until the activity editor exists (step 8).
+//          The toast's View button opens the new activity in its editor.
 // Source: docs/design/screens/IS-10.html, IS-11.html, ST-15.html, ST-32.html
 // Screens: IS-10, IS-11, ST-15, ST-32, IS-23, ERR-08
 
@@ -13,6 +13,7 @@ import { useSearchParams } from "next/navigation";
 import EmptyState from "@/components/feedback/EmptyState/EmptyState";
 import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import Button from "@/components/ui/Button/Button";
 import Toast from "@/components/ui/Toast/Toast";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchActivities } from "@/services/activityService";
@@ -85,6 +86,11 @@ export default function ActivityBankView() {
           title="Activity created"
           text={getActivityTypeLabel(created.activityType) + " · " + created.title}
           onClose={() => setCreatedId(0)}
+          action={
+            <Button href={"/instructor/activity-bank/" + created.id} size="md">
+              View
+            </Button>
+          }
         />
       )}
     </>

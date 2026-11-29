@@ -23,7 +23,7 @@ export async function requestEmailChange(newEmail) {
 // done is true when the change is finished: Supabase then gives a fresh login whose email
 // is the new one, and accessToken is returned so the profile can be updated.
 // done is false (with no error) when Supabase is still waiting for the other code.
-export async function verifyEmailChange(email, code) {
+async function verifyEmailChange(email, code) {
   const { data, error } = await supabase.auth.verifyOtp({ email: email, token: code, type: "email_change" });
   if (error) {
     return { error: friendlyAuthError(error), done: false, accessToken: "" };

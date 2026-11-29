@@ -1,7 +1,7 @@
 // File: frontend/app/instructor/[section]/comingSoonSections.js
 // Purpose: The instructor pages that are not built yet, by URL part, with the name shown on
-//          the "Coming in a later phase" page. When a page is built (e.g. activity-bank in
-//          step 7), its own folder takes over the URL; remove its line here at the same time.
+//          the "Coming in a later phase" page. When a page is built, its own folder takes
+//          over the URL; remove its line here at the same time.
 // Screens: SideNav links (GEN-01)
 
 export const comingSoonSections = {
@@ -9,5 +9,4 @@ export const comingSoonSections = {
   reports: "Reports", // REP-01, later phase
   "ai-insights": "AI insights", // AI-01, later phase
   subscription: "Subscription", // SUB-01, later phase
-  help: "Help", // GEN-05, later phase
 };
