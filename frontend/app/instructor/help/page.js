@@ -3,7 +3,8 @@
 // Screens: GEN-05 Help & Support (no design file; built by the team with the design system,
 //          owner decision 2026-11-29)
 
-import HelpView from "./_help/HelpView";
+import HelpView from "@/components/help/HelpView";
+import { instructorHelpLinks } from "@/components/help/helpTopics";
 
 export const metadata = {
   title: "Help · Interactly",
@@ -11,5 +12,5 @@ export const metadata = {
 
 // Shows the help page inside the app shell (the instructor layout adds it)
 export default function HelpPage() {
-  return <HelpView />;
+  return <HelpView links={instructorHelpLinks} />;
 }

@@ -1,4 +1,4 @@
-// File: frontend/app/instructor/help/_help/StartSteps.js
+// File: frontend/components/help/StartSteps.js
 // Purpose: The "Get started" strip of the Help page: four numbered cards, each opening the
 //          page that does that step.
 // Screens: GEN-05 Help & Support

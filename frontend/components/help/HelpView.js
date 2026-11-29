@@ -1,5 +1,5 @@
-// File: frontend/app/instructor/help/_help/HelpView.js
-// Purpose: The Help page: a search box, the four "get started" steps, the questions by topic
+// File: frontend/components/help/HelpView.js
+// Purpose: The Help page, shared by /instructor/help and the public /help: a search box, the four "get started" steps, the questions by topic
 //          (each opens and closes) and a side column with shortcuts and useful links. Typing in
 //          the search box keeps only the questions that contain the words.
 // Screens: GEN-05 Help & Support
@@ -26,8 +26,8 @@ function filterTopic(topic, words) {
   return { topic: topic.topic, questions: questions };
 }
 
-// Shows the help page
-export default function HelpView() {
+// Shows the help page. links are the side column links (instructorHelpLinks or publicHelpLinks)
+export default function HelpView({ links }) {
   const [search, setSearch] = useState("");
   const words = search.trim().toLowerCase().split(/\s+/).filter((word) => word !== "");
   const topics = helpTopics.map((topic) => filterTopic(topic, words)).filter((topic) => topic.questions.length > 0);
@@ -56,7 +56,7 @@ export default function HelpView() {
           )}
         </div>
         <div className={columns.narrow}>
-          <HelpSide />
+          <HelpSide links={links} />
         </div>
       </div>
     </>

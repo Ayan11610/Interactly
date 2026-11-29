@@ -1,10 +1,10 @@
 // File: frontend/components/layout/LegalFrame/LegalFrame.js
-// Purpose: Frame for the public Terms, Privacy and About pages. A logged-in instructor sees
+// Purpose: Frame for the public Terms, Privacy, About and Help pages. A logged-in instructor sees
 //          them inside the app shell (SideNav + TopBar), as in the design; everyone else
 //          sees the compact public header and footer. While the login is still being
 //          checked the public version is shown, so visitors never wait.
 //          No backend call is made here: the profile is already loaded by AuthContext.
-// Screens: GEN-09, GEN-10, GEN-11
+// Screens: GEN-09, GEN-10, GEN-11, GEN-05
 
 "use client";
 

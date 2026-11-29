@@ -1,6 +1,7 @@
-// File: frontend/app/instructor/help/_help/helpTopics.js
-// Purpose: The words of the Help page: the four "get started" steps and the questions and
-//          answers, grouped by topic. Answers describe what phase 1 really does.
+// File: frontend/components/help/helpTopics.js
+// Purpose: The words of the Help pages: the four "get started" steps, the questions and
+//          answers grouped by topic, and the side links for the instructor and public pages.
+//          Answers describe what phase 1 really does.
 // Screens: GEN-05 Help & Support (no design file; laid out by the team with the design system)
 
 // The four steps of a first session, each with the page that does it
@@ -13,6 +14,14 @@ export const startSteps = [
 
 // Questions by topic
 export const helpTopics = [
+  {
+    topic: "Joining as a student",
+    questions: [
+      { q: "Do I need an account to join?", a: "No. Open the join page, type the 6-digit code from the projector or scan the QR code, and join as a guest. You can also make a free student account." },
+      { q: "I joined but I'm still waiting.", a: "The host may use a waiting room. You are let in as soon as they admit you, and the page moves on by itself." },
+      { q: "Can I change my answer?", a: "No, an answer is saved once it is sent. On some true / false questions the host allows another try." },
+    ],
+  },
   {
     topic: "Presentations and activities",
     questions: [
@@ -48,6 +57,25 @@ export const helpTopics = [
       { q: "A student can't join with the code.", a: "Check the session is started (not scheduled or ended), the code is typed fully, and that they are not logged in as an instructor." },
     ],
   },
+];
+
+// Side links on the instructor Help page
+export const instructorHelpLinks = [
+  { label: "Live control", href: "/instructor/live-control" },
+  { label: "Account security", href: "/instructor/settings/security" },
+  { label: "Terms and conditions", href: "/terms" },
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "About Interactly", href: "/about" },
+];
+
+// Side links on the public Help page (for visitors who are not logged in)
+export const publicHelpLinks = [
+  { label: "Join a session", href: "/join" },
+  { label: "Log in", href: "/login" },
+  { label: "Create an instructor account", href: "/signup" },
+  { label: "Terms and conditions", href: "/terms" },
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "About Interactly", href: "/about" },
 ];
 
 // Keyboard shortcuts for live control and the projector

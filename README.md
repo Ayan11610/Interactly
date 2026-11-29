@@ -17,7 +17,8 @@ This repository is a Final Year Project. This README covers Phase 1.
 - Live control panel and projector view, kept in sync with the phones through Socket.IO
 - Running activities live: answers, timer, add time, lock, close, show results, CSV export
 - Rule-based scoring for quiz and true / false answers, with streaks, ranks and a recap
-- Instructor dashboard and help page
+- Instructor dashboard
+- Help page with searchable questions, public at `/help` and inside the app
 - Public site: landing, features, pricing, terms, privacy and about pages
 - Error, empty and loading screens for failed requests, lost connections and closed sessions
 

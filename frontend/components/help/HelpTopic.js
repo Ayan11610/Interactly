@@ -1,4 +1,4 @@
-// File: frontend/app/instructor/help/_help/HelpTopic.js
+// File: frontend/components/help/HelpTopic.js
 // Purpose: One topic of the Help page: a card with its questions; each question opens to show
 //          the answer (plain <details>, so it also works with the keyboard and screen readers).
 // Screens: GEN-05 Help & Support

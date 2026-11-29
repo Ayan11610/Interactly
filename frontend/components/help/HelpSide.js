@@ -1,4 +1,4 @@
-// File: frontend/app/instructor/help/_help/HelpSide.js
+// File: frontend/components/help/HelpSide.js
 // Purpose: The side column of the Help page: keyboard shortcuts for live control and the
 //          projector, and links to the pages people look for most.
 // Screens: GEN-05 Help & Support
@@ -8,16 +8,8 @@ import Card from "@/components/ui/Card/Card";
 import { shortcuts } from "./helpTopics";
 import styles from "./Help.module.css";
 
-const usefulLinks = [
-  { label: "Live control", href: "/instructor/live-control" },
-  { label: "Account security", href: "/instructor/settings/security" },
-  { label: "Terms and conditions", href: "/terms" },
-  { label: "Privacy policy", href: "/privacy" },
-  { label: "About Interactly", href: "/about" },
-];
-
-// Shows the shortcuts and links cards
-export default function HelpSide() {
+// Shows the shortcuts and links cards. links = [{ label, href }] from helpTopics.js
+export default function HelpSide({ links }) {
   return (
     <div className={styles.side}>
       <Card>
@@ -34,7 +26,7 @@ export default function HelpSide() {
       <Card>
         <h3 className={styles.topicTitle}>Useful pages</h3>
         <ul className={styles.links}>
-          {usefulLinks.map((item) => (
+          {links.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className={styles.link}>
                 {item.label}
