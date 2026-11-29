@@ -2,8 +2,8 @@
 // Purpose: "How it works" section: three numbered steps from laptop to phones to projector.
 // Screens: PUB-01
 
-import Container from "@/components/Container/Container";
-import SectionHeading from "@/components/SectionHeading/SectionHeading";
+import Container from "@/components/ui/Container/Container";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
 import LaptopDrawing from "./LaptopDrawing";
 import PhonesDrawing from "./PhonesDrawing";
 import ProjectorDrawing from "./ProjectorDrawing";

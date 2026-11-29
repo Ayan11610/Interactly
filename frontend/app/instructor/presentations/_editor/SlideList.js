@@ -8,10 +8,10 @@
 
 "use client";
 
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import Icon from "@/components/Icon/Icon";
-import { slideLabel } from "./slideLabel";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import Icon from "@/components/ui/Icon/Icon";
+import { slideLabel } from "@/utils/slideLabel";
 import styles from "./Editor.module.css";
 
 // slides in order; selectedId is the open slide; onSelect(id), onMove(id, newOrder), onAdd()

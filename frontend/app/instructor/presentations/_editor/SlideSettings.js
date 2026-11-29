@@ -8,10 +8,10 @@
 "use client";
 
 import { useState } from "react";
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import TextField from "@/components/TextField/TextField";
-import { getActivityTypeLabel } from "@/services/activityTypes";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import TextField from "@/components/ui/TextField/TextField";
+import { getActivityTypeLabel } from "@/utils/activityTypes";
 import styles from "./Editor.module.css";
 
 const typeNames = { content: "Text slide", activity: "Activity", pdf_page: "PDF page" };

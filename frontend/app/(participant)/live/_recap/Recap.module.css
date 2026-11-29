@@ -1,0 +1,120 @@
+/*
+  File: frontend/app/(participant)/live/_recap/Recap.module.css
+  Purpose: Styles for the participant's recap (QZ-08).
+  Source: docs/design/screens/QZ-08.html
+*/
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-12) var(--space-20);
+  border-bottom: var(--bw-default) solid var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.code {
+  padding: 3px var(--space-8);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-sm);
+}
+
+.recap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.eyebrow,
+.small {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.title {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-20);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.big,
+.rank {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.big {
+  font-size: 56px;
+}
+
+.rank {
+  font-size: 32px;
+}
+
+.rankSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
+  text-align: right;
+}
+
+.points {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-md);
+}
+
+.accuracyRow {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.meter {
+  height: 14px;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  background: var(--answer-c);
+}
+
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: var(--bw-default) dashed var(--border-strong);
+}
+
+.stickersTitle {
+  width: 100%;
+  font-weight: 600;
+}

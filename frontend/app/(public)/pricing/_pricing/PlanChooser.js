@@ -6,8 +6,8 @@
 "use client";
 
 import { useState } from "react";
-import Container from "@/components/Container/Container";
-import { SpiralDoodle, StarDoodle } from "@/components/Doodles/Doodles";
+import Container from "@/components/ui/Container/Container";
+import { SpiralDoodle, StarDoodle } from "@/components/ui/Doodles/Doodles";
 import BillingToggle from "./BillingToggle";
 import PlanCard from "./PlanCard";
 import { plans } from "./planData";

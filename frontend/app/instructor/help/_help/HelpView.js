@@ -7,10 +7,10 @@
 "use client";
 
 import { useState } from "react";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import TextField from "@/components/TextField/TextField";
-import EmptyState from "@/components/EmptyState/EmptyState";
-import columns from "../../sessions/_sessions/Sessions.module.css";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import TextField from "@/components/ui/TextField/TextField";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
+import columns from "@/styles/columns.module.css";
 import StartSteps from "./StartSteps";
 import HelpTopic from "./HelpTopic";
 import HelpSide from "./HelpSide";

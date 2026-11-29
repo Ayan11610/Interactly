@@ -5,7 +5,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import PageHeader from "@/components/PageHeader/PageHeader";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import EditPresentationForm from "../../_presentations/EditPresentationForm";
 
 // Reads the presentation id from the URL and shows the form

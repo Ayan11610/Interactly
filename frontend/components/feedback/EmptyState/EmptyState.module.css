@@ -1,0 +1,41 @@
+/*
+  File: frontend/components/feedback/EmptyState/EmptyState.module.css
+  Purpose: Styles for the EmptyState component.
+  Source: docs/design/screens/ST-11.html (empty box)
+*/
+
+.box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-14);
+  padding: var(--space-56) var(--space-24);
+  overflow: hidden;
+  border: var(--bw-default) dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  text-align: center;
+}
+
+.compact {
+  gap: var(--space-10);
+  padding: var(--space-24) var(--space-16);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-section-title);
+}
+
+.compactTitle {
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+}
+
+.text {
+  max-width: 420px;
+  margin: 0;
+  color: var(--text-secondary);
+}

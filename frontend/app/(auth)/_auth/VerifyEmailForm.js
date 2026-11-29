@@ -8,10 +8,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import Button from "@/components/ui/Button/Button";
+import Alert from "@/components/ui/Alert/Alert";
 import { verifyEmailCode, resendEmailCode } from "@/services/authService";
-import { safeNextPath, addNextParam } from "@/services/safeNextPath";
+import { safeNextPath, addNextParam } from "@/utils/safeNextPath";
 import AuthHeading from "./AuthHeading";
 import CodeBoxes from "./CodeBoxes";
 import { EnvelopeIcon } from "./StatusIcons";

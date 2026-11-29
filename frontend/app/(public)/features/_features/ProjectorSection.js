@@ -2,8 +2,8 @@
 // Purpose: "Readable from the back row": the projector picture next to a short description.
 // Screens: PUB-03
 
-import Container from "@/components/Container/Container";
-import SectionHeading from "@/components/SectionHeading/SectionHeading";
+import Container from "@/components/ui/Container/Container";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
 import ProjectorPreview from "./ProjectorPreview";
 import styles from "./ProjectorSection.module.css";
 

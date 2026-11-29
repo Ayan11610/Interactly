@@ -8,13 +8,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Dialog from "@/components/Dialog/Dialog";
-import Button from "@/components/Button/Button";
-import Select from "@/components/Select/Select";
+import Dialog from "@/components/ui/Dialog/Dialog";
+import Button from "@/components/ui/Button/Button";
+import Select from "@/components/ui/Select/Select";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchActivities } from "@/services/activityService";
-import { getActivityTypeLabel } from "@/services/activityTypes";
-import choice from "../_presentations/StartFrom.module.css";
+import { getActivityTypeLabel } from "@/utils/activityTypes";
+import choice from "@/styles/choice.module.css";
 import styles from "./Editor.module.css";
 
 // onAdd(fields) adds the slide; onClose hides the pop-up

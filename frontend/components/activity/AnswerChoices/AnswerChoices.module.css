@@ -1,0 +1,29 @@
+/*
+  File: frontend/components/activity/AnswerChoices/AnswerChoices.module.css
+  Purpose: The three answer layouts: quiz grid, True / False pair, poll rows.
+  Source: docs/design/screens/QZ-05.html, TF-05.html, POL-05.html
+*/
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10);
+}
+
+/* Poll rows (POL-05) */
+.rows {
+  display: grid;
+  gap: var(--space-10);
+}
+
+/* True / False: two big tiles side by side (TF-05) */
+.pair {
+  gap: var(--space-12);
+  font-size: 20px;
+}
+
+/* button / div keep this rule stronger than the tile's own min-height */
+.pair > button,
+.pair > div {
+  min-height: 160px;
+}

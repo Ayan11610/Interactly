@@ -4,14 +4,6 @@
   Source: docs/design/screens/SM-08.html, SM-09.html, SM-10.html
 */
 
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-6);
-  align-self: flex-start;
-  font-weight: 600;
-}
-
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -68,13 +60,6 @@
   overflow-wrap: anywhere;
   color: var(--text-secondary);
   font-size: var(--fs-label);
-}
-
-.person {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-10);
-  font-weight: 600;
 }
 
 .rowActions {

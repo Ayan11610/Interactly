@@ -8,12 +8,12 @@
 
 "use client";
 
-import AnswerTile from "@/components/AnswerTile/AnswerTile";
-import ResultBars from "@/components/ResultBars/ResultBars";
+import AnswerTile from "@/components/activity/AnswerTile/AnswerTile";
+import ResultBars from "@/components/activity/ResultBars/ResultBars";
 import { useActivityClock } from "@/hooks/useActivityClock";
-import { getActivityTypeLabel } from "@/services/activityTypes";
-import { letters } from "@/services/activityContent";
-import { makeBars, correctText, formatSeconds } from "@/services/runLabels";
+import { getActivityTypeLabel } from "@/utils/activityTypes";
+import { letters } from "@/utils/activityContent";
+import { makeBars, correctText, formatSeconds } from "@/utils/runLabels";
 import ProjectorMessage from "./ProjectorMessage";
 import styles from "./ProjectorActivity.module.css";
 

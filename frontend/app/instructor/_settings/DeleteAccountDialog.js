@@ -9,10 +9,10 @@
 "use client";
 
 import { useState } from "react";
-import Dialog from "@/components/Dialog/Dialog";
-import Button from "@/components/Button/Button";
-import TextField from "@/components/TextField/TextField";
-import Alert from "@/components/Alert/Alert";
+import Dialog from "@/components/ui/Dialog/Dialog";
+import Button from "@/components/ui/Button/Button";
+import TextField from "@/components/ui/TextField/TextField";
+import Alert from "@/components/ui/Alert/Alert";
 import { useAuth } from "@/hooks/useAuth";
 import { deleteMyAccount } from "@/services/profileService";
 import { forgetLogin } from "@/services/accountService";

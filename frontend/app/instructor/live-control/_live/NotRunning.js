@@ -3,8 +3,8 @@
 //          started yet, or it has ended.
 // Screens: LC-01 (empty state, ST-11 design)
 
-import PageHeader from "@/components/PageHeader/PageHeader";
-import EmptyState from "@/components/EmptyState/EmptyState";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
 
 // session is the loaded session (scheduled or ended)
 export default function NotRunning({ session }) {

@@ -3,8 +3,8 @@
 // Source: docs/design/screens/LC-01.dc.html (Up next card)
 // Screens: LC-01, LC-03
 
-import Card from "@/components/Card/Card";
-import { slideLabel } from "@/app/instructor/presentations/_editor/slideLabel";
+import Card from "@/components/ui/Card/Card";
+import { slideLabel } from "@/utils/slideLabel";
 import styles from "./LiveControl.module.css";
 
 // next is the slide after the current one, or undefined at the end

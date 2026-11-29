@@ -1,0 +1,125 @@
+/*
+  File: frontend/components/ui/Select/Select.module.css
+  Purpose: Styles for the Select component.
+  Source: docs/design/system/components.css (.ix-select, .ix-select-chev)
+*/
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  min-width: 0;
+}
+
+.label {
+  font-weight: 600;
+  font-size: var(--fs-label);
+}
+
+.control {
+  position: relative;
+  display: block;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 var(--space-14);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.select:disabled {
+  border-style: dashed;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.chevron {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  pointer-events: none;
+  transition: transform 150ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* The open list (our own, not the browser's menu) */
+.list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-4);
+  list-style: none;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  animation: list-in 120ms ease-out;
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 40px;
+  padding: 0 var(--space-10);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.optionActive {
+  background: var(--bg-tint);
+}
+
+.optionChosen {
+  font-weight: 600;
+}
+
+@keyframes list-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.hint {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.invalid {
+  border-color: var(--status-error);
+}
+
+.error {
+  color: var(--error-text);
+  font-weight: 600;
+  font-size: var(--fs-label);
+}

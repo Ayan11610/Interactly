@@ -1,0 +1,33 @@
+/*
+  File: frontend/components/feedback/JoinProblem/JoinProblem.module.css
+  Purpose: Styles for the shared phone problem screen (drawing, title, text, handwritten note).
+  Source: docs/design/screens/SM-19.html, SM-21.html to SM-25.html
+*/
+
+.handNote {
+  align-self: flex-start;
+  margin: auto 0 var(--space-12);
+  font-family: var(--font-hand);
+  font-size: 22px;
+  transform: rotate(-3deg);
+}
+
+.drawing {
+  align-self: center;
+  margin-top: var(--space-20);
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+.problemTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.problemText {
+  max-width: 320px;
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}

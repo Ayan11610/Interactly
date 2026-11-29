@@ -3,7 +3,7 @@
 // Source: docs/design/screens/SM-01.html, SM-05.html
 // Screens: SM-01, SM-05, SM-06, SM-07
 
-import Button from "@/components/Button/Button";
+import Button from "@/components/ui/Button/Button";
 
 // Opens the Create Session page (SM-02)
 export default function CreateSessionButton() {

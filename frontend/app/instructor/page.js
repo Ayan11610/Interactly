@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { fetchDashboardSummary } from "@/services/dashboardService";
-import ErrorState from "@/components/ErrorState/ErrorState";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import DashboardHeader from "./_dashboard/DashboardHeader";
 import DashboardSkeleton from "./_dashboard/DashboardSkeleton";
 import StatRow from "./_dashboard/StatRow";

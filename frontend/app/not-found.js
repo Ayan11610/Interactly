@@ -4,8 +4,8 @@
 // Source: docs/design/screens/ERR-01.html
 // Screens: ERR-01 404 Page Not Found
 
-import ErrorPage from "@/components/ErrorPage/ErrorPage";
-import HomeButton from "@/components/ErrorPage/HomeButton";
+import ErrorPage from "@/components/feedback/ErrorPage/ErrorPage";
+import HomeButton from "@/components/feedback/ErrorPage/HomeButton";
 
 export const metadata = {
   title: "Page not found · Interactly",

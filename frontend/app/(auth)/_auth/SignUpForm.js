@@ -9,13 +9,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import TextField from "@/components/TextField/TextField";
-import Checkbox from "@/components/Checkbox/Checkbox";
-import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import TextField from "@/components/ui/TextField/TextField";
+import Checkbox from "@/components/ui/Checkbox/Checkbox";
+import Button from "@/components/ui/Button/Button";
+import Alert from "@/components/ui/Alert/Alert";
 import { signUp } from "@/services/authService";
-import { checkPassword } from "@/services/passwordRules";
-import { addNextParam } from "@/services/safeNextPath";
+import { checkPassword } from "@/utils/passwordRules";
+import { addNextParam } from "@/utils/safeNextPath";
 import styles from "./AuthForm.module.css";
 
 // Checks the form before anything is sent. Returns an error message or "".

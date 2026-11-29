@@ -5,7 +5,7 @@
 
 "use client";
 
-import RoleGate from "@/components/RoleGate/RoleGate";
+import RoleGate from "@/components/layout/RoleGate/RoleGate";
 
 // Checks the role, then shows the page on its own
 export default function ProjectorLayout({ children }) {

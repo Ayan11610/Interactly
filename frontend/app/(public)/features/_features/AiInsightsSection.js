@@ -3,9 +3,9 @@
 //          Static text only; nothing is sent to the AI service.
 // Screens: PUB-03
 
-import Container from "@/components/Container/Container";
-import SectionHeading from "@/components/SectionHeading/SectionHeading";
-import Icon from "@/components/Icon/Icon";
+import Container from "@/components/ui/Container/Container";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
+import Icon from "@/components/ui/Icon/Icon";
 import styles from "./AiInsightsSection.module.css";
 
 // Example insights copied from the design. The first one is highlighted in lemon.

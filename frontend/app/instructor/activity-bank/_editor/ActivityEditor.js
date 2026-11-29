@@ -10,16 +10,16 @@
 "use client";
 
 import { useState } from "react";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import InlineError from "@/components/InlineError/InlineError";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import InlineError from "@/components/feedback/InlineError/InlineError";
 import { useAuth } from "@/hooks/useAuth";
 import { saveActivityContent } from "@/services/activityService";
-import { contentFromActivity } from "@/services/activityContent";
-import SaveStatus from "../../presentations/_editor/SaveStatus";
-import BackLink from "../../sessions/_details/BackLink";
-import columns from "../../sessions/_sessions/Sessions.module.css";
+import { contentFromActivity } from "@/utils/activityContent";
+import SaveStatus from "@/components/presentation/SaveStatus/SaveStatus";
+import BackLink from "@/components/ui/BackLink/BackLink";
+import columns from "@/styles/columns.module.css";
 import QuestionCard from "./QuestionCard";
 import SettingsPanel from "./SettingsPanel";
 import ReadyCard from "./ReadyCard";

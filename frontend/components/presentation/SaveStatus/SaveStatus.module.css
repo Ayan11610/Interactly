@@ -1,0 +1,17 @@
+/*
+  File: frontend/components/presentation/SaveStatus/SaveStatus.module.css
+  Purpose: Styles for the "Saved / Saving / Couldn't save" status line of the editors.
+  Source: docs/design/screens/IS-04.html (save status)
+*/
+
+.status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.statusText {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}

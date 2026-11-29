@@ -8,15 +8,15 @@
 "use client";
 
 import { useState } from "react";
-import Card from "@/components/Card/Card";
-import Avatar from "@/components/Avatar/Avatar";
-import TextField from "@/components/TextField/TextField";
-import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
-import Toast from "@/components/Toast/Toast";
+import Card from "@/components/ui/Card/Card";
+import Avatar from "@/components/ui/Avatar/Avatar";
+import TextField from "@/components/ui/TextField/TextField";
+import Button from "@/components/ui/Button/Button";
+import Alert from "@/components/ui/Alert/Alert";
+import Toast from "@/components/ui/Toast/Toast";
 import { useAuth } from "@/hooks/useAuth";
 import { updateMyProfile } from "@/services/profileService";
-import { getInitials } from "@/services/userDisplay";
+import { getInitials } from "@/utils/userDisplay";
 import settings from "./Settings.module.css";
 import styles from "./Profile.module.css";
 

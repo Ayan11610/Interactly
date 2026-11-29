@@ -6,11 +6,11 @@
 // Screens: IS-01, ST-15 (No Activities Available)
 
 import Link from "next/link";
-import Card from "@/components/Card/Card";
-import Table from "@/components/Table/Table";
-import EmptyState from "@/components/EmptyState/EmptyState";
-import { activityTypes, getActivityTypeLabel } from "@/services/activityTypes";
-import styles from "./Presentations.module.css";
+import Card from "@/components/ui/Card/Card";
+import Table from "@/components/ui/Table/Table";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
+import { activityTypes, getActivityTypeLabel } from "@/utils/activityTypes";
+import styles from "@/styles/page.module.css";
 
 const shownCount = 4;
 const columns = [

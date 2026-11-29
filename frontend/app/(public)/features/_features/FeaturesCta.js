@@ -2,8 +2,8 @@
 // Purpose: Closing row of the Features page: "Ready for your next lecture?" with two buttons.
 // Screens: PUB-03
 
-import Container from "@/components/Container/Container";
-import Button from "@/components/Button/Button";
+import Container from "@/components/ui/Container/Container";
+import Button from "@/components/ui/Button/Button";
 import styles from "./FeaturesCta.module.css";
 
 // Shows the closing heading with Start free and Join a session

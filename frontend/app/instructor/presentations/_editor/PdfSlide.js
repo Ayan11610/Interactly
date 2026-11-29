@@ -3,7 +3,7 @@
 //          PDF viewer (no extra package). The page number is kept in the slide's content.
 // Screens: IS-04 Presentation Editor
 
-import Skeleton from "@/components/Skeleton/Skeleton";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import styles from "./Canvas.module.css";
 
 // slide is the open PDF page slide; pdfUrl is the signed link (null while it loads)

@@ -10,23 +10,23 @@
 "use client";
 
 import { useState } from "react";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Button from "@/components/Button/Button";
-import Table from "@/components/Table/Table";
-import TextField from "@/components/TextField/TextField";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import EmptyState from "@/components/EmptyState/EmptyState";
-import ErrorState from "@/components/ErrorState/ErrorState";
-import Alert from "@/components/Alert/Alert";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Button from "@/components/ui/Button/Button";
+import Table from "@/components/ui/Table/Table";
+import TextField from "@/components/ui/TextField/TextField";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
+import Alert from "@/components/ui/Alert/Alert";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
 import { useHostUpdates } from "@/hooks/useHostUpdates";
 import { fetchSession } from "@/services/sessionService";
 import { fetchParticipants, admitParticipant } from "@/services/participantService";
-import BackLink from "./BackLink";
-import RemoveParticipantDialog from "./RemoveParticipantDialog";
-import { participantFilters, participantColumns, matchesFilter, buildParticipantRow } from "./participantRows";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import BackLink from "@/components/ui/BackLink/BackLink";
+import RemoveParticipantDialog from "@/components/session/RemoveParticipantDialog/RemoveParticipantDialog";
+import { participantFilters, participantColumns, matchesFilter, buildParticipantRow } from "@/components/session/participantRows/participantRows";
+import shared from "@/styles/page.module.css";
 
 // Loads the session (for its title) and its participants together
 async function loadBoth(token, sessionId) {

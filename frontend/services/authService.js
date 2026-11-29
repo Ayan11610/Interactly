@@ -6,7 +6,7 @@
 
 import { supabase } from "./supabaseClient";
 import { setRememberMe } from "./authStorage";
-import { friendlyAuthError } from "./authErrors";
+import { friendlyAuthError } from "@/utils/authErrors";
 import { loadOrCreateProfile } from "./profileService";
 
 // Creates an account. role is "instructor" or "participant". Supabase emails a 6-digit code.

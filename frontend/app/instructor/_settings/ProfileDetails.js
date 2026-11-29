@@ -4,9 +4,9 @@
 // Source: docs/design/screens/IAM-10.html (second card)
 // Screens: IAM-10 User Profile
 
-import Card from "@/components/Card/Card";
-import Badge from "@/components/Badge/Badge";
-import { getPlanName } from "@/services/planName";
+import Card from "@/components/ui/Card/Card";
+import Badge from "@/components/ui/Badge/Badge";
+import { getPlanName } from "@/utils/planName";
 import styles from "./Profile.module.css";
 
 // Turns "2025-08-14T10:00:00Z" into "August 2025"

@@ -9,8 +9,8 @@
 "use client";
 
 import { useState } from "react";
-import Dialog from "@/components/Dialog/Dialog";
-import Button from "@/components/Button/Button";
+import Dialog from "@/components/ui/Dialog/Dialog";
+import Button from "@/components/ui/Button/Button";
 import { logOut } from "@/services/authService";
 
 // onClose hides the dialog (Cancel, Escape or the close button)

@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import { fetchPdfUrl } from "@/services/presentationService";
 import { addSlide, updateSlide, reorderSlide, deleteSlide } from "@/services/slideService";
-import DeletePresentationDialog from "../_presentations/DeletePresentationDialog";
+import DeletePresentationDialog from "@/components/presentation/DeletePresentationDialog/DeletePresentationDialog";
 import EditorToolbar from "./EditorToolbar";
 import SlideList from "./SlideList";
 import SlideCanvas from "./SlideCanvas";

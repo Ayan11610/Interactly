@@ -4,7 +4,7 @@
 // Source: docs/design/screens/IAM-10.html, IAM-11.html, IAM-12.html
 // Screens: IAM-10, IAM-11, IAM-12, IAM-17
 
-import PageHeader from "@/components/PageHeader/PageHeader";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import SettingsNav from "./SettingsNav";
 import styles from "./Settings.module.css";
 

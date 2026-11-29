@@ -7,9 +7,9 @@
 // Source: docs/design/screens/IAM-17.dc.html (first card)
 // Screens: IAM-17 Account Security Settings
 
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import Toggle from "@/components/Toggle/Toggle";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import Toggle from "@/components/ui/Toggle/Toggle";
 import styles from "./Settings.module.css";
 
 // Shows the two sign-in rows

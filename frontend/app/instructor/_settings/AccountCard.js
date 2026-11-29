@@ -7,8 +7,8 @@
 
 "use client";
 
-import Card from "@/components/Card/Card";
-import Select from "@/components/Select/Select";
+import Card from "@/components/ui/Card/Card";
+import Select from "@/components/ui/Select/Select";
 import EmailChangeField from "./EmailChangeField";
 import styles from "./Settings.module.css";
 

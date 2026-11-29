@@ -5,7 +5,7 @@
 // Screens: IAM-12 (Account Settings), IAM-13 (Change Password), POP-02 (Delete account)
 
 import { supabase } from "./supabaseClient";
-import { friendlyAuthError } from "./authErrors";
+import { friendlyAuthError } from "@/utils/authErrors";
 
 // Asks Supabase to email a 6-digit code to the new address. The email only changes
 // after the code is entered (verifyEmailChange).

@@ -10,10 +10,10 @@
 "use client";
 
 import { useState } from "react";
-import Button from "@/components/Button/Button";
+import Button from "@/components/ui/Button/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { changeSessionStatus } from "@/services/sessionService";
-import SessionStatusDialog from "./SessionStatusDialog";
+import SessionStatusDialog from "@/components/session/SessionStatusDialog/SessionStatusDialog";
 
 // session is the loaded session; onChanged(updated, action) runs after a status change;
 // onError(message) shows a failed Resume on the page

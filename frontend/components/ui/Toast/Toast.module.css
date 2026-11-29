@@ -1,0 +1,73 @@
+/*
+  File: frontend/components/ui/Toast/Toast.module.css
+  Purpose: Styles for the Toast component.
+  Source: docs/design/system/components.css (.ix-toast), docs/design/screens/ST-29.html
+*/
+
+.corner {
+  position: fixed;
+  right: var(--space-32);
+  bottom: var(--space-32);
+  z-index: var(--z-toast);
+  width: 400px;
+  max-width: calc(100% - var(--space-32));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-14);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  animation: toast-in 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  font-size: var(--fs-body);
+}
+
+.text {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.dismiss {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .corner {
+    right: var(--space-16);
+    bottom: var(--space-16);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(130%);
+  }
+  to {
+    transform: none;
+  }
+}

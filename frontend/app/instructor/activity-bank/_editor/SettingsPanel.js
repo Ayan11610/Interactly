@@ -7,10 +7,10 @@
 // Source: docs/design/screens/POL-01.html, TF-01.html, QZ-01.html (Settings panel)
 // Screens: POL-01, TF-01, QZ-01 (and the -02 editors)
 
-import Card from "@/components/Card/Card";
-import Select from "@/components/Select/Select";
-import Toggle from "@/components/Toggle/Toggle";
-import { timerChoices } from "@/services/activityContent";
+import Card from "@/components/ui/Card/Card";
+import Select from "@/components/ui/Select/Select";
+import Toggle from "@/components/ui/Toggle/Toggle";
+import { timerChoices } from "@/utils/activityContent";
 import styles from "./ActivityEditor.module.css";
 
 const trueFalsePoints = [

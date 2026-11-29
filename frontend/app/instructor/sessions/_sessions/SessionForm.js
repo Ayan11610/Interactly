@@ -7,12 +7,12 @@
 "use client";
 
 import { useState } from "react";
-import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import Button from "@/components/ui/Button/Button";
+import Alert from "@/components/ui/Alert/Alert";
 import BasicsCard from "./BasicsCard";
 import JoiningCard from "./JoiningCard";
 import { checkSessionForm } from "./checkSessionForm";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import shared from "@/styles/page.module.css";
 
 // initial = { presentationId, date, time, askNames, waitingRoom }; onSave(fields) is async and
 // throws an Error to show; busyLabel / submitLabel are the button texts

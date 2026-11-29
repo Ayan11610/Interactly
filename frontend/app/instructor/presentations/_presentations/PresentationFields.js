@@ -4,10 +4,10 @@
 // Source: docs/design/screens/IS-03.html, IS-05.html
 // Screens: IS-03 Create Presentation, IS-05 Edit Presentation Details
 
-import Card from "@/components/Card/Card";
-import TextField from "@/components/TextField/TextField";
-import TextArea from "@/components/TextArea/TextArea";
-import styles from "./Presentations.module.css";
+import Card from "@/components/ui/Card/Card";
+import TextField from "@/components/ui/TextField/TextField";
+import TextArea from "@/components/ui/TextArea/TextArea";
+import styles from "@/styles/page.module.css";
 
 // The same limits as the backend (server/services/presentations/validatePresentation.js)
 const maxTitleLength = 120;

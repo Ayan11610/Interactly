@@ -3,9 +3,9 @@
 //          On narrow screens the panel sits on top and the card below it.
 // Screens: IAM-01, IAM-02, IAM-05, IAM-06, IAM-07, IAM-08, IAM-09, IAM-13
 
-import Logo from "@/components/Logo/Logo";
-import Card from "@/components/Card/Card";
-import { RoughFilter } from "@/components/Doodles/Doodles";
+import Logo from "@/components/ui/Logo/Logo";
+import Card from "@/components/ui/Card/Card";
+import { RoughFilter } from "@/components/ui/Doodles/Doodles";
 import SidePanelDoodles from "./SidePanelDoodles";
 import styles from "./AuthSplitLayout.module.css";
 

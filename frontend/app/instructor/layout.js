@@ -6,8 +6,8 @@
 
 "use client";
 
-import RoleGate from "@/components/RoleGate/RoleGate";
-import AppShell from "@/components/AppShell/AppShell";
+import RoleGate from "@/components/layout/RoleGate/RoleGate";
+import AppShell from "@/components/layout/AppShell/AppShell";
 
 // Checks the role first, then draws the shell around the page
 export default function InstructorLayout({ children }) {

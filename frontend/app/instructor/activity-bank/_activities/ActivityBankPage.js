@@ -6,9 +6,9 @@
 // Screens: IS-10 Activity Bank, IS-11 Activity Library
 
 import { Suspense } from "react";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Button from "@/components/Button/Button";
-import Skeleton from "@/components/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Button from "@/components/ui/Button/Button";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import ActivityBankView from "./ActivityBankView";
 
 // screenId and title are the only differences between the two pages

@@ -7,8 +7,8 @@
 // Screens: SideNav links from GEN-01 (uses the ST-11 empty-state design)
 
 import { notFound } from "next/navigation";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import EmptyState from "@/components/EmptyState/EmptyState";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
 import { comingSoonSections } from "./comingSoonSections";
 
 // Shows the page name and the "coming later" message for the section in the URL

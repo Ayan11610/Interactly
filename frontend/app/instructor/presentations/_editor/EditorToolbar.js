@@ -5,8 +5,8 @@
 // Source: docs/design/screens/IS-04.html (toolbar)
 // Screens: IS-04 Presentation Editor, IS-05 (Edit details), IS-22 (Delete)
 
-import Button from "@/components/Button/Button";
-import SaveStatus from "./SaveStatus";
+import Button from "@/components/ui/Button/Button";
+import SaveStatus from "@/components/presentation/SaveStatus/SaveStatus";
 import styles from "./Editor.module.css";
 
 // presentationId builds the Edit details link; onDelete opens the IS-22 pop-up

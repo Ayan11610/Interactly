@@ -3,9 +3,9 @@
 //          hard-coded and the page makes no backend calls.
 // Screens: PUB-02 (desktop and mobile)
 
-import PublicHeader from "@/components/PublicHeader/PublicHeader";
-import PublicFooter from "@/components/PublicFooter/PublicFooter";
-import { RoughFilter } from "@/components/Doodles/Doodles";
+import PublicHeader from "@/components/layout/PublicHeader/PublicHeader";
+import PublicFooter from "@/components/layout/PublicFooter/PublicFooter";
+import { RoughFilter } from "@/components/ui/Doodles/Doodles";
 import PlanChooser from "./_pricing/PlanChooser";
 import CompareSection from "./_pricing/CompareSection";
 import BillingFaq from "./_pricing/BillingFaq";

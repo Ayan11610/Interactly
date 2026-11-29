@@ -7,15 +7,15 @@
 "use client";
 
 import Link from "next/link";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Card from "@/components/Card/Card";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
-import EmptyState from "@/components/EmptyState/EmptyState";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Card from "@/components/ui/Card/Card";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchSessions } from "@/services/sessionService";
-import { formatClock } from "@/services/sessionFormat";
-import SessionStatusBadge from "../sessions/_details/SessionStatusBadge";
+import { formatClock } from "@/utils/sessionFormat";
+import SessionStatusBadge from "@/components/session/SessionStatusBadge/SessionStatusBadge";
 import styles from "./_live/LiveStart.module.css";
 
 // Keeps only the live and paused sessions

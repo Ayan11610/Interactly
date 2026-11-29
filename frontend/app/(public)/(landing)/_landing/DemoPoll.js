@@ -6,7 +6,7 @@
 "use client";
 
 import { useState } from "react";
-import Badge from "@/components/Badge/Badge";
+import Badge from "@/components/ui/Badge/Badge";
 import DoodleKid from "./DoodleKid";
 import styles from "./DemoPoll.module.css";
 

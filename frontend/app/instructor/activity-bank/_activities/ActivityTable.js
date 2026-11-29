@@ -11,11 +11,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Table from "@/components/Table/Table";
-import Button from "@/components/Button/Button";
-import IconButton from "@/components/IconButton/IconButton";
-import { activityTypes, getActivityTypeLabel } from "@/services/activityTypes";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import Table from "@/components/ui/Table/Table";
+import Button from "@/components/ui/Button/Button";
+import IconButton from "@/components/ui/IconButton/IconButton";
+import { activityTypes, getActivityTypeLabel } from "@/utils/activityTypes";
+import shared from "@/styles/page.module.css";
 import styles from "./Activities.module.css";
 
 const columns = [

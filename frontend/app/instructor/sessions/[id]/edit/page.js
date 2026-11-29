@@ -5,7 +5,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import PageHeader from "@/components/PageHeader/PageHeader";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import EditSessionForm from "../../_sessions/EditSessionForm";
 
 // Reads the session id from the URL and shows the form

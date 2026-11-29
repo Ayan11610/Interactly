@@ -6,7 +6,7 @@
 "use client";
 
 import { useState } from "react";
-import Toast from "@/components/Toast/Toast";
+import Toast from "@/components/ui/Toast/Toast";
 import SettingsLayout from "../_settings/SettingsLayout";
 import AccountCard from "../_settings/AccountCard";
 import EmailPrefsCard from "../_settings/EmailPrefsCard";

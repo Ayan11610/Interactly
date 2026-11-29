@@ -5,8 +5,8 @@
 "use client";
 
 import { useState } from "react";
-import Badge from "@/components/Badge/Badge";
-import Button from "@/components/Button/Button";
+import Badge from "@/components/ui/Badge/Badge";
+import Button from "@/components/ui/Button/Button";
 import DemoTile, { getTileState } from "./DemoTile";
 import styles from "./DemoQuiz.module.css";
 

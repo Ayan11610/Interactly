@@ -3,7 +3,7 @@
 //          shimmering boxes where the stat cards and the two panels will be.
 // Screens: ST-02 (Dashboard Loading)
 
-import Skeleton from "@/components/Skeleton/Skeleton";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import DashboardHeader from "./DashboardHeader";
 import styles from "./Dashboard.module.css";
 

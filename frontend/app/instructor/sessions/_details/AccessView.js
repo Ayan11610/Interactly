@@ -10,22 +10,22 @@
 "use client";
 
 import { useState } from "react";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import Toggle from "@/components/Toggle/Toggle";
-import QrCode from "@/components/QrCode/QrCode";
-import Toast from "@/components/Toast/Toast";
-import Alert from "@/components/Alert/Alert";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import Toggle from "@/components/ui/Toggle/Toggle";
+import QrCode from "@/components/session/QrCode/QrCode";
+import Toast from "@/components/ui/Toast/Toast";
+import Alert from "@/components/ui/Alert/Alert";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchSession, updateSession } from "@/services/sessionService";
-import { formatJoinCode } from "@/services/sessionFormat";
-import BackLink from "./BackLink";
-import columns from "../_sessions/Sessions.module.css";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import { formatJoinCode } from "@/utils/sessionFormat";
+import BackLink from "@/components/ui/BackLink/BackLink";
+import columns from "@/styles/columns.module.css";
+import shared from "@/styles/page.module.css";
 import styles from "./Details.module.css";
 
 // sessionId comes from the URL

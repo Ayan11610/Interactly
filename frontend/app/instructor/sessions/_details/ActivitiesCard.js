@@ -6,13 +6,13 @@
 
 "use client";
 
-import Card from "@/components/Card/Card";
-import Table from "@/components/Table/Table";
-import Skeleton from "@/components/Skeleton/Skeleton";
+import Card from "@/components/ui/Card/Card";
+import Table from "@/components/ui/Table/Table";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchPresentation } from "@/services/presentationService";
-import { activityTypes, getActivityTypeLabel } from "@/services/activityTypes";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import { activityTypes, getActivityTypeLabel } from "@/utils/activityTypes";
+import shared from "@/styles/page.module.css";
 
 const columns = [
   { key: "number", label: "#" },

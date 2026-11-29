@@ -4,7 +4,7 @@
 //          Logged-out visitors go to the login page; other roles see Access Denied (IAM-18).
 // Screens: IAM-13 Change Password
 
-import RoleGate from "@/components/RoleGate/RoleGate";
+import RoleGate from "@/components/layout/RoleGate/RoleGate";
 import AuthSplitLayout from "../_auth/AuthSplitLayout";
 import ChangePasswordForm from "../_auth/ChangePasswordForm";
 

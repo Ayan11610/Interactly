@@ -10,14 +10,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Card from "@/components/Card/Card";
-import Table from "@/components/Table/Table";
-import Alert from "@/components/Alert/Alert";
+import Card from "@/components/ui/Card/Card";
+import Table from "@/components/ui/Table/Table";
+import Alert from "@/components/ui/Alert/Alert";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchParticipants, admitParticipant } from "@/services/participantService";
-import RemoveParticipantDialog from "../../sessions/_details/RemoveParticipantDialog";
-import { participantColumns, buildParticipantRow } from "../../sessions/_details/participantRows";
+import RemoveParticipantDialog from "@/components/session/RemoveParticipantDialog/RemoveParticipantDialog";
+import { participantColumns, buildParticipantRow } from "@/components/session/participantRows/participantRows";
 import styles from "./PeopleCard.module.css";
 
 // The design's columns: everything but "Joined"

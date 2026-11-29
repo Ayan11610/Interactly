@@ -2,8 +2,8 @@
 // Purpose: One plan card on the Pricing page: name, tagline, price, feature list and button.
 // Screens: PUB-02
 
-import Button from "@/components/Button/Button";
-import Icon from "@/components/Icon/Icon";
+import Button from "@/components/ui/Button/Button";
+import Icon from "@/components/ui/Icon/Icon";
 import styles from "./PlanCard.module.css";
 
 // Shows one plan. yearly decides which price and period are shown.

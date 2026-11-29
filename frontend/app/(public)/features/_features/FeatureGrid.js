@@ -2,8 +2,8 @@
 // Purpose: Grid of six feature cards, each with a tinted icon box, a title and one sentence.
 // Screens: PUB-03
 
-import Container from "@/components/Container/Container";
-import Icon from "@/components/Icon/Icon";
+import Container from "@/components/ui/Container/Container";
+import Icon from "@/components/ui/Icon/Icon";
 import styles from "./FeatureGrid.module.css";
 
 // Card text copied from the design; tint is the class for the icon box colour

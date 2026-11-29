@@ -10,13 +10,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Button from "@/components/Button/Button";
-import InlineError from "@/components/InlineError/InlineError";
+import Button from "@/components/ui/Button/Button";
+import InlineError from "@/components/feedback/InlineError/InlineError";
 import { useAuth } from "@/hooks/useAuth";
 import { createPresentation, uploadPresentationPdf } from "@/services/presentationService";
 import PresentationFields from "./PresentationFields";
 import StartFromPicker from "./StartFromPicker";
-import styles from "./Presentations.module.css";
+import styles from "@/styles/page.module.css";
 
 const maxPdfBytes = 50 * 1024 * 1024;
 

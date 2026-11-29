@@ -10,13 +10,13 @@
 
 "use client";
 
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import ResultBars from "@/components/ResultBars/ResultBars";
-import StatCard from "@/components/StatCard/StatCard";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import ResultBars from "@/components/activity/ResultBars/ResultBars";
+import StatCard from "@/components/ui/StatCard/StatCard";
 import ActivityProblems from "./ActivityProblems";
 import { useActivityClock } from "@/hooks/useActivityClock";
-import { makeBars, correctText, formatSeconds } from "@/services/runLabels";
+import { makeBars, correctText, formatSeconds } from "@/utils/runLabels";
 import styles from "./ActivityControl.module.css";
 
 // Returns the line under the question, e.g. "Starts in 3", "0:34 left", "Time's up"

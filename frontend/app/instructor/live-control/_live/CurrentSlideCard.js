@@ -5,9 +5,9 @@
 // Source: docs/design/screens/LC-01.dc.html (current item card)
 // Screens: LC-01 Live Presentation Control Panel
 
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import SlideView from "@/components/SlideView/SlideView";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import SlideView from "@/components/presentation/SlideView/SlideView";
 import styles from "./LiveControl.module.css";
 
 // slide is on screen now; place is e.g. "Slide 3 of 12"; sessionId builds the projector link

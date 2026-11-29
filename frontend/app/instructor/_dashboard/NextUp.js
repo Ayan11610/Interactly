@@ -4,9 +4,9 @@
 // Screens: GEN-01, ST-12 (No Sessions Available)
 
 import Link from "next/link";
-import Card from "@/components/Card/Card";
-import EmptyState from "@/components/EmptyState/EmptyState";
-import UpcomingList from "../sessions/_sessions/UpcomingList";
+import Card from "@/components/ui/Card/Card";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
+import UpcomingList from "@/components/session/UpcomingList/UpcomingList";
 import styles from "./Dashboard.module.css";
 
 // sessions is the list from the backend (soonest first)

@@ -11,10 +11,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import TextField from "@/components/TextField/TextField";
-import Checkbox from "@/components/Checkbox/Checkbox";
-import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import TextField from "@/components/ui/TextField/TextField";
+import Checkbox from "@/components/ui/Checkbox/Checkbox";
+import Button from "@/components/ui/Button/Button";
+import Alert from "@/components/ui/Alert/Alert";
 import { logIn, resendEmailCode, homePathForRole } from "@/services/authService";
 import styles from "./AuthForm.module.css";
 

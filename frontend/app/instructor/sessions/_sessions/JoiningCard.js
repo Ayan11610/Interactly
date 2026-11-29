@@ -5,11 +5,11 @@
 // Source: docs/design/screens/SM-02.html ("Joining")
 // Screens: SM-02 Create Session, SM-03 Edit Session Details
 
-import Card from "@/components/Card/Card";
-import Toggle from "@/components/Toggle/Toggle";
-import { formatJoinCode } from "@/services/sessionFormat";
-import choice from "../../presentations/_presentations/StartFrom.module.css";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import Card from "@/components/ui/Card/Card";
+import Toggle from "@/components/ui/Toggle/Toggle";
+import { formatJoinCode } from "@/utils/sessionFormat";
+import choice from "@/styles/choice.module.css";
+import shared from "@/styles/page.module.css";
 import styles from "./Sessions.module.css";
 
 // sessionCode is shown once the session exists (SM-03); askNames and waitingRoom are the switches

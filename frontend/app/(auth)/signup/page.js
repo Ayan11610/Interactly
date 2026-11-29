@@ -9,7 +9,7 @@ import { redirect } from "next/navigation";
 import AuthSplitLayout from "../_auth/AuthSplitLayout";
 import AuthHeading from "../_auth/AuthHeading";
 import SignUpForm from "../_auth/SignUpForm";
-import { safeNextPath } from "@/services/safeNextPath";
+import { safeNextPath } from "@/utils/safeNextPath";
 
 export const metadata = {
   title: "Create your account · Interactly",

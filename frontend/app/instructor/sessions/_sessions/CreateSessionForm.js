@@ -9,13 +9,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchPresentations } from "@/services/presentationService";
 import { createSession } from "@/services/sessionService";
-import { toDateAndTime } from "@/services/sessionFormat";
+import { toDateAndTime } from "@/utils/sessionFormat";
 import SessionForm from "./SessionForm";
 
 // Returns the next full hour from now, e.g. 10:20 -> 11:00

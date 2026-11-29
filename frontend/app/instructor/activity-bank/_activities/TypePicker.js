@@ -4,9 +4,9 @@
 // Source: docs/design/screens/IS-12.html ("Pick a type")
 // Screens: IS-12 Create Activity
 
-import Card from "@/components/Card/Card";
+import Card from "@/components/ui/Card/Card";
 import { typeChoices } from "./typeChoices";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import shared from "@/styles/page.module.css";
 import styles from "./Activities.module.css";
 
 // value is the picked type; onChange(type) picks another

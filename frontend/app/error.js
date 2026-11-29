@@ -7,9 +7,9 @@
 
 "use client";
 
-import ErrorPage from "@/components/ErrorPage/ErrorPage";
-import HomeButton from "@/components/ErrorPage/HomeButton";
-import Button from "@/components/Button/Button";
+import ErrorPage from "@/components/feedback/ErrorPage/ErrorPage";
+import HomeButton from "@/components/feedback/ErrorPage/HomeButton";
+import Button from "@/components/ui/Button/Button";
 
 // reset is given by Next.js and draws the page again
 export default function PageError({ reset }) {

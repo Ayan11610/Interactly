@@ -2,9 +2,9 @@
 // Purpose: Top of the Features page: title, short line and the Start free / See pricing buttons.
 // Screens: PUB-03
 
-import Container from "@/components/Container/Container";
-import Button from "@/components/Button/Button";
-import { SpiralDoodle, BoltDoodle } from "@/components/Doodles/Doodles";
+import Container from "@/components/ui/Container/Container";
+import Button from "@/components/ui/Button/Button";
+import { SpiralDoodle, BoltDoodle } from "@/components/ui/Doodles/Doodles";
 import styles from "./FeaturesIntro.module.css";
 
 // Shows the page intro with its two doodles

@@ -7,7 +7,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Icon from "@/components/Icon/Icon";
+import Icon from "@/components/ui/Icon/Icon";
 import styles from "./LiveControl.module.css";
 
 // Writes a number with two digits, e.g. 5 -> "05"

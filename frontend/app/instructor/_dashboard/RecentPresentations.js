@@ -4,7 +4,7 @@
 //          shared empty state (ST-11 text).
 // Screens: GEN-01, ST-11 (No Presentations Available), IS-22 (delete from a card)
 
-import ContinueEditing from "../presentations/_presentations/ContinueEditing";
+import ContinueEditing from "@/components/presentation/ContinueEditing/ContinueEditing";
 
 // presentations is the list from the backend; onDeleted runs after a card is deleted
 export default function RecentPresentations({ presentations, onDeleted }) {

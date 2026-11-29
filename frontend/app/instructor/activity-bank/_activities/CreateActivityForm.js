@@ -10,14 +10,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Card from "@/components/Card/Card";
-import TextField from "@/components/TextField/TextField";
-import Button from "@/components/Button/Button";
-import InlineError from "@/components/InlineError/InlineError";
+import Card from "@/components/ui/Card/Card";
+import TextField from "@/components/ui/TextField/TextField";
+import Button from "@/components/ui/Button/Button";
+import InlineError from "@/components/feedback/InlineError/InlineError";
 import { useAuth } from "@/hooks/useAuth";
 import { createActivity } from "@/services/activityService";
 import TypePicker from "./TypePicker";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import shared from "@/styles/page.module.css";
 
 // Turns "data structures, queues" into ["data structures", "queues"]
 function splitTags(text) {

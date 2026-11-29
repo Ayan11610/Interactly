@@ -9,16 +9,16 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import EmptyState from "@/components/EmptyState/EmptyState";
-import ErrorState from "@/components/ErrorState/ErrorState";
-import Toast from "@/components/Toast/Toast";
-import Button from "@/components/Button/Button";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
+import Toast from "@/components/ui/Toast/Toast";
+import Button from "@/components/ui/Button/Button";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchPresentations } from "@/services/presentationService";
-import LibraryToolbar from "./LibraryToolbar";
-import PresentationGrid from "./PresentationGrid";
+import LibraryToolbar from "@/components/ui/LibraryToolbar/LibraryToolbar";
+import PresentationGrid from "@/components/presentation/PresentationGrid/PresentationGrid";
 import PresentationsSkeleton from "./PresentationsSkeleton";
-import styles from "./Presentations.module.css";
+import styles from "@/styles/page.module.css";
 
 // Returns the presentations whose title contains the search text, in the chosen order
 function filterAndSort(presentations, search, sort) {

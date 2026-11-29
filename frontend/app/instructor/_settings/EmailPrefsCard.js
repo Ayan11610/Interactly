@@ -5,8 +5,8 @@
 // Source: docs/design/screens/IAM-12.html (second card)
 // Screens: IAM-12 Account Settings
 
-import Card from "@/components/Card/Card";
-import Toggle from "@/components/Toggle/Toggle";
+import Card from "@/components/ui/Card/Card";
+import Toggle from "@/components/ui/Toggle/Toggle";
 import styles from "./Settings.module.css";
 
 // Shows the three switches from the design

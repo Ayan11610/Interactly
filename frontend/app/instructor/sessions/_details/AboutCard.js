@@ -5,10 +5,10 @@
 // Screens: SM-04, SM-08
 
 import Link from "next/link";
-import Card from "@/components/Card/Card";
-import SessionStatusBadge from "./SessionStatusBadge";
-import { formatClock, formatJoinCode, formatSessionTime } from "@/services/sessionFormat";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import Card from "@/components/ui/Card/Card";
+import SessionStatusBadge from "@/components/session/SessionStatusBadge/SessionStatusBadge";
+import { formatClock, formatJoinCode, formatSessionTime } from "@/utils/sessionFormat";
+import shared from "@/styles/page.module.css";
 import styles from "./Details.module.css";
 
 // Returns the "When" text for the session's status

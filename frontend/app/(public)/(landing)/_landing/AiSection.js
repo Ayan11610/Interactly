@@ -7,9 +7,9 @@
 "use client";
 
 import { useState } from "react";
-import Container from "@/components/Container/Container";
-import Button from "@/components/Button/Button";
-import SectionHeading from "@/components/SectionHeading/SectionHeading";
+import Container from "@/components/ui/Container/Container";
+import Button from "@/components/ui/Button/Button";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
 import styles from "./AiSection.module.css";
 
 const studentAnswers = [

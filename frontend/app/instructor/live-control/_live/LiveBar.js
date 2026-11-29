@@ -4,11 +4,11 @@
 // Source: docs/design/screens/LC-01.dc.html, LC-03.dc.html (live bar)
 // Screens: LC-01, LC-03, POP-07 (End), POP-08 (Pause)
 
-import Badge from "@/components/Badge/Badge";
-import Button from "@/components/Button/Button";
-import Card from "@/components/Card/Card";
-import Icon from "@/components/Icon/Icon";
-import { formatJoinCode } from "@/services/sessionFormat";
+import Badge from "@/components/ui/Badge/Badge";
+import Button from "@/components/ui/Button/Button";
+import Card from "@/components/ui/Card/Card";
+import Icon from "@/components/ui/Icon/Icon";
+import { formatJoinCode } from "@/utils/sessionFormat";
 import ElapsedTimer from "./ElapsedTimer";
 import styles from "./LiveControl.module.css";
 

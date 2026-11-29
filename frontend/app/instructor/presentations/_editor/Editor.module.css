@@ -16,18 +16,6 @@
   background: var(--bg-surface);
 }
 
-.status {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-10);
-}
-
-.statusText {
-  color: var(--text-secondary);
-  font-size: var(--fs-label);
-}
-
 .spacer {
   flex: 1;
 }

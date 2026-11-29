@@ -6,9 +6,9 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchPresentation } from "@/services/presentationService";
 import PresentationEditor from "../_editor/PresentationEditor";

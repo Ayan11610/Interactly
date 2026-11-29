@@ -10,9 +10,9 @@
 "use client";
 
 import { useState } from "react";
-import TextField from "@/components/TextField/TextField";
-import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import TextField from "@/components/ui/TextField/TextField";
+import Button from "@/components/ui/Button/Button";
+import Alert from "@/components/ui/Alert/Alert";
 import { useAuth } from "@/hooks/useAuth";
 import { requestEmailChange, checkEmailChangeCode } from "@/services/accountService";
 import { updateMyProfile } from "@/services/profileService";

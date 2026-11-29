@@ -4,8 +4,8 @@
 // Source: docs/design/screens/LC-03.dc.html (Slides card)
 // Screens: LC-03 Presentation Navigation Panel
 
-import Card from "@/components/Card/Card";
-import { slideLabel } from "@/app/instructor/presentations/_editor/slideLabel";
+import Card from "@/components/ui/Card/Card";
+import { slideLabel } from "@/utils/slideLabel";
 import styles from "./LiveControl.module.css";
 
 // slides in order; currentSlideId is highlighted; onPick(slideId) moves to that slide

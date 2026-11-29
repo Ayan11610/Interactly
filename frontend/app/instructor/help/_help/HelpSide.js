@@ -4,7 +4,7 @@
 // Screens: GEN-05 Help & Support
 
 import Link from "next/link";
-import Card from "@/components/Card/Card";
+import Card from "@/components/ui/Card/Card";
 import { shortcuts } from "./helpTopics";
 import styles from "./Help.module.css";
 

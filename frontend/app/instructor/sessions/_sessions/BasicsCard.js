@@ -6,10 +6,10 @@
 // Screens: SM-02 Create Session, SM-03 Edit Session Details
 
 import Link from "next/link";
-import Card from "@/components/Card/Card";
-import Select from "@/components/Select/Select";
-import TextField from "@/components/TextField/TextField";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import Card from "@/components/ui/Card/Card";
+import Select from "@/components/ui/Select/Select";
+import TextField from "@/components/ui/TextField/TextField";
+import shared from "@/styles/page.module.css";
 import styles from "./Sessions.module.css";
 
 // presentations is the instructor's list; values = { presentationId, date, time }; errors likewise

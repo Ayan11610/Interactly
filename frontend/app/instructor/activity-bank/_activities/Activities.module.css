@@ -1,7 +1,7 @@
 /*
   File: frontend/app/instructor/activity-bank/_activities/Activities.module.css
   Purpose: Styles for the activity bank pages (table cells, the type picker on IS-12).
-           The toolbar, chips and form layout come from Presentations.module.css.
+           The toolbar, chips and form layout come from styles/page.module.css.
   Source: docs/design/screens/IS-10.html, IS-12.html
 */
 

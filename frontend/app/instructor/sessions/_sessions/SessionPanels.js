@@ -7,13 +7,13 @@
 // Screens: SM-01, ST-12, ST-13
 
 import Link from "next/link";
-import Card from "@/components/Card/Card";
-import Table from "@/components/Table/Table";
-import Button from "@/components/Button/Button";
-import EmptyState from "@/components/EmptyState/EmptyState";
-import { formatShortDate } from "@/services/sessionFormat";
-import UpcomingList from "./UpcomingList";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import Card from "@/components/ui/Card/Card";
+import Table from "@/components/ui/Table/Table";
+import Button from "@/components/ui/Button/Button";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
+import { formatShortDate } from "@/utils/sessionFormat";
+import UpcomingList from "@/components/session/UpcomingList/UpcomingList";
+import shared from "@/styles/page.module.css";
 import styles from "./Sessions.module.css";
 
 const liveColumns = [

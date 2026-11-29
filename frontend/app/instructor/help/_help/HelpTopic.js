@@ -3,8 +3,8 @@
 //          the answer (plain <details>, so it also works with the keyboard and screen readers).
 // Screens: GEN-05 Help & Support
 
-import Card from "@/components/Card/Card";
-import Icon from "@/components/Icon/Icon";
+import Card from "@/components/ui/Card/Card";
+import Icon from "@/components/ui/Icon/Icon";
 import styles from "./Help.module.css";
 
 // topic = { topic, questions: [{ q, a }] }; openAll opens every answer (while searching)

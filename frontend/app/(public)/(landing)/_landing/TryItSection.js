@@ -5,9 +5,9 @@
 "use client";
 
 import { useState } from "react";
-import Container from "@/components/Container/Container";
-import SectionHeading from "@/components/SectionHeading/SectionHeading";
-import { BoltDoodle } from "@/components/Doodles/Doodles";
+import Container from "@/components/ui/Container/Container";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
+import { BoltDoodle } from "@/components/ui/Doodles/Doodles";
 import TryQuiz from "./TryQuiz";
 import TryPoll from "./TryPoll";
 import TryWordCloud from "./TryWordCloud";

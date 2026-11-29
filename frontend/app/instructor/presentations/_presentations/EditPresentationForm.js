@@ -8,16 +8,16 @@
 "use client";
 
 import { useState } from "react";
-import Button from "@/components/Button/Button";
-import InlineError from "@/components/InlineError/InlineError";
-import Toast from "@/components/Toast/Toast";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
+import Button from "@/components/ui/Button/Button";
+import InlineError from "@/components/feedback/InlineError/InlineError";
+import Toast from "@/components/ui/Toast/Toast";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchPresentation, updatePresentation } from "@/services/presentationService";
 import PresentationFields from "./PresentationFields";
-import styles from "./Presentations.module.css";
+import styles from "@/styles/page.module.css";
 
 // Shows the form for one presentation (the inner form appears once it has loaded)
 export default function EditPresentationForm({ presentationId }) {

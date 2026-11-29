@@ -5,8 +5,8 @@
 // Screens: SM-05, SM-06, SM-07
 
 import { Suspense } from "react";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Skeleton from "@/components/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
 import CreateSessionButton from "./CreateSessionButton";
 import SessionListView from "./SessionListView";
 

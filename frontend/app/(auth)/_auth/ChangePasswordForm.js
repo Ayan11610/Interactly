@@ -8,12 +8,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import TextField from "@/components/TextField/TextField";
-import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import TextField from "@/components/ui/TextField/TextField";
+import Button from "@/components/ui/Button/Button";
+import Alert from "@/components/ui/Alert/Alert";
 import { useAuth } from "@/hooks/useAuth";
 import { changePassword } from "@/services/accountService";
-import { checkPassword, describeStrength } from "@/services/passwordRules";
+import { checkPassword, describeStrength } from "@/utils/passwordRules";
 import AuthHeading from "./AuthHeading";
 import StrengthMeter from "./StrengthMeter";
 import styles from "./AuthForm.module.css";

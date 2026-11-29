@@ -2,7 +2,7 @@
 // Purpose: Create Activity page (route "/instructor/activity-bank/new").
 // Screens: IS-12 Create Activity
 
-import PageHeader from "@/components/PageHeader/PageHeader";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import CreateActivityForm from "../_activities/CreateActivityForm";
 
 export const metadata = {

@@ -11,20 +11,20 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
-import Alert from "@/components/Alert/Alert";
-import Toast from "@/components/Toast/Toast";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
+import Alert from "@/components/ui/Alert/Alert";
+import Toast from "@/components/ui/Toast/Toast";
 import { useApiData } from "@/hooks/useApiData";
 import { useHostUpdates } from "@/hooks/useHostUpdates";
 import { fetchSession } from "@/services/sessionService";
-import BackLink from "./BackLink";
+import BackLink from "@/components/ui/BackLink/BackLink";
 import SessionActions from "./SessionActions";
 import AboutCard from "./AboutCard";
 import ActivitiesCard from "./ActivitiesCard";
 import SideCards from "./SideCards";
-import columns from "../_sessions/Sessions.module.css";
+import columns from "@/styles/columns.module.css";
 
 // Returns { title, text } for the toast after an action, or null for none
 function toastFor(action, session) {

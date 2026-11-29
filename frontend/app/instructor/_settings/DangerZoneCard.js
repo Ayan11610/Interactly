@@ -7,8 +7,8 @@
 "use client";
 
 import { useState } from "react";
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
 import LogOutDialog from "./LogOutDialog";
 import DeleteAccountDialog from "./DeleteAccountDialog";
 import styles from "./Settings.module.css";

@@ -5,11 +5,11 @@
 // Source: docs/design/screens/QZ-02.html, POL-02.html, TF-02.html
 // Screens: POL-02 Poll Options Editor, TF-02 Statement & Answer Configuration, QZ-02 Quiz Question Editor
 
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import TextField from "@/components/TextField/TextField";
-import { activityTypes, getActivityTypeLabel } from "@/services/activityTypes";
-import { maxOptions } from "@/services/activityContent";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import TextField from "@/components/ui/TextField/TextField";
+import { activityTypes, getActivityTypeLabel } from "@/utils/activityTypes";
+import { maxOptions } from "@/utils/activityContent";
 import OptionRow from "./OptionRow";
 import styles from "./ActivityEditor.module.css";
 

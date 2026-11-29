@@ -5,8 +5,8 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchActivity } from "@/services/activityService";
 import ActivityPreview from "../../_editor/ActivityPreview";

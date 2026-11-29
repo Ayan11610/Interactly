@@ -5,7 +5,7 @@
 "use client";
 
 import { useState } from "react";
-import Icon from "@/components/Icon/Icon";
+import Icon from "@/components/ui/Icon/Icon";
 import panel from "./TryPanel.module.css";
 import styles from "./TryRating.module.css";
 

@@ -10,17 +10,17 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import EmptyState from "@/components/EmptyState/EmptyState";
-import ErrorState from "@/components/ErrorState/ErrorState";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import Toast from "@/components/Toast/Toast";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import Toast from "@/components/ui/Toast/Toast";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchActivities } from "@/services/activityService";
-import { getActivityTypeLabel } from "@/services/activityTypes";
+import { getActivityTypeLabel } from "@/utils/activityTypes";
 import ActivityToolbar from "./ActivityToolbar";
 import ActivityTable from "./ActivityTable";
 import DeleteActivityDialog from "./DeleteActivityDialog";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import shared from "@/styles/page.module.css";
 
 // Returns the activities that match the search text and type, in the chosen order
 function filterAndSort(activities, search, type, sort) {

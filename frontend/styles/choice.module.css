@@ -1,0 +1,86 @@
+/*
+  File: frontend/styles/choice.module.css
+  Purpose: The big pick-one choice cards (Create Presentation "Start from", session joining
+           options) and the PDF chooser.
+  Source: docs/design/screens/IS-03.html
+*/
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-14);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.option[aria-pressed="true"] {
+  border-width: var(--bw-selected);
+  background: var(--bg-tint);
+  box-shadow: var(--shadow-sm);
+}
+
+.option:disabled {
+  border-style: dashed;
+  border-color: var(--neutral-400);
+  background: var(--bg-sunken);
+  cursor: not-allowed;
+}
+
+.optionTitle {
+  font-weight: 600;
+  font-size: var(--fs-body);
+}
+
+.optionText {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+  line-height: 1.45;
+}
+
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.fileName {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fileHint {
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+}
+
+.fileError {
+  color: var(--error-text);
+  font-weight: 600;
+  font-size: var(--fs-label);
+}
+
+@media (max-width: 700px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}

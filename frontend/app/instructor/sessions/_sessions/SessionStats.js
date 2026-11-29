@@ -4,8 +4,8 @@
 // Source: docs/design/screens/SM-01.html
 // Screens: SM-01 Session Dashboard
 
-import StatCard from "@/components/StatCard/StatCard";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import StatCard from "@/components/ui/StatCard/StatCard";
+import shared from "@/styles/page.module.css";
 
 const week = 7 * 24 * 60 * 60 * 1000;
 

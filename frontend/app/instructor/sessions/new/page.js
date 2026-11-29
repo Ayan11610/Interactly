@@ -2,7 +2,7 @@
 // Purpose: Create Session page (route "/instructor/sessions/new").
 // Screens: SM-02 Create Session
 
-import PageHeader from "@/components/PageHeader/PageHeader";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import CreateSessionForm from "../_sessions/CreateSessionForm";
 
 export const metadata = {

@@ -4,7 +4,7 @@
 // Screens: IS-02 Presentation Library, ST-30 (Presentation created toast)
 
 import { Suspense } from "react";
-import PageHeader from "@/components/PageHeader/PageHeader";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import CreateButton from "../_presentations/CreateButton";
 import PresentationsSkeleton from "../_presentations/PresentationsSkeleton";
 import LibraryView from "../_presentations/LibraryView";

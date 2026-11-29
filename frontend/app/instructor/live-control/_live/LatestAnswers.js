@@ -4,9 +4,9 @@
 // Source: docs/design/screens/POL-04.html (Latest responses)
 // Screens: POL-04, TF-04, QZ-04
 
-import Card from "@/components/Card/Card";
-import Avatar from "@/components/Avatar/Avatar";
-import { getInitials } from "@/services/userDisplay";
+import Card from "@/components/ui/Card/Card";
+import Avatar from "@/components/ui/Avatar/Avatar";
+import { getInitials } from "@/utils/userDisplay";
 import styles from "./ActivityControl.module.css";
 
 // Returns "just now" or "12s" for how long ago the answer came in

@@ -7,17 +7,17 @@
 
 "use client";
 
-import PageHeader from "@/components/PageHeader/PageHeader";
-import StatCard from "@/components/StatCard/StatCard";
-import ErrorState from "@/components/ErrorState/ErrorState";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import StatCard from "@/components/ui/StatCard/StatCard";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchPresentations } from "@/services/presentationService";
 import { fetchActivities } from "@/services/activityService";
 import CreateButton from "./_presentations/CreateButton";
-import ContinueEditing from "./_presentations/ContinueEditing";
+import ContinueEditing from "@/components/presentation/ContinueEditing/ContinueEditing";
 import PopularActivities from "./_presentations/PopularActivities";
 import PresentationsSkeleton from "./_presentations/PresentationsSkeleton";
-import styles from "./_presentations/Presentations.module.css";
+import styles from "@/styles/page.module.css";
 
 // Loads the presentations and the activity bank together
 async function loadDashboard(token) {

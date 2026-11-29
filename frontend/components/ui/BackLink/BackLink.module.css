@@ -1,0 +1,13 @@
+/*
+  File: frontend/components/ui/BackLink/BackLink.module.css
+  Purpose: Styles for the "back to ..." link under page titles.
+  Source: docs/design/screens/SM-08.html (back link)
+*/
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  align-self: flex-start;
+  font-weight: 600;
+}

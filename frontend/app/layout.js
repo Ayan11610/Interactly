@@ -8,8 +8,8 @@
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 import { AuthProvider } from "@/context/AuthContext";
-import SplashScreen from "@/components/SplashScreen/SplashScreen";
-import PageSwipe from "@/components/PageSwipe/PageSwipe";
+import SplashScreen from "@/components/layout/SplashScreen/SplashScreen";
+import PageSwipe from "@/components/layout/PageSwipe/PageSwipe";
 
 // Google Fonts used by the Interactly design system (see docs/design/system/README.md)
 const fontsUrl =

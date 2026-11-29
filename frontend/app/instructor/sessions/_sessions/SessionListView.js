@@ -9,19 +9,19 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Table from "@/components/Table/Table";
-import EmptyState from "@/components/EmptyState/EmptyState";
-import ErrorState from "@/components/ErrorState/ErrorState";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import Toast from "@/components/Toast/Toast";
+import Table from "@/components/ui/Table/Table";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import Toast from "@/components/ui/Toast/Toast";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchSessions } from "@/services/sessionService";
-import { formatJoinCode } from "@/services/sessionFormat";
-import SessionStatusDialog from "../_details/SessionStatusDialog";
-import LibraryToolbar from "../../presentations/_presentations/LibraryToolbar";
+import { formatJoinCode } from "@/utils/sessionFormat";
+import SessionStatusDialog from "@/components/session/SessionStatusDialog/SessionStatusDialog";
+import LibraryToolbar from "@/components/ui/LibraryToolbar/LibraryToolbar";
 import { sessionKinds, pickSessions } from "./sessionKinds";
 import { sessionColumns, buildSessionRow } from "./sessionTables";
-import shared from "../../presentations/_presentations/Presentations.module.css";
+import shared from "@/styles/page.module.css";
 
 // Returns the sessions whose title contains the search text, in the chosen order
 function filterAndSort(sessions, search, sort) {

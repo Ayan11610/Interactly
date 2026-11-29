@@ -8,11 +8,11 @@
 "use client";
 
 import { useState } from "react";
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Badge from "@/components/Badge/Badge";
-import Button from "@/components/Button/Button";
-import { getActivityTypeLabel } from "@/services/activityTypes";
-import { contentFromActivity, letters } from "@/services/activityContent";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Badge from "@/components/ui/Badge/Badge";
+import Button from "@/components/ui/Button/Button";
+import { getActivityTypeLabel } from "@/utils/activityTypes";
+import { contentFromActivity, letters } from "@/utils/activityContent";
 import PreviewPhone from "./PreviewPhone";
 import PreviewScreen from "./PreviewScreen";
 import styles from "./Preview.module.css";

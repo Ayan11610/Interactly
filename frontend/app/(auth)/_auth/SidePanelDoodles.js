@@ -3,7 +3,7 @@
 //          Decorative only, so everything is hidden from screen readers.
 // Screens: IAM-01, IAM-02, IAM-05 to IAM-09
 
-import { SpiralDoodle, StarDoodle, BoltDoodle } from "@/components/Doodles/Doodles";
+import { SpiralDoodle, StarDoodle, BoltDoodle } from "@/components/ui/Doodles/Doodles";
 import styles from "./SidePanelDoodles.module.css";
 
 // Draws the spiral, star, bolt, heart, sparkle and small circle at their design positions

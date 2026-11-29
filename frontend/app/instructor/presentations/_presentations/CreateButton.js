@@ -3,7 +3,7 @@
 // Source: docs/design/screens/IS-01.html, IS-02.html
 // Screens: IS-01, IS-02
 
-import Button from "@/components/Button/Button";
+import Button from "@/components/ui/Button/Button";
 
 // Opens the Create Presentation page (IS-03)
 export default function CreateButton() {

@@ -1,0 +1,59 @@
+/*
+  File: frontend/components/ui/StatCard/StatCard.module.css
+  Purpose: Styles for the StatCard component.
+  Source: docs/design/system/components.css (.ix-stat)
+*/
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--space-16) var(--space-18);
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  animation: stagger 300ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  color: var(--text-secondary);
+}
+
+/* flex: none keeps the square from being squeezed when the label wraps */
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: var(--bw-default) solid var(--border-strong);
+  border-radius: var(--radius-xs);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: var(--fs-stat-value);
+  font-weight: var(--fw-stat-value);
+  line-height: var(--lh-stat-value);
+}
+
+.note {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--success-text);
+}
+
+@keyframes stagger {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,17 @@
+/*
+  File: frontend/components/session/participantRows/participantRows.module.css
+  Purpose: Styles for the cells of the participant tables (name with avatar, row buttons).
+  Source: docs/design/screens/SM-09.html, LC-07.dc.html
+*/
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10);
+  font-weight: 600;
+}
+
+.rowActions {
+  display: inline-flex;
+  gap: var(--space-8);
+}

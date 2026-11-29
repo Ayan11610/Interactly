@@ -2,8 +2,8 @@
 // Purpose: Lemon call-to-action box at the bottom of the Pricing page.
 // Screens: PUB-02
 
-import Container from "@/components/Container/Container";
-import Button from "@/components/Button/Button";
+import Container from "@/components/ui/Container/Container";
+import Button from "@/components/ui/Button/Button";
 import styles from "./PricingCta.module.css";
 
 // Shows "Run your next class on Free" with a Start free button

@@ -4,9 +4,9 @@
 // Screens: IS-04 Presentation Editor
 // Diagram: class diagram (Slide.deleteSlide())
 
-import Dialog from "@/components/Dialog/Dialog";
-import Button from "@/components/Button/Button";
-import { slideLabel } from "./slideLabel";
+import Dialog from "@/components/ui/Dialog/Dialog";
+import Button from "@/components/ui/Button/Button";
+import { slideLabel } from "@/utils/slideLabel";
 
 // slide is the slide to delete; onConfirm deletes it; onClose hides the pop-up
 export default function DeleteSlideDialog({ slide, onConfirm, onClose }) {

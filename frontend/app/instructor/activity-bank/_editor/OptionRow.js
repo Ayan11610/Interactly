@@ -5,9 +5,9 @@
 // Source: docs/design/screens/QZ-02.html, POL-02.html, TF-02.html (option rows)
 // Screens: POL-02, TF-02, QZ-02
 
-import Icon from "@/components/Icon/Icon";
-import IconButton from "@/components/IconButton/IconButton";
-import { letters } from "@/services/activityContent";
+import Icon from "@/components/ui/Icon/Icon";
+import IconButton from "@/components/ui/IconButton/IconButton";
+import { letters } from "@/utils/activityContent";
 import styles from "./OptionRow.module.css";
 
 const letterColours = [styles.letterA, styles.letterB, styles.letterC, styles.letterD];

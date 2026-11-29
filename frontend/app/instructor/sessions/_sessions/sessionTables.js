@@ -7,9 +7,9 @@
 // Screens: SM-05, SM-06, SM-07
 
 import Link from "next/link";
-import Badge from "@/components/Badge/Badge";
-import Button from "@/components/Button/Button";
-import { formatClock, formatJoinCode, formatSessionTime, formatShortDate } from "@/services/sessionFormat";
+import Badge from "@/components/ui/Badge/Badge";
+import Button from "@/components/ui/Button/Button";
+import { formatClock, formatJoinCode, formatSessionTime, formatShortDate } from "@/utils/sessionFormat";
 import styles from "./Sessions.module.css";
 
 export const sessionColumns = {

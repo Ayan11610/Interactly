@@ -4,7 +4,7 @@
 // Source: docs/design/screens/IS-04.html (slide canvas)
 // Screens: IS-04 Presentation Editor
 
-import EmptyState from "@/components/EmptyState/EmptyState";
+import EmptyState from "@/components/feedback/EmptyState/EmptyState";
 import ContentSlide from "./ContentSlide";
 import ActivitySlide from "./ActivitySlide";
 import PdfSlide from "./PdfSlide";

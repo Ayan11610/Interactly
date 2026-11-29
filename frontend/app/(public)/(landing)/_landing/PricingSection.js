@@ -4,9 +4,9 @@
 // Screens: PUB-01
 
 import Link from "next/link";
-import Container from "@/components/Container/Container";
-import Button from "@/components/Button/Button";
-import SectionHeading from "@/components/SectionHeading/SectionHeading";
+import Container from "@/components/ui/Container/Container";
+import Button from "@/components/ui/Button/Button";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
 import styles from "./PricingSection.module.css";
 
 // Plan text copied from the design. Prices are still "[PRICE]" placeholders in the design.

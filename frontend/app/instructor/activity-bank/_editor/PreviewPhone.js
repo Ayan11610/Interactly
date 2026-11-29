@@ -9,11 +9,11 @@
 "use client";
 
 import { useState } from "react";
-import Badge from "@/components/Badge/Badge";
-import Button from "@/components/Button/Button";
-import { getActivityTypeLabel } from "@/services/activityTypes";
-import { letters } from "@/services/activityContent";
-import AnswerChoices from "../../../live/_activity/AnswerChoices";
+import Badge from "@/components/ui/Badge/Badge";
+import Button from "@/components/ui/Button/Button";
+import { getActivityTypeLabel } from "@/utils/activityTypes";
+import { letters } from "@/utils/activityContent";
+import AnswerChoices from "@/components/activity/AnswerChoices/AnswerChoices";
 import styles from "./Preview.module.css";
 
 // Returns the button text, e.g. "Vote", "Submit" or "Submit B"

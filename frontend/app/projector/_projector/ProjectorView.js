@@ -10,13 +10,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Logo from "@/components/Logo/Logo";
-import QrCode from "@/components/QrCode/QrCode";
-import SlideView from "@/components/SlideView/SlideView";
-import { RoughFilter, SpiralDoodle, StarDoodle, BoltDoodle } from "@/components/Doodles/Doodles";
+import Logo from "@/components/ui/Logo/Logo";
+import QrCode from "@/components/session/QrCode/QrCode";
+import SlideView from "@/components/presentation/SlideView/SlideView";
+import { RoughFilter, SpiralDoodle, StarDoodle, BoltDoodle } from "@/components/ui/Doodles/Doodles";
 import { useLiveControl } from "@/hooks/useLiveControl";
 import { useSlideKeys } from "@/hooks/useSlideKeys";
-import { formatJoinCode } from "@/services/sessionFormat";
+import { formatJoinCode } from "@/utils/sessionFormat";
 import ProjectorMessage from "./ProjectorMessage";
 import ProjectorActivity from "./ProjectorActivity";
 import styles from "./Projector.module.css";

@@ -3,8 +3,8 @@
 //          see it inside the app shell; everyone else sees the public header and footer.
 // Screens: GEN-09 (Terms & Conditions)
 
-import LegalFrame from "@/components/LegalFrame/LegalFrame";
-import LegalPage from "@/components/LegalPage/LegalPage";
+import LegalFrame from "@/components/layout/LegalFrame/LegalFrame";
+import LegalPage from "@/components/layout/LegalPage/LegalPage";
 import { termsContent } from "../_legal/termsContent";
 
 export const metadata = {

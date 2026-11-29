@@ -1,0 +1,18 @@
+/*
+  File: frontend/components/layout/JoinHeader/JoinHeader.module.css
+  Purpose: Styles for the participant screens' top bar (logo and screen code).
+  Source: docs/design/screens/SM-13.html (header)
+*/
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-20) var(--space-20) 0;
+}
+
+.screenId {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+}

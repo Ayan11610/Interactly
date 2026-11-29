@@ -8,15 +8,15 @@
 "use client";
 
 import { useState } from "react";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
-import Alert from "@/components/Alert/Alert";
-import Toast from "@/components/Toast/Toast";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
+import Alert from "@/components/ui/Alert/Alert";
+import Toast from "@/components/ui/Toast/Toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchPresentations } from "@/services/presentationService";
 import { fetchSession, updateSession } from "@/services/sessionService";
-import { toDateAndTime } from "@/services/sessionFormat";
+import { toDateAndTime } from "@/utils/sessionFormat";
 import SessionForm from "./SessionForm";
 
 // Loads the session and the presentation list together

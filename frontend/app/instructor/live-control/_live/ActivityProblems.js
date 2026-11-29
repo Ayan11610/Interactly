@@ -7,7 +7,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import InlineError from "@/components/InlineError/InlineError";
+import InlineError from "@/components/feedback/InlineError/InlineError";
 import styles from "./LiveControl.module.css";
 
 // missing is the list from the backend (e.g. ["the question", "the correct answer"]);

@@ -4,7 +4,7 @@
 // Source: docs/design/screens/QZ-03.html (projector panel)
 // Screens: POL-03, TF-03, QZ-03
 
-import ResultBars from "@/components/ResultBars/ResultBars";
+import ResultBars from "@/components/activity/ResultBars/ResultBars";
 import styles from "./Preview.module.css";
 
 // Returns "0:20" for 20 seconds, or "No limit"

@@ -2,10 +2,10 @@
 // Purpose: "Everything side by side": a table comparing the three plans feature by feature.
 // Screens: PUB-02
 
-import Container from "@/components/Container/Container";
-import SectionHeading from "@/components/SectionHeading/SectionHeading";
-import Table from "@/components/Table/Table";
-import Icon from "@/components/Icon/Icon";
+import Container from "@/components/ui/Container/Container";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
+import Table from "@/components/ui/Table/Table";
+import Icon from "@/components/ui/Icon/Icon";
 import { compareRows } from "./planData";
 import styles from "./CompareSection.module.css";
 

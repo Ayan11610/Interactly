@@ -3,9 +3,9 @@
 //          and the two quick actions.
 // Screens: GEN-01, ST-02 (same header without the buttons)
 
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Button from "@/components/Button/Button";
-import { getFirstName } from "@/services/userDisplay";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Button from "@/components/ui/Button/Button";
+import { getFirstName } from "@/utils/userDisplay";
 import { getGreeting, getShortDate } from "./greeting";
 
 // name is the profile name. showActions adds New presentation and Start a session

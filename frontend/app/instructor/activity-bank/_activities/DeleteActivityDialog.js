@@ -7,12 +7,12 @@
 "use client";
 
 import { useState } from "react";
-import Dialog from "@/components/Dialog/Dialog";
-import Button from "@/components/Button/Button";
-import Alert from "@/components/Alert/Alert";
+import Dialog from "@/components/ui/Dialog/Dialog";
+import Button from "@/components/ui/Button/Button";
+import Alert from "@/components/ui/Alert/Alert";
 import { useAuth } from "@/hooks/useAuth";
 import { deleteActivity } from "@/services/activityService";
-import { getActivityTypeLabel } from "@/services/activityTypes";
+import { getActivityTypeLabel } from "@/utils/activityTypes";
 
 // Builds the line under the title from how many presentations use the activity
 function buildText(usedIn) {

@@ -3,10 +3,10 @@
 // Source: docs/design/screens/IAM-10.html (first card)
 // Screens: IAM-10 User Profile
 
-import Card from "@/components/Card/Card";
-import Avatar from "@/components/Avatar/Avatar";
-import Button from "@/components/Button/Button";
-import { getInitials } from "@/services/userDisplay";
+import Card from "@/components/ui/Card/Card";
+import Avatar from "@/components/ui/Avatar/Avatar";
+import Button from "@/components/ui/Button/Button";
+import { getInitials } from "@/utils/userDisplay";
 import styles from "./Profile.module.css";
 
 // profile = { name, designation, ... } from AuthContext

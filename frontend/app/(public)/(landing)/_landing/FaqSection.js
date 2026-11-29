@@ -5,8 +5,8 @@
 "use client";
 
 import { useState } from "react";
-import Container from "@/components/Container/Container";
-import Icon from "@/components/Icon/Icon";
+import Container from "@/components/ui/Container/Container";
+import Icon from "@/components/ui/Icon/Icon";
 import styles from "./FaqSection.module.css";
 
 const faqs = [

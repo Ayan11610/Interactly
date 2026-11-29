@@ -3,9 +3,9 @@
 //          what is still missing (question, empty options, correct answer).
 // Screens: POL-02, TF-02, QZ-02
 
-import Card from "@/components/Card/Card";
-import Badge from "@/components/Badge/Badge";
-import { findMissing } from "@/services/activityContent";
+import Card from "@/components/ui/Card/Card";
+import Badge from "@/components/ui/Badge/Badge";
+import { findMissing } from "@/utils/activityContent";
 import styles from "./ActivityEditor.module.css";
 
 // type is the activity type; content is the editor's content

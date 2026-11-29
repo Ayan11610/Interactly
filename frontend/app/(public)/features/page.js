@@ -2,9 +2,9 @@
 // Purpose: Features page of the public site (route "/features"). Static: no backend calls.
 // Screens: PUB-03 (desktop and mobile)
 
-import PublicHeader from "@/components/PublicHeader/PublicHeader";
-import PublicFooter from "@/components/PublicFooter/PublicFooter";
-import { RoughFilter } from "@/components/Doodles/Doodles";
+import PublicHeader from "@/components/layout/PublicHeader/PublicHeader";
+import PublicFooter from "@/components/layout/PublicFooter/PublicFooter";
+import { RoughFilter } from "@/components/ui/Doodles/Doodles";
 import FeaturesIntro from "./_features/FeaturesIntro";
 import FeatureGrid from "./_features/FeatureGrid";
 import ActivityTypes from "./_features/ActivityTypes";

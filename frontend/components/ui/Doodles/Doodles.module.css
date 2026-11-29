@@ -1,0 +1,82 @@
+/*
+  File: frontend/components/ui/Doodles/Doodles.module.css
+  Purpose: Colour, rough edge and wiggle animation of the public page doodles.
+           Each page places the doodles with its own position class.
+  Source: docs/design/screens/PUB-01.html and PUB-02.html (doodles)
+*/
+
+.filterHolder {
+  position: absolute;
+}
+
+/* Shared hand-drawn stroke (".dd" in the design) */
+.stroke,
+.starStroke,
+.boltStroke {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spiral {
+  position: absolute;
+  filter: url(#rough);
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+.star {
+  position: absolute;
+  filter: url(#rough);
+  animation: wiggle 3.4s ease-in-out infinite;
+}
+
+.starFill {
+  fill: var(--peach-400);
+}
+
+.starStroke {
+  stroke-width: 3.6;
+}
+
+.bolt {
+  position: absolute;
+  filter: url(#rough);
+}
+
+.boltFill {
+  fill: var(--lime-400);
+}
+
+.boltStroke {
+  stroke-width: 2;
+}
+
+/* Monitor of the empty and error states (ST-11, ERR-08) */
+.monitor {
+  overflow: visible;
+  filter: url(#rough);
+  animation: wiggle 3.2s ease-in-out infinite;
+}
+
+.monitorFill {
+  fill: var(--bg-tint);
+}
+
+.monitorLines {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}

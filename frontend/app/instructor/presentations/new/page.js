@@ -2,7 +2,7 @@
 // Purpose: Create Presentation page (route "/instructor/presentations/new").
 // Screens: IS-03 Create Presentation
 
-import PageHeader from "@/components/PageHeader/PageHeader";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import CreatePresentationForm from "../_presentations/CreatePresentationForm";
 
 export const metadata = {

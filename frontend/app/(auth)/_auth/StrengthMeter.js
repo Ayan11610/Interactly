@@ -2,7 +2,7 @@
 // Purpose: Four small bars that fill up as the new password gets stronger.
 // Screens: IAM-06 Reset Password
 
-import { passwordStrength } from "@/services/passwordRules";
+import { passwordStrength } from "@/utils/passwordRules";
 import styles from "./StrengthMeter.module.css";
 
 // Shows the bars for the given password (score 0 to 4)

@@ -2,9 +2,9 @@
 // Purpose: "24 activity types": three groups of activity names shown as badges.
 // Screens: PUB-03
 
-import Container from "@/components/Container/Container";
-import SectionHeading from "@/components/SectionHeading/SectionHeading";
-import Badge from "@/components/Badge/Badge";
+import Container from "@/components/ui/Container/Container";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
+import Badge from "@/components/ui/Badge/Badge";
 import styles from "./ActivityTypes.module.css";
 
 // Groups and activity names copied from the design

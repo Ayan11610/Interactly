@@ -3,8 +3,8 @@
 // Source: docs/design/screens/ST-02.html (same loading style as the dashboard)
 // Screens: IS-01, IS-02 (loading)
 
-import Skeleton from "@/components/Skeleton/Skeleton";
-import styles from "./Presentations.module.css";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import styles from "@/styles/page.module.css";
 
 // cards is how many card-sized boxes to show
 export default function PresentationsSkeleton({ cards = 3 }) {

@@ -3,7 +3,7 @@
 //          average response rate and activities run (worked out by the backend).
 // Screens: GEN-01
 
-import StatCard from "@/components/StatCard/StatCard";
+import StatCard from "@/components/ui/StatCard/StatCard";
 import styles from "./Dashboard.module.css";
 
 // stats = { sessionsThisMonth, participants, responseRate, activitiesRun }

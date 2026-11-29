@@ -8,10 +8,10 @@
 "use client";
 
 import { useRef } from "react";
-import Card from "@/components/Card/Card";
-import Button from "@/components/Button/Button";
-import styles from "./StartFrom.module.css";
-import shared from "./Presentations.module.css";
+import Card from "@/components/ui/Card/Card";
+import Button from "@/components/ui/Button/Button";
+import styles from "@/styles/choice.module.css";
+import shared from "@/styles/page.module.css";
 
 const options = [
   { value: "blank", title: "Blank", text: "Empty deck, add slides as you go" },

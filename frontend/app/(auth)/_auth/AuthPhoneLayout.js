@@ -3,8 +3,8 @@
 //          hand-written note at the bottom. On wide screens the column stays phone width.
 // Screens: IAM-03, IAM-04
 
-import Logo from "@/components/Logo/Logo";
-import { RoughFilter, SpiralDoodle, StarDoodle } from "@/components/Doodles/Doodles";
+import Logo from "@/components/ui/Logo/Logo";
+import { RoughFilter, SpiralDoodle, StarDoodle } from "@/components/ui/Doodles/Doodles";
 import styles from "./AuthPhoneLayout.module.css";
 
 // screenCode is shown in the top bar; handNote at the bottom; children is the form.

@@ -6,13 +6,13 @@
 "use client";
 
 import { useState } from "react";
-import Badge from "@/components/Badge/Badge";
-import Button from "@/components/Button/Button";
-import Container from "@/components/Container/Container";
+import Badge from "@/components/ui/Badge/Badge";
+import Button from "@/components/ui/Button/Button";
+import Container from "@/components/ui/Container/Container";
 import JoinCodeForm, { demoCode } from "./JoinCodeForm";
 import DemoPoll from "./DemoPoll";
 import DemoQuiz from "./DemoQuiz";
-import { SpiralDoodle, StarDoodle } from "@/components/Doodles/Doodles";
+import { SpiralDoodle, StarDoodle } from "@/components/ui/Doodles/Doodles";
 import styles from "./HeroSection.module.css";
 
 // Shows the hero. The code typed in the join box decides whether the poll or the quiz shows.

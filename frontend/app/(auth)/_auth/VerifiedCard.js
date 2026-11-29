@@ -7,10 +7,10 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import Button from "@/components/Button/Button";
+import Button from "@/components/ui/Button/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { homePathForRole } from "@/services/authService";
-import { safeNextPath } from "@/services/safeNextPath";
+import { safeNextPath } from "@/utils/safeNextPath";
 import AuthHeading from "./AuthHeading";
 import { SuccessIcon } from "./StatusIcons";
 

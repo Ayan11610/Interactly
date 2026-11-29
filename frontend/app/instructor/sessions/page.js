@@ -5,16 +5,16 @@
 
 "use client";
 
-import PageHeader from "@/components/PageHeader/PageHeader";
-import Skeleton from "@/components/Skeleton/Skeleton";
-import ErrorState from "@/components/ErrorState/ErrorState";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import ErrorState from "@/components/feedback/ErrorState/ErrorState";
 import { useApiData } from "@/hooks/useApiData";
 import { fetchSessions } from "@/services/sessionService";
 import CreateSessionButton from "./_sessions/CreateSessionButton";
 import SessionStats from "./_sessions/SessionStats";
 import { LiveNowPanel, CompletedPanel, UpcomingPanel } from "./_sessions/SessionPanels";
 import { pickSessions } from "./_sessions/sessionKinds";
-import styles from "./_sessions/Sessions.module.css";
+import columns from "@/styles/columns.module.css";
 
 // Shows the loading, error or finished session dashboard
 export default function SessionDashboardPage() {
@@ -37,12 +37,12 @@ export default function SessionDashboardPage() {
     <>
       {header}
       <SessionStats sessions={data} />
-      <div className={styles.columns}>
-        <div className={styles.wide}>
+      <div className={columns.columns}>
+        <div className={columns.wide}>
           <LiveNowPanel sessions={pickSessions(data, "active")} />
           <CompletedPanel sessions={pickSessions(data, "completed")} />
         </div>
-        <div className={styles.narrow}>
+        <div className={columns.narrow}>
           <UpcomingPanel sessions={pickSessions(data, "upcoming")} />
         </div>
       </div>

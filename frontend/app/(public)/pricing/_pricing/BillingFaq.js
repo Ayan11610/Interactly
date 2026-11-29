@@ -2,7 +2,7 @@
 // Purpose: "Billing questions": a list of questions that open and close with <details>.
 // Screens: PUB-02
 
-import Container from "@/components/Container/Container";
+import Container from "@/components/ui/Container/Container";
 import styles from "./BillingFaq.module.css";
 
 // Questions and answers copied from the design. The contact email is still a placeholder.

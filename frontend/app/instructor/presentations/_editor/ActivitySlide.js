@@ -4,8 +4,8 @@
 // Source: docs/design/screens/IS-04.html (slide canvas with the quiz)
 // Screens: IS-04 Presentation Editor
 
-import Button from "@/components/Button/Button";
-import { activityTypes, getActivityTypeLabel } from "@/services/activityTypes";
+import Button from "@/components/ui/Button/Button";
+import { activityTypes, getActivityTypeLabel } from "@/utils/activityTypes";
 import styles from "./Canvas.module.css";
 
 // slide is the open activity slide (slide.activity = { title, activityType })
