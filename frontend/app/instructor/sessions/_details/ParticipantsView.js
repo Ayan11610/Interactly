@@ -31,8 +31,8 @@ import shared from "../../presentations/_presentations/Presentations.module.css"
 // Loads the session (for its title) and its participants together
 async function loadBoth(token, sessionId) {
   const loadedSession = await fetchSession(token, sessionId);
-  const participants = await fetchParticipants(token, sessionId);
-  return { session: loadedSession, participants: participants };
+  const list = await fetchParticipants(token, sessionId);
+  return { session: loadedSession, participants: list.participants, activitiesRun: list.activitiesRun };
 }
 
 // Counts the participants that fit one filter chip
@@ -68,12 +68,12 @@ export default function ParticipantsView({ sessionId }) {
     const participants = [];
     for (const item of data.participants) {
       if (item.id === updated.id) {
-        participants.push(updated);
+        participants.push({ ...item, ...updated });
       } else {
         participants.push(item);
       }
     }
-    setData({ session: data.session, participants: participants });
+    setData({ ...data, participants: participants });
   }
 
   // Lets one person in from the waiting room
@@ -98,7 +98,7 @@ export default function ParticipantsView({ sessionId }) {
   const rows = [];
   for (const participant of data.participants) {
     if (matchesFilter(participant, filter) && participant.displayName.toLowerCase().includes(words)) {
-      rows.push(buildParticipantRow(participant, handleAdmit, setToRemove));
+      rows.push(buildParticipantRow(participant, data.activitiesRun, handleAdmit, setToRemove));
     }
   }
   const messageButton = <Button icon="mail" size="md" disabled title="Coming soon">Message everyone</Button>;

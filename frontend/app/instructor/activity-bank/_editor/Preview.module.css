@@ -74,17 +74,6 @@
   line-height: 1.25;
 }
 
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-10);
-}
-
-.tilesStacked {
-  display: grid;
-  gap: var(--space-10);
-}
-
 .screen {
   display: flex;
   flex: 1 1 420px;

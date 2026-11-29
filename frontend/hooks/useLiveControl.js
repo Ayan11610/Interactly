@@ -29,7 +29,12 @@ function findCurrentIndex(live) {
 export function useLiveControl(sessionId) {
   const { session: login } = useAuth();
   const { data, error, errorStatus, retry, refresh, setData } = useApiData((token) => fetchLiveControl(token, sessionId), sessionId);
-  useHostUpdates(sessionId, refresh);
+  // changes goes up on every live update, so other cards on the page can reload too
+  const [changes, setChanges] = useState(0);
+  useHostUpdates(sessionId, () => {
+    refresh();
+    setChanges((count) => count + 1);
+  });
   const [pdfUrl, setPdfUrl] = useState(null);
   const [moveError, setMoveError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -94,6 +99,7 @@ export function useLiveControl(sessionId) {
     data: data,
     error: error,
     errorStatus: errorStatus,
+    changes: changes,
     retry: retry,
     setData: setData,
     pdfUrl: pdfUrl,

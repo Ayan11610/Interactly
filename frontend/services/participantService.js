@@ -1,13 +1,14 @@
 // File: frontend/services/participantService.js
 // Purpose: Calls our backend's participant routes for one session (list, admit, remove).
-// Screens: SM-09 (Session Participants), POP-09
+// Screens: SM-09 (Session Participants), LC-07, POP-09
 
 import { apiRequest } from "./apiRequest";
 
-// Returns everyone in the session, first to join first
+// Returns { participants, activitiesRun }: everyone in the session, first to join first,
+// and how many activities got answers (for "Answered 2/2")
 export async function fetchParticipants(token, sessionId) {
   const body = await apiRequest("/api/sessions/" + sessionId + "/participants", { token: token });
-  return body.participants;
+  return { participants: body.participants, activitiesRun: body.activitiesRun };
 }
 
 // Lets one person in from the waiting room and returns them

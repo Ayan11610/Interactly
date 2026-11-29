@@ -1,8 +1,8 @@
 // File: frontend/app/instructor/sessions/_details/participantRows.js
 // Purpose: The status names, filters and table rows of the participant list.
-//          "Answered" needs responses (step 8), so it shows "—".
+//          "Answered" shows how many of the session's answered activities this person answered.
 // Source: docs/design/screens/SM-09.html
-// Screens: SM-09 Session Participants
+// Screens: SM-09 Session Participants, LC-07 Participant Management Panel
 
 import Avatar from "@/components/Avatar/Avatar";
 import Badge from "@/components/Badge/Badge";
@@ -47,8 +47,8 @@ export function matchesFilter(participant, filter) {
   return participant.connectionStatus === filter;
 }
 
-// Builds one table row; onAdmit / onRemove run from the row buttons
-export function buildParticipantRow(participant, onAdmit, onRemove) {
+// Builds one table row; activitiesRun is the "of" in "2/2"; onAdmit / onRemove run from the buttons
+export function buildParticipantRow(participant, activitiesRun, onAdmit, onRemove) {
   const badge = statusBadges[participant.connectionStatus];
   let name = participant.displayName;
   if (participant.isGuest) {
@@ -68,7 +68,7 @@ export function buildParticipantRow(participant, onAdmit, onRemove) {
         {badge.label}
       </Badge>
     ),
-    answered: "—",
+    answered: activitiesRun > 0 ? participant.answeredCount + "/" + activitiesRun : "—",
     joined: formatClock(participant.joinedAt),
     actions: (
       <span className={styles.rowActions}>

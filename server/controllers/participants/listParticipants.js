@@ -4,11 +4,11 @@
 
 const getParticipants = require("../../services/participants/getParticipants");
 
-// GET /api/sessions/:id/participants -> 200 { participants }
+// GET /api/sessions/:id/participants -> 200 { participants, activitiesRun }
 async function listParticipants(req, res, next) {
   try {
-    const participants = await getParticipants(req.user.id, req.params.id);
-    res.json({ participants: participants });
+    const list = await getParticipants(req.user.id, req.params.id);
+    res.json({ participants: list.participants, activitiesRun: list.activitiesRun });
   } catch (err) {
     next(err);
   }

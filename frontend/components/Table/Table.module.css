@@ -57,6 +57,10 @@
   }
 }
 
+.clickable {
+  cursor: pointer;
+}
+
 .mono {
   font-family: var(--font-mono);
 }

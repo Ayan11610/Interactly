@@ -3,10 +3,14 @@
 //          used, and the row buttons. "Add" (IS-19) is greyed out until a later phase:
 //          activities are added from the presentation editor's "Add slide". The trash button
 //          opens the IS-23 pop-up (same icon-button approach as the presentation cards).
+//          Clicking anywhere on a row opens that activity's editor.
 // Source: docs/design/screens/IS-10.html
 // Screens: IS-10 Activity Bank, IS-11 Activity Library, IS-23
 
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Table from "@/components/Table/Table";
 import Button from "@/components/Button/Button";
 import IconButton from "@/components/IconButton/IconButton";
@@ -35,6 +39,7 @@ function usedInText(count) {
 
 // activities to show; onDelete(activity) opens the delete pop-up
 export default function ActivityTable({ activities, onDelete }) {
+  const router = useRouter();
   const rows = [];
   for (const activity of activities) {
     rows.push({
@@ -61,5 +66,10 @@ export default function ActivityTable({ activities, onDelete }) {
       ),
     });
   }
-  return <Table columns={columns} rows={rows} caption="Activities" />;
+  // Opens the editor of the clicked row's activity
+  function openRow(rowIndex) {
+    router.push("/instructor/activity-bank/" + activities[rowIndex].id);
+  }
+
+  return <Table columns={columns} rows={rows} caption="Activities" onRowClick={openRow} />;
 }

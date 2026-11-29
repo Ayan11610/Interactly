@@ -1,0 +1,28 @@
+/*
+  File: frontend/app/instructor/live-control/_live/PeopleCard.module.css
+  Purpose: Styles for the live control Participants panel.
+  Source: docs/design/screens/LC-07.dc.html
+*/
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-16);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-section-title);
+}
+
+.link {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-secondary);
+}

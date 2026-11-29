@@ -10,13 +10,13 @@
 "use client";
 
 import { useState } from "react";
-import AnswerTile from "@/components/AnswerTile/AnswerTile";
 import Alert from "@/components/Alert/Alert";
 import Badge from "@/components/Badge/Badge";
 import Button from "@/components/Button/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { getActivityTypeLabel } from "@/services/activityTypes";
 import { letters } from "@/services/activityContent";
+import AnswerChoices from "./AnswerChoices";
 import { submitAnswer } from "@/services/joinService";
 import { answerProblem } from "./answerProblems";
 import styles from "./Activity.module.css";
@@ -97,19 +97,7 @@ export default function AnswerScreen({ sessionId, activity, secondsLeft, onAnswe
       </div>
       <h1 className={styles.question}>{activity.question}</h1>
       {several && <p className={styles.tip}>You can pick more than one.</p>}
-      <div className={activity.activityType === "true_false" ? styles.stacked : styles.tiles} role="group" aria-label="Answers">
-        {activity.options.map((option, index) => (
-          <AnswerTile
-            key={index}
-            index={index}
-            letter={letters[index]}
-            text={option.text}
-            selected={picked.includes(index)}
-            dimmed={picked.length > 0 && !picked.includes(index)}
-            onClick={() => handlePick(index)}
-          />
-        ))}
-      </div>
+      <AnswerChoices activity={activity} picked={picked} onPick={handlePick} />
       {problem && (
         <Alert tone="error" title={problem.title}>
           {problem.text}

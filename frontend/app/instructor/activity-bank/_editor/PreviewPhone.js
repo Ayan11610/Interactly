@@ -1,5 +1,6 @@
 // File: frontend/app/instructor/activity-bank/_editor/PreviewPhone.js
-// Purpose: The phone in the activity preview: the question and the answer tiles. Tap a tile
+// Purpose: The phone in the activity preview: the question and the answers, drawn exactly as
+//          on a participant's phone (rows for polls, tiles otherwise). Tap one
 //          to pick it (polls with "more than one choice" allow several), then Vote / Submit.
 //          The tile picked shows on the button, e.g. "Submit B".
 // Source: docs/design/screens/QZ-03.html, POL-03.html, TF-03.html (phone)
@@ -8,11 +9,11 @@
 "use client";
 
 import { useState } from "react";
-import AnswerTile from "@/components/AnswerTile/AnswerTile";
 import Badge from "@/components/Badge/Badge";
 import Button from "@/components/Button/Button";
 import { getActivityTypeLabel } from "@/services/activityTypes";
 import { letters } from "@/services/activityContent";
+import AnswerChoices from "../../../live/_activity/AnswerChoices";
 import styles from "./Preview.module.css";
 
 // Returns the button text, e.g. "Vote", "Submit" or "Submit B"
@@ -43,6 +44,12 @@ export default function PreviewPhone({ type, content, onSubmit }) {
     }
   }
 
+  // The answers as the phone draws them, with "Option A" in empty boxes
+  const previewActivity = {
+    activityType: type,
+    options: content.options.map((option, index) => ({ text: option.text || "Option " + letters[index] })),
+  };
+
   // Sends the vote and clears the choice for the next try
   function handleSubmit() {
     onSubmit(picked);
@@ -57,19 +64,7 @@ export default function PreviewPhone({ type, content, onSubmit }) {
       </div>
       <div className={styles.phoneMain}>
         <span className={styles.phoneQuestion}>{content.question || "Your question appears here"}</span>
-        <div className={type === "true_false" ? styles.tilesStacked : styles.tiles} role="group" aria-label="Answers">
-          {content.options.map((option, index) => (
-            <AnswerTile
-              key={index}
-              index={index}
-              letter={letters[index]}
-              text={option.text || "Option " + letters[index]}
-              selected={picked.includes(index)}
-              dimmed={picked.length > 0 && !picked.includes(index)}
-              onClick={() => handlePick(index)}
-            />
-          ))}
-        </div>
+        <AnswerChoices activity={previewActivity} picked={picked} onPick={handlePick} />
       </div>
       <div className={styles.phoneBottom}>
         <Button variant="primary" size="md" block onClick={handleSubmit} disabled={picked.length === 0}>

@@ -1,5 +1,6 @@
 // File: frontend/components/PresentationCard/PresentationCard.js
-// Purpose: One presentation card: a cream 16:9 cover with the title, then the title,
+// Purpose: One presentation card: a cream 16:9 cover with the title and one of five
+//          coloured shapes (picked by the presentation id, so a card keeps its look), then the title,
 //          "12 slides · 5 activities" and when it was last edited. The cover and title open
 //          the editor. Edit details and Delete are small icon buttons (owner decision, step 7),
 //          because the phase 1 designs have no other place for them.
@@ -10,9 +11,19 @@ import Link from "next/link";
 import IconButton from "@/components/IconButton/IconButton";
 import { timeAgo } from "@/services/timeAgo";
 import styles from "./PresentationCard.module.css";
+import looks from "./CoverLooks.module.css";
 
-// The cover circle colour changes from card to card, as in the design
+// The cover shape colour changes from card to card, as in the design
 const coverColours = ["var(--answer-a)", "var(--answer-b)", "var(--answer-c)"];
+
+// The five cover shapes: the design's circle, then four variations
+const coverShapes = [
+  styles.circle,
+  looks.shape + " " + looks.square,
+  looks.shape + " " + looks.arch,
+  looks.shape + " " + looks.band,
+  looks.shape + " " + looks.sun,
+];
 
 // Returns "1 slide" / "12 slides" style text
 function countText(count, singular, plural) {
@@ -22,17 +33,22 @@ function countText(count, singular, plural) {
   return count + " " + plural;
 }
 
-// presentation comes from the backend; index picks the cover colour and the fade-in delay.
+// presentation comes from the backend; its id picks the cover look and colour; index sets the fade-in delay.
 // onDelete(presentation) runs when the trash button is pressed.
 export default function PresentationCard({ presentation, index, onDelete }) {
   const editorHref = "/instructor/presentations/" + presentation.id;
-  const circleColour = coverColours[index % coverColours.length];
+  const shapeColour = coverColours[presentation.id % coverColours.length];
+  const lookNumber = presentation.id % coverShapes.length;
+  let coverClass = styles.cover;
+  if (lookNumber === 4) {
+    coverClass = styles.cover + " " + looks.tinted;
+  }
 
   return (
     <article className={styles.card} style={{ animationDelay: index * 40 + "ms" }}>
-      <Link href={editorHref} className={styles.cover} tabIndex={-1} aria-hidden="true">
+      <Link href={editorHref} className={coverClass} tabIndex={-1} aria-hidden="true">
         <span className={styles.coverTitle}>{presentation.title}</span>
-        <span className={styles.circle} style={{ background: circleColour }} />
+        <span className={coverShapes[lookNumber]} style={{ background: shapeColour }} />
         <span className={styles.chips}>
           <span className={styles.chip} style={{ background: "var(--answer-a)" }} />
           <span className={styles.chip} style={{ background: "var(--answer-b)" }} />

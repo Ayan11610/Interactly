@@ -57,9 +57,22 @@
   gap: var(--space-10);
 }
 
-.stacked {
+/* Poll rows (POL-05) */
+.rows {
   display: grid;
   gap: var(--space-10);
+}
+
+/* True / False: two big tiles side by side (TF-05) */
+.pair {
+  gap: var(--space-12);
+  font-size: 20px;
+}
+
+/* button / div keep this rule stronger than the tile's own min-height */
+.pair > button,
+.pair > div {
+  min-height: 160px;
 }
 
 .sheet {
